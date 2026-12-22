@@ -1,0 +1,31 @@
+import frappe
+from frappe import _
+from frappe.model.document import Document
+
+
+class DeviceAsset(Document):
+	def validate(self):
+		self.set_warranty_status()
+		if self.status == "Assigned" and not self.assigned_to:
+			frappe.throw(_("An assigned asset needs the person it is assigned to."))
+		if self.status != "Assigned" and self.assigned_to:
+			self.assigned_to = None
+		if self.purchase_date and self.warranty_expiry and self.warranty_expiry < self.purchase_date:
+			frappe.throw(_("Warranty expiry cannot be before the purchase date."))
+
+	def set_warranty_status(self):
+		from frappe.utils import add_days, getdate, nowdate
+
+		if not self.warranty_expiry:
+			self.warranty_status = None
+		elif getdate(self.warranty_expiry) < getdate(nowdate()):
+			self.warranty_status = "Expired"
+		elif getdate(self.warranty_expiry) <= getdate(add_days(nowdate(), 60)):
+			self.warranty_status = "Expiring Soon"
+		else:
+			self.warranty_status = "Active"
+
+	def on_trash(self):
+		for dt in ("Asset Handover", "Device Technical Report", "Support Ticket"):
+			if frappe.db.exists(dt, {"asset": self.name}):
+				frappe.throw(_("{0} is used by {1} records and cannot be deleted. Retire it instead.").format(self.name, _(dt)))

@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.0
+- First release of **Aqarat IT Help Desk**, built on the same structure as the Legal app (Frappe v15, registry-driven React app, shared Desk / web translations).
+- Web app at `/it-helpdesk`, Arabic and English with RTL, portal-style home (quick links, "Before you submit" notice).
+- Tickets with categories, priorities, SLA due dates, assignment, resolution and e-mail notifications.
+- Hardware requests and access requests with approval, fulfilment and a shortcut to issue the device.
+- **Asset management**: devices with category, status, health, warranty, specifications and full history.
+- **Device handovers** (استلامات الأجهزة): issue / return, condition, accessories, acknowledgement, bilingual printable receipt; submitting updates the asset.
+- **Technical reports**: inspection / repair / diagnostic / upgrade / decommission with condition snapshot, parts and cost; the latest report updates the asset's health and next inspection.
+- Six script reports (inventory, warranty expiry, handover log, technical reports, maintenance cost by asset, ticket summary), weekly warranty and daily overdue-ticket digests.
+- FAQ in both languages, Contact IT page, demo data loader, data import / export.

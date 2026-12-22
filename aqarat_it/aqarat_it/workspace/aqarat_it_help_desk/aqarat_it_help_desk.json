@@ -1,0 +1,176 @@
+{
+ "doctype": "Workspace",
+ "name": "Aqarat IT Help Desk",
+ "label": "Aqarat IT Help Desk",
+ "title": "Aqarat IT Help Desk",
+ "module": "Aqarat IT",
+ "icon": "support",
+ "public": 1,
+ "is_hidden": 0,
+ "hide_custom": 0,
+ "for_user": "",
+ "parent_page": "",
+ "sequence_id": 1.0,
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Aqarat IT Help Desk</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Support Ticket\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Device Asset\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Asset Handover\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Device Technical Report\", \"col\": 3}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Hardware Request\", \"col\": 3}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access Request\", \"col\": 3}}, {\"id\": \"s6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Help Desk Question\", \"col\": 3}}, {\"id\": \"s7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Help Desk Settings\", \"col\": 3}}, {\"id\": \"h2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Technical reports\", \"col\": 6}}]",
+ "owner": "Administrator",
+ "creation": "2026-12-20 09:00:00.000000",
+ "modified": "2026-12-20 09:00:00.000000",
+ "modified_by": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "IT Manager"
+  },
+  {
+   "role": "IT Agent"
+  },
+  {
+   "role": "IT Viewer"
+  },
+  {
+   "role": "Help Desk User"
+  }
+ ],
+ "shortcuts": [
+  {
+   "label": "Support Ticket",
+   "link_to": "Support Ticket",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "#6b3fa0"
+  },
+  {
+   "label": "Device Asset",
+   "link_to": "Device Asset",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "#0e7c86"
+  },
+  {
+   "label": "Asset Handover",
+   "link_to": "Asset Handover",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "#5cb531"
+  },
+  {
+   "label": "Device Technical Report",
+   "link_to": "Device Technical Report",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "#f08a24"
+  },
+  {
+   "label": "Hardware Request",
+   "link_to": "Hardware Request",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "#6b3fa0"
+  },
+  {
+   "label": "Access Request",
+   "link_to": "Access Request",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "#0e7c86"
+  },
+  {
+   "label": "Help Desk Question",
+   "link_to": "Help Desk Question",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "#5cb531"
+  },
+  {
+   "label": "Help Desk Settings",
+   "link_to": "Help Desk Settings",
+   "type": "DocType",
+   "doc_view": "",
+   "color": "#7a8794"
+  },
+  {
+   "label": "Open the web app",
+   "url": "/it-helpdesk",
+   "type": "URL",
+   "color": "#6b3fa0"
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Technical reports",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 6,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Asset Inventory",
+   "link_type": "Report",
+   "link_to": "Asset Inventory",
+   "is_query_report": 1,
+   "hidden": 0,
+   "onboard": 0,
+   "dependencies": "Device Asset"
+  },
+  {
+   "type": "Link",
+   "label": "Warranty Expiry",
+   "link_type": "Report",
+   "link_to": "Warranty Expiry",
+   "is_query_report": 1,
+   "hidden": 0,
+   "onboard": 0,
+   "dependencies": "Device Asset"
+  },
+  {
+   "type": "Link",
+   "label": "Asset Handover Log",
+   "link_type": "Report",
+   "link_to": "Asset Handover Log",
+   "is_query_report": 1,
+   "hidden": 0,
+   "onboard": 0,
+   "dependencies": "Asset Handover"
+  },
+  {
+   "type": "Link",
+   "label": "Device Technical Reports",
+   "link_type": "Report",
+   "link_to": "Device Technical Reports",
+   "is_query_report": 1,
+   "hidden": 0,
+   "onboard": 0,
+   "dependencies": "Device Technical Report"
+  },
+  {
+   "type": "Link",
+   "label": "Maintenance Cost by Asset",
+   "link_type": "Report",
+   "link_to": "Maintenance Cost by Asset",
+   "is_query_report": 1,
+   "hidden": 0,
+   "onboard": 0,
+   "dependencies": "Device Technical Report"
+  },
+  {
+   "type": "Link",
+   "label": "Ticket Summary",
+   "link_type": "Report",
+   "link_to": "Ticket Summary",
+   "is_query_report": 1,
+   "hidden": 0,
+   "onboard": 0,
+   "dependencies": "Support Ticket"
+  }
+ ],
+ "number_cards": [],
+ "charts": [],
+ "custom_blocks": [],
+ "quick_lists": []
+}

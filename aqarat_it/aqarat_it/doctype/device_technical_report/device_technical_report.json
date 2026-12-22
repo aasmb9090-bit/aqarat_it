@@ -1,0 +1,314 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-20 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "asset",
+  "asset_name",
+  "report_type",
+  "result",
+  "cb_11",
+  "report_date",
+  "technician",
+  "ticket",
+  "next_inspection_date",
+  "sb_12",
+  "operating_system",
+  "cpu",
+  "ram_gb",
+  "storage_gb",
+  "cb_13",
+  "disk_health_pct",
+  "battery_health_pct",
+  "antivirus_status",
+  "last_patch_date",
+  "disk_encrypted",
+  "sb_14",
+  "findings",
+  "actions_taken",
+  "recommendations",
+  "sb_15",
+  "parts",
+  "parts_cost",
+  "labor_cost",
+  "total_cost",
+  "downtime_hours"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "TRP-.YYYY.-.#####",
+   "default": "TRP-.YYYY.-.#####",
+   "hidden": 1,
+   "set_only_once": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "asset",
+   "fieldtype": "Link",
+   "label": "Asset",
+   "options": "Device Asset",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "asset_name",
+   "fieldtype": "Data",
+   "label": "Asset name",
+   "fetch_from": "asset.asset_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "report_type",
+   "fieldtype": "Select",
+   "label": "Report type",
+   "options": "Inspection\nMaintenance\nRepair\nDiagnostic\nUpgrade\nDecommission",
+   "default": "Inspection",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "label": "Result",
+   "options": "Healthy\nNeeds Attention\nFaulty\nRetired",
+   "default": "Healthy",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "report_date",
+   "fieldtype": "Date",
+   "label": "Report date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "technician",
+   "fieldtype": "Link",
+   "label": "Technician",
+   "options": "User",
+   "default": "__user"
+  },
+  {
+   "fieldname": "ticket",
+   "fieldtype": "Link",
+   "label": "Related ticket",
+   "options": "Support Ticket"
+  },
+  {
+   "fieldname": "next_inspection_date",
+   "fieldtype": "Date",
+   "label": "Next inspection"
+  },
+  {
+   "fieldname": "sb_12",
+   "fieldtype": "Section Break",
+   "label": "Condition snapshot"
+  },
+  {
+   "fieldname": "operating_system",
+   "fieldtype": "Data",
+   "label": "Operating system"
+  },
+  {
+   "fieldname": "cpu",
+   "fieldtype": "Data",
+   "label": "Processor"
+  },
+  {
+   "fieldname": "ram_gb",
+   "fieldtype": "Int",
+   "label": "Memory (GB)"
+  },
+  {
+   "fieldname": "storage_gb",
+   "fieldtype": "Int",
+   "label": "Storage (GB)"
+  },
+  {
+   "fieldname": "cb_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "disk_health_pct",
+   "fieldtype": "Percent",
+   "label": "Disk health"
+  },
+  {
+   "fieldname": "battery_health_pct",
+   "fieldtype": "Percent",
+   "label": "Battery health"
+  },
+  {
+   "fieldname": "antivirus_status",
+   "fieldtype": "Select",
+   "label": "Antivirus",
+   "options": "\nProtected\nOutdated\nMissing"
+  },
+  {
+   "fieldname": "last_patch_date",
+   "fieldtype": "Date",
+   "label": "Last system update"
+  },
+  {
+   "fieldname": "disk_encrypted",
+   "fieldtype": "Check",
+   "label": "Disk encrypted"
+  },
+  {
+   "fieldname": "sb_14",
+   "fieldtype": "Section Break",
+   "label": "Findings"
+  },
+  {
+   "fieldname": "findings",
+   "fieldtype": "Text Editor",
+   "label": "Findings"
+  },
+  {
+   "fieldname": "actions_taken",
+   "fieldtype": "Text Editor",
+   "label": "Actions taken"
+  },
+  {
+   "fieldname": "recommendations",
+   "fieldtype": "Small Text",
+   "label": "Recommendations"
+  },
+  {
+   "fieldname": "sb_15",
+   "fieldtype": "Section Break",
+   "label": "Parts and cost"
+  },
+  {
+   "fieldname": "parts",
+   "fieldtype": "Table",
+   "label": "Parts used",
+   "options": "Report Part"
+  },
+  {
+   "fieldname": "parts_cost",
+   "fieldtype": "Currency",
+   "label": "Parts cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "labor_cost",
+   "fieldtype": "Currency",
+   "label": "Labour cost"
+  },
+  {
+   "fieldname": "total_cost",
+   "fieldtype": "Currency",
+   "label": "Total cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "downtime_hours",
+   "fieldtype": "Float",
+   "label": "Downtime (hours)"
+  }
+ ],
+ "icon": "clipboard-check",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-20 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Aqarat IT",
+ "name": "Device Technical Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1,
+   "permlevel": 0
+  },
+  {
+   "role": "IT Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1,
+   "permlevel": 0
+  },
+  {
+   "role": "IT Agent",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1,
+   "permlevel": 0
+  },
+  {
+   "role": "IT Viewer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 0,
+   "permlevel": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "allow_import": 1,
+ "quick_entry": 0,
+ "autoname": "naming_series:",
+ "title_field": "asset_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "asset,asset_name,technician,report_type"
+}

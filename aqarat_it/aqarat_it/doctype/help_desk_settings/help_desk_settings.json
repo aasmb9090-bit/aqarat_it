@@ -1,0 +1,145 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-20 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "support_email",
+  "support_phone",
+  "whatsapp",
+  "cb_30",
+  "working_hours",
+  "location",
+  "sb_31",
+  "notice_en",
+  "notice_ar",
+  "sb_32",
+  "notify_new_tickets",
+  "notify_requester",
+  "warranty_alert_days"
+ ],
+ "fields": [
+  {
+   "fieldname": "support_email",
+   "fieldtype": "Data",
+   "label": "Support e-mail",
+   "options": "Email"
+  },
+  {
+   "fieldname": "support_phone",
+   "fieldtype": "Data",
+   "label": "Support phone / extension"
+  },
+  {
+   "fieldname": "whatsapp",
+   "fieldtype": "Data",
+   "label": "WhatsApp number"
+  },
+  {
+   "fieldname": "cb_30",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "working_hours",
+   "fieldtype": "Small Text",
+   "label": "Working hours"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "label": "Support desk location"
+  },
+  {
+   "fieldname": "sb_31",
+   "fieldtype": "Section Break",
+   "label": "Notices"
+  },
+  {
+   "fieldname": "notice_en",
+   "fieldtype": "Small Text",
+   "label": "Notice before submitting (English)",
+   "default": "Describe the issue and attach a screenshot if it helps. Never include your password."
+  },
+  {
+   "fieldname": "notice_ar",
+   "fieldtype": "Small Text",
+   "label": "Notice before submitting (Arabic)",
+   "default": "صف المشكلة وأرفق لقطة شاشة إن كانت مفيدة. لا تشارك كلمة المرور."
+  },
+  {
+   "fieldname": "sb_32",
+   "fieldtype": "Section Break",
+   "label": "Notifications"
+  },
+  {
+   "fieldname": "notify_new_tickets",
+   "fieldtype": "Check",
+   "label": "E-mail the support address when a ticket is opened",
+   "default": "1"
+  },
+  {
+   "fieldname": "notify_requester",
+   "fieldtype": "Check",
+   "label": "E-mail the requester when a ticket or request changes status",
+   "default": "1"
+  },
+  {
+   "fieldname": "warranty_alert_days",
+   "fieldtype": "Int",
+   "label": "Warn about warranties expiring within (days)",
+   "default": "60"
+  }
+ ],
+ "icon": "settings",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-20 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Aqarat IT",
+ "name": "Help Desk Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 0,
+   "permlevel": 0
+  },
+  {
+   "role": "IT Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 0,
+   "permlevel": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "allow_import": 0,
+ "quick_entry": 0,
+ "issingle": 1
+}

@@ -1,0 +1,541 @@
+'Needed until' cannot be in the past.,"لا يمكن أن يكون تاريخ ""مطلوب حتى"" في الماضي."
+A damaged device cannot be issued. Record a technical report first.,لا يمكن تسليم جهاز تالف. سجّل تقريراً تقنياً أولاً.
+A deleted draft cannot be restored.,لا يمكن استرجاع المسودة المحذوفة.
+A later handover exists for this device. Cancel that one first.,توجد عملية تسليم أحدث لهذا الجهاز. ألغِها أولاً.
+A migration pack can have at most {0} files.,حزمة الترحيل لا تتجاوز {0} ملفًا.
+A submitted document cannot be edited,لا يمكن تعديل مستند معتمد
+A ticket keeps the whole conversation in one place and lets you follow the progress.,تحفظ التذكرة المحادثة كاملة في مكان واحد وتتيح لك متابعة التقدم.
+AH,هـ
+Access Request,طلب صلاحيات
+Access request,طلب صلاحيات
+Access requests,طلبات الصلاحيات
+Access requests to review,طلبات صلاحيات بانتظار المراجعة
+Accessories,الملحقات
+Accessory,ملحق
+Account,الحساب
+Acknowledgement,الإقرار
+Actions taken,الإجراءات المتخذة
+Active,ساري
+Add filter,إضافة عامل تصفية
+Add row,إضافة صف
+All,الكل
+All ERPNext and custom reports,جميع تقارير ERPNext والتقارير المخصصة
+All templates,كل القوالب
+Allowed values / links to,القيم المسموحة / الربط بـ
+Amended from,معدّل من
+Amount,المبلغ
+An assigned asset needs the person it is assigned to.,الأصل المسلَّم يحتاج إلى تحديد من سُلّم إليه.
+Another demo data job is running.,عملية أخرى للبيانات التجريبية قيد التنفيذ.
+Answer,الإجابة
+Answer (Arabic),الإجابة (عربي)
+Answer (English),الإجابة (إنجليزي)
+Answers to common IT questions,إجابات عن الأسئلة التقنية الشائعة
+Antivirus,مضاد الفيروسات
+Approve,اعتماد
+Approved,معتمد
+Aqarat IT - Handover Receipt,عقارات - سند تسليم واستلام جهاز
+Aqarat IT - Technical Report,عقارات - تقرير تقني
+Aqarat IT Help Desk,عقارات - الدعم الفني
+Asset,الأصل
+Asset Handover,تسليم واستلام الأجهزة
+Asset management,إدارة الأصول
+Asset name,اسم الأصل
+Asset tag,رقم الأصل
+Asset tag prefix,بادئة رقم الأصل
+Assets,الأصول
+Assign to me,إسناد إليّ
+Assigned,مسلَّم
+Assigned to,المسلَّم إليه
+Assigned to (name),المسلَّم إليه (الاسم)
+Assigned to me,المسندة إليّ
+Assignment,التسليم
+Automatic,تلقائي
+Avg. resolution (hours),متوسط زمن الحل (ساعات)
+Awaiting submission,بانتظار الاعتماد
+Base data,البيانات الأساسية
+Base data loaded: {0} records created,تم تحميل البيانات الأساسية: أُنشئ {0} سجلًا
+Battery health,صحة البطارية
+Before You Submit,قبل إرسال الطلب
+Blank template,قالب فارغ
+Brand,العلامة التجارية
+Cancel,إلغاء
+Cancel request,إلغاء الطلب
+Cancel this document?,إلغاء هذا المستند؟
+Cancel this request?,إلغاء هذا الطلب؟
+Cancelled,ملغى
+Category,الفئة
+Category name,اسم الفئة
+Change language,تغيير اللغة
+"Charger, bag, mouse, docking station...",شاحن، حقيبة، ماوس، قاعدة توصيل...
+Choose a document type,اختر نوع المستند
+Choose a file to upload.,اختر ملفاً للرفع.
+Choose files,اختيار ملفات
+Choose the document type this file belongs to.,اختر نوع المستند الذي يخصه هذا الملف.
+Clear,مسح
+Clear filter,مسح التصفية
+Close,إغلاق
+Closed,مغلقة
+Collapse sidebar,طيّ القائمة الجانبية
+Complete,مكتمل
+Completed,مكتمل
+Condition,الحالة
+Condition snapshot,لقطة عن حالة الجهاز
+Contact IT,تواصل مع الدعم الفني
+Contact details have not been set yet.,لم تُحدَّد بيانات التواصل بعد.
+Cost,التكلفة
+Cost vs purchase (%),التكلفة إلى سعر الشراء (%)
+Could not load data.,تعذّر تحميل البيانات.
+Could not load the details.,تعذّر تحميل التفاصيل.
+"Court types, the main courts of the Kingdom, issuing authorities and petition types. Loading adds only what is missing; nothing is changed or deleted. Export these types afterwards to get a ready-made import file to extend.",أنواع المحاكم وأهم محاكم المملكة وجهات الإصدار وأنواع الدعاوى. التحميل يضيف الناقص فقط ولا يغيّر ولا يحذف شيئًا. بعد التحميل يمكنك تصدير هذه الأنواع للحصول على ملف استيراد جاهز تضيف إليه.
+Critical,حرجة
+Damaged,تالف
+Data exchange,تبادل البيانات
+Date,التاريخ
+Day,اليوم
+Days left,الأيام المتبقية
+Decided by,صاحب القرار
+Decision,القرار
+Decision notes,ملاحظات القرار
+Decommission,إخراج من الخدمة
+Default assignee,المسؤول الافتراضي
+Default priority,الأولوية الافتراضية
+Delete,حذف
+Delete this document?,حذف هذا المستند؟
+Deleted,تم الحذف
+Demo data,بيانات تجريبية
+Demo data is already loaded.,البيانات التجريبية محمّلة بالفعل.
+Department,الإدارة
+Describe the issue,صف المشكلة
+Describe the issue and attach a screenshot if it helps. Never include your password.,صف المشكلة وأرفق لقطة شاشة إن كانت مفيدة. لا تشارك كلمة المرور.
+Description,الوصف
+Details,ربط بالقضية
+Device Asset,أصل جهاز
+Device Category,فئة الأجهزة
+Device Technical Report,تقرير تقني للجهاز
+Device categories,فئات الأجهزة
+Device category,فئة الجهاز
+Device handovers,استلامات وتسليمات الأجهزة
+Device provided,الجهاز المقدَّم
+Device to replace,الجهاز المراد استبداله
+Device warranties ending within {0} days,أجهزة ينتهي ضمانها خلال {0} يوماً
+Devices assigned,أجهزة مسلَّمة
+Devices in repair,أجهزة قيد الصيانة
+Devices in stock,أجهزة في المخزون
+Devices needing attention,أجهزة تحتاج إلى متابعة
+Diagnostic,فحص تشخيصي
+Disk encrypted,القرص مشفّر
+Disk health,صحة القرص
+Document cancelled,أُلغي المستند
+Document submitted,اعتُمد المستند
+Document type,نوع المستند
+Done,تم
+Download all templates (ZIP),تحميل كل القوالب (ZIP)
+Download the failed rows,تحميل الصفوف الفاشلة
+Download the log,تحميل السجل
+Downtime (hours),ساعات التوقف
+"Drop CSV, Excel or ZIP files here",أفلت ملفات CSV أو Excel أو ZIP هنا
+Due by,موعد الاستحقاق
+E-mail,البريد الإلكتروني
+E-mail the requester when a ticket or request changes status,إرسال بريد إلى مقدّم الطلب عند تغيّر حالة التذكرة أو الطلب
+E-mail the support address when a ticket is opened,إرسال بريد إلى عنوان الدعم عند فتح تذكرة
+Each file is matched to a document type by its name.,يُطابَق كل ملف مع نوع المستند من اسمه.
+Edit,تعديل
+Edit {0},تعديل {0}
+Employee,الموظف
+Employee acknowledges receipt of the device in the condition above,يقرّ الموظف باستلام الجهاز بالحالة الموضحة أعلاه
+Employee name,اسم الموظف
+Employee signature,توقيع الموظف
+Expand sidebar,توسيع القائمة الجانبية
+Expired,منتهي
+Expiring Soon,ينتهي قريباً
+Expiring within (days),ينتهي خلال (أيام)
+Export,تصدير
+Export CSV,تصدير CSV
+Export data,تصدير البيانات
+Export the courts (import file),تصدير المحاكم (ملف استيراد)
+"Exports every record in the import layout, with the ID column. Edit the file and import it back with “Update existing records”, or use it to move data to another site.",يصدّر كل السجلات بنفس شكل ملف الاستيراد مع عمود المعرّف. عدّل الملف ثم استورده بخيار «تحديث السجلات الموجودة»، أو استخدمه لنقل البيانات إلى موقع آخر.
+FAQ,الأسئلة الشائعة
+FAQ article,سؤال شائع
+FAQ articles,الأسئلة الشائعة (إدارة)
+Failed,فشل
+Failed rows,الصفوف الفاشلة
+Fair,مقبول
+Faulty,معطّل
+Field,الحقل
+Field guide (Excel),دليل الحقول (Excel)
+Field guide of all document types (Excel),دليل حقول كل أنواع المستندات (Excel)
+File,الملف
+File type,نوع الملف
+Fill in the required fields.,املأ الحقول المطلوبة.
+Filter,تصفية
+Findings,الملاحظات الفنية
+From date,من تاريخ
+From the file name,من اسم الملف
+Fulfilled,تم التنفيذ
+General,عام
+Go to Home,الذهاب إلى الرئيسية
+Good,جيد
+Grant,منح
+Group by,تجميع حسب
+Handled by (IT),المنفِّذ (الدعم الفني)
+Handling,المعالجة
+Handover,تسليم
+Handover date,تاريخ العملية
+Handover type,نوع العملية
+Handovers,عمليات التسليم
+Hardware Request,طلب أجهزة
+Hardware request,طلب أجهزة
+Hardware requests,طلبات الأجهزة
+Hardware requests to review,طلبات أجهزة بانتظار المراجعة
+Health,الصحة الفنية
+Healthy,سليم
+Help Desk Question,سؤال شائع
+Help Desk Settings,إعدادات مكتب المساعدة
+Hidden,مخفي
+Hide the field guide,إخفاء دليل الحقول
+Hide the preview,إخفاء المعاينة
+High,عالية
+High priority,أولوية عالية
+High priority tickets,تذاكر عالية الأولوية
+Hijri date,التاريخ الهجري
+Hijri day,اليوم الهجري
+Hijri month,الشهر الهجري
+Hijri year,السنة الهجرية
+Home,الرئيسية
+Hostname,اسم الجهاز على الشبكة
+ID,الهوية
+IP address,عنوان IP
+IT Help Desk,مكتب المساعدة والدعم الفني
+Identification,التعريف
+Import,استيراد
+"Import and export the data of every document type, and migrate data in batches",استيراد وتصدير بيانات كل أنواع المستندات وترحيل البيانات على دفعات
+Import data,استيراد البيانات
+"Import one file per document type, or a ZIP with several files (a migration pack) named like 01_Court Type.xlsx. Download the exact layout from Templates first.",استورد ملفًا لكل نوع مستند، أو ملف ZIP يضم عدة ملفات (حزمة ترحيل) بأسماء مثل 01_Court Type.xlsx. حمّل الشكل المطلوب من «القوالب» أولًا.
+Import template,قالب الاستيراد
+Importing {0} is not enabled.,الاستيراد غير مفعّل لـ {0}.
+In Progress,قيد المعالجة
+In Repair,قيد الصيانة
+In Stock,في المخزون
+In repair,قيد الصيانة
+In stock,في المخزون
+Include the ID column (to update existing records),إضافة عمود المعرّف (لتحديث السجلات الموجودة)
+Insert new records,إضافة سجلات جديدة
+Inspection,فحص دوري
+Inspection due,فحص مستحق
+Inspection interval (days),الفاصل بين الفحوصات (أيام)
+Inspections,الفحوصات
+Inspections due in 14 days,فحوصات مستحقة خلال 14 يوماً
+Issue,تسليم
+Issue = hand the device to an employee. Return = receive it back.,تسليم = إعطاء الجهاز لموظف. إرجاع = استلام الجهاز منه.
+Issue the device,تسليم الجهاز
+Issue to an employee,تسليم لموظف
+Issued,تم تسليمها
+Justification,المبررات
+Knowledge base,قاعدة المعرفة
+Labour cost,تكلفة العمالة
+Last system update,آخر تحديث للنظام
+Last technical report,آخر تقرير تقني
+Latest handovers,آخر عمليات التسليم
+Latest technical reports,آخر التقارير التقنية
+Link,ربط
+Linked documents must be cancelled first.,يجب إلغاء المستندات المرتبطة أولاً.
+Load demo data,تحميل بيانات تجريبية
+"Load sample cases, hearings, lands, land disputes with map locations and documents to explore every feature.",حمّل قضايا وجلسات وأراضي ونزاعات بمواقع على الخريطة ومستندات تجريبية لاستكشاف كل الميزات.
+Load the base data,تحميل البيانات الأساسية
+Loading the demo data... this takes a few minutes. {0},جارٍ تحميل البيانات التجريبية... يستغرق بضع دقائق. {0}
+Loading...,جارٍ التحميل...
+Loading…,جارٍ التحميل…
+Location,الموقع
+Log out,تسجيل الخروج
+Lost,مفقود
+Low,منخفضة
+MAC address,عنوان MAC
+Maintenance,صيانة
+Manager,مدير
+Mark as completed,تحديد كمكتمل
+Mark as fulfilled,تحديد كمنفَّذ
+Medium,متوسطة
+Memory (GB),الذاكرة (جيجابايت)
+Menu,القائمة
+Migration pack,حزمة ترحيل
+Missing,غير موجود
+Missing {0},ينقص {0}
+Model,الطراز
+Modify,تعديل
+Month,الشهر
+My Tickets,طلباتي
+My devices,أجهزتي
+My latest tickets,آخر تذاكري
+My open tickets,تذاكري المفتوحة
+My pending requests,طلباتي قيد الانتظار
+My requests,طلباتي
+My tickets,تذاكري
+Needed by,مطلوب بتاريخ
+Needed until,مطلوب حتى
+Needs Attention,يحتاج إلى متابعة
+Needs attention,يحتاج إلى متابعة
+New,جديد
+New technical report,تقرير تقني جديد
+New ticket,تذكرة جديدة
+New {0},{0} جديد
+Next,التالي
+Next inspection,الفحص القادم
+No data for these filters,لا توجد بيانات لهذه المرشحات
+No file of the ZIP matched a document type.,لا يطابق أي ملف في الـ ZIP نوع مستند.
+No items,لا توجد عناصر
+No linked records.,لا توجد سجلات مرتبطة.
+No reports found,لا توجد تقارير
+No results,لا نتائج
+Not found,غير موجود
+Not permitted,غير مسموح
+Not set,غير محدد
+Notes,ملاحظات
+Nothing here,لا يوجد شيء هنا
+Notice before submitting (Arabic),تنبيه قبل الإرسال (عربي)
+Notice before submitting (English),تنبيه قبل الإرسال (إنجليزي)
+Notices,التنبيهات
+Notifications,الإشعارات
+"One blank template per document type, numbered in loading order (what other types link to comes first), with a short README: the shape of a migration pack.",قالب فارغ لكل نوع مستند مرقّم بترتيب التحميل (ما ترتبط به الأنواع الأخرى يأتي أولًا) مع ملف تعليمات قصير: وهو شكل حزمة الترحيل.
+Only a draft can be deleted,يمكن حذف المسودة فقط
+Only the records created by the demo data are deleted (with their files). Your own records are not touched.,تُحذف السجلات التي أنشأتها البيانات التجريبية فقط (مع ملفاتها). سجلاتك الخاصة لا تُمسّ.
+Open,مفتوحة
+Open Desk,فتح لوحة ERPNext
+Open in ERPNext,فتح في النظام
+Open the request,افتح الطلب
+Open the ticket,افتح التذكرة
+Open tickets,التذاكر المفتوحة
+Opened on,تاريخ الفتح
+Operating system,نظام التشغيل
+Order,الترتيب
+Other,أخرى
+Outdated,قديم
+Overdue,متأخرة
+Overdue tickets,تذاكر متأخرة
+Page not found,الصفحة غير موجودة
+Part / item,القطعة / الصنف
+Partly done,اكتمل جزئيًا
+Parts and cost,القطع والتكلفة
+Parts cost,تكلفة القطع
+Parts used,القطع المستخدمة
+Pending,قيد الانتظار
+Phone / extension,الهاتف / التحويلة
+Photo,صورة
+Prefer a ticket?,تفضّل فتح تذكرة؟
+Previous,السابق
+Print,طباعة
+Priority,الأولوية
+Processor,المعالج
+Protected,محمي
+Published,منشور
+Purchase and warranty,الشراء والضمان
+Purchase cost,تكلفة الشراء
+Purchase date,تاريخ الشراء
+Quantity,الكمية
+Quantity must be at least 1.,يجب ألا تقل الكمية عن 1.
+Question,السؤال
+Question (Arabic),السؤال (عربي)
+Question (English),السؤال (إنجليزي)
+Quick Links,روابط سريعة
+Reason,السبب
+Receive back,استلام (إرجاع)
+Recommendations,التوصيات
+Reference data,البيانات المرجعية
+Reject,رفض
+Rejected,مرفوض
+Related,ذو صلة
+Related device,الجهاز المرتبط
+Related ticket,التذكرة المرتبطة
+Remove,إزالة
+Remove demo data,حذف البيانات التجريبية
+Remove demo data?,حذف البيانات التجريبية؟
+Removing the demo data... {0},جارٍ حذف البيانات التجريبية... {0}
+Reopen,إعادة فتح
+Repair,إصلاح
+Repairs,الإصلاحات
+Replacement,استبدال
+Report,التقرير
+Report Part,قطعة التقرير
+Report date,تاريخ التقرير
+Report type,نوع التقرير
+Reports,التقارير
+Request,الطلب
+Request approved,تم اعتماد الطلب
+Request cancelled,تم إلغاء الطلب
+Request completed,تم إكمال الطلب
+Request fulfilled,تم تنفيذ الطلب
+Request rejected,تم رفض الطلب
+Request type,نوع الطلب
+Requester,مقدّم الطلب
+Requester name,اسم مقدّم الطلب
+Required,مطلوب
+Required columns only,الأعمدة المطلوبة فقط
+Resolution,الحل
+Resolution target (hours),مدة الحل المستهدفة (ساعات)
+Resolve,حل
+Resolved,تم الحل
+Resolved on,تاريخ الحل
+Result,النتيجة
+Retired,خارج الخدمة
+Return,إرجاع
+Returned,تم إرجاعها
+Revoke,سحب
+Role / permission level,الدور / مستوى الصلاحية
+Row {0},الصف {0}
+Rows,الصفوف
+Rows that failed,الصفوف التي فشلت
+Run report,تشغيل التقرير
+Running,قيد التنفيذ
+Sample data is loaded ({0} records). Remove it before entering real data.,البيانات التجريبية محمّلة ({0} سجلاً). احذفها قبل إدخال البيانات الحقيقية.
+Save,حفظ
+Saved,تم الحفظ
+Search,بحث
+Search access requests,ابحث في طلبات الصلاحيات
+"Search by tag, name, serial number, user, IP",ابحث بالرقم أو الاسم أو الرقم التسلسلي أو المستخدم أو IP
+Search device categories,ابحث في فئات الأجهزة
+Search document types,ابحث في أنواع المستندات
+Search handovers by device or employee,ابحث في العمليات بالجهاز أو الموظف
+Search hardware requests,ابحث في طلبات الأجهزة
+Search questions and answers,ابحث في الأسئلة والأجوبة
+Search reports,ابحث في التقارير
+Search technical reports by device or technician,ابحث في التقارير بالجهاز أو الفني
+Search ticket categories,ابحث في فئات التذاكر
+"Search tickets, requesters, categories",ابحث في التذاكر ومقدّمي الطلبات والفئات
+Select the property first,اختر العقار أولاً
+Select unit,اختيار الوحدة
+Select...,اختر...
+Serial number,الرقم التسلسلي
+Series,السلسلة
+Show,عرض
+Show the field guide,عرض دليل الحقول
+Show the preview,عرض المعاينة
+"Showing the first 2,000 rows. Export or narrow the filters.",عرض أول 2000 صف. صدّر أو ضيّق المرشحات.
+Skip to content,تخطّي إلى المحتوى
+Something went wrong. Please try again.,حدث خطأ ما. حاول مرة أخرى.
+Standard ERPNext reports and your custom reports,تقارير ERPNext القياسية وتقاريرك المخصصة
+Start loading the pack,بدء تحميل الحزمة
+Start the import,بدء الاستيراد
+Starting…,جارٍ البدء…
+Status,الحالة
+Storage (GB),التخزين (جيجابايت)
+Subject,الموضوع
+Submit,اعتماد
+Submit a Ticket,تقديم طلب دعم
+"Submit a support request, track your tickets, or find answers to common IT questions.",قدّم طلب دعم فني، أو تابع طلباتك، أو ابحث عن إجابات للأسئلة التقنية الشائعة.
+Submit documents after import (contracts and fee documents),اعتماد المستندات بعد الاستيراد (العقود ومستندات الرسوم)
+Submit this document?,اعتماد هذا المستند؟
+Submitting posts the document in ERPNext.,الاعتماد يرحّل المستند في ERPNext.
+Summary,الملخص
+Supplier,المورّد
+Support,الدعم
+Support Ticket,تذكرة دعم
+Support desk location,موقع مكتب الدعم
+Support e-mail,بريد الدعم
+Support phone / extension,هاتف / تحويلة الدعم
+System / application,النظام / التطبيق
+Table,الجدول
+Technical report,تقرير تقني
+Technical reports,التقارير التقنية
+Technical specifications,المواصفات الفنية
+Technical support,الدعم الفني
+Technician,الفني
+Template with up to 5 existing records as examples,قالب بأمثلة من أول 5 سجلات موجودة
+Templates,القوالب
+Text Editor,محرر النصوص
+The ZIP file is damaged.,ملف ZIP تالف.
+The ZIP has no CSV or Excel files.,لا يحتوي الـ ZIP على ملفات CSV أو Excel.
+The employee must acknowledge receipt before the handover is submitted.,يجب أن يقرّ الموظف بالاستلام قبل اعتماد العملية.
+The file could not be read. Check that it is a CSV or Excel file made from the template.,تعذّرت قراءة الملف. تأكد أنه ملف CSV أو Excel مبني على القالب.
+The file is empty,الملف فارغ
+The file is empty.,الملف فارغ.
+The file is larger than {0} MB.,حجم الملف أكبر من {0} ميغابايت.
+The file name does not match a document type,اسم الملف لا يطابق نوع مستند
+"The files are loaded one after the other, in the order of their names, in the background. You can leave this page.",تُحمَّل الملفات واحدًا بعد الآخر بترتيب أسمائها في الخلفية. يمكنك مغادرة هذه الصفحة.
+The import is complete.,اكتمل الاستيراد.
+The pack has been loaded. Check each file's result above.,تم تحميل الحزمة. راجع نتيجة كل ملف أعلاه.
+The page you are looking for does not exist or was moved.,الصفحة المطلوبة غير موجودة أو نُقلت.
+"The template has exactly the columns the importer reads. Fill in the rows, keep the first row, and upload it in Import. Child tables (for example the parties of a case) continue on the next rows with the main columns left empty.",القالب فيه الأعمدة التي يقرؤها الاستيراد بالضبط. املأ الصفوف وأبقِ الصف الأول كما هو ثم ارفعه من «استيراد». الجداول الفرعية (مثل أطراف القضية) تُكتب في الصفوف التالية مع ترك الأعمدة الرئيسية فارغة.
+This Hijri date does not exist.,هذا التاريخ الهجري غير موجود.
+This change is not allowed.,هذا التغيير غير مسموح.
+This migration pack has expired. Upload it again.,انتهت صلاحية حزمة الترحيل. ارفعها من جديد.
+This month,هذا الشهر
+Ticket,تذكرة
+Ticket Category,فئة التذاكر
+Ticket assigned to you,تم إسناد التذكرة إليك
+Ticket categories,فئات التذاكر
+Ticket category,فئة التذكرة
+Ticket closed,تم إغلاق التذكرة
+Ticket is waiting for the user,التذكرة بانتظار المستخدم
+Ticket reopened,أُعيد فتح التذكرة
+Ticket resolved,تم حل التذكرة
+Tickets,التذاكر
+Tickets to handle,تذاكر تنتظر المعالجة
+Title,العنوان
+To complete,للإكمال
+To date,إلى تاريخ
+To fulfil,للتنفيذ
+Total cost,التكلفة الإجمالية
+Try again,أعد المحاولة
+Type,النوع
+Type at least two characters.,اكتب حرفين على الأقل.
+Unassigned,غير مسندة
+Unassigned tickets,تذاكر غير مسندة
+Unit cost,تكلفة الوحدة
+Unknown document type {0},نوع مستند غير معروف {0}
+Unknown report {0},تقرير غير معروف {0}
+Unsupported lookup {0},بحث غير مدعوم {0}
+Update existing records,تحديث السجلات الموجودة
+Upgrade,ترقية
+"Upload a CSV or Excel file, or a ZIP of them.",ارفع ملف CSV أو Excel أو ZIP منها.
+Upload and check,رفع وفحص
+"Use the same filter names as in ERPNext, for example company, from_date, to_date.",استخدم أسماء المرشحات نفسها كما في ERPNext، مثل company وfrom_date وto_date.
+Used to calculate the due date of new tickets.,تُستخدم لحساب موعد استحقاق التذاكر الجديدة.
+Used to suggest the next inspection date.,تُستخدم لاقتراح موعد الفحص القادم.
+Useful life (years),العمر الافتراضي (سنوات)
+User,المستخدم
+Value,القيمة
+View,عرض
+View all,عرض الكل
+Waiting,بانتظار الدور
+Waiting for User,بانتظار المستخدم
+Waiting for the user,بانتظار المستخدم
+Warn about warranties expiring within (days),التنبيه للضمانات التي تنتهي خلال (أيام)
+Warranties ending,ضمانات تنتهي
+Warranty,الضمان
+Warranty ending,ضمان ينتهي
+Warranty expiry,انتهاء الضمان
+Warranty expiry cannot be before the purchase date.,لا يمكن أن يسبق انتهاء الضمان تاريخ الشراء.
+We are here to help,نحن هنا لمساعدتك
+"Welcome, {0}",مرحباً {0}
+What do you need?,ما الذي تحتاجه؟
+What to do,المطلوب
+WhatsApp,واتساب
+WhatsApp number,رقم واتساب
+Why is it needed?,لماذا هو مطلوب؟
+Working hours,ساعات العمل
+Workspace,مساحة العمل
+Year,السنة
+Yes,نعم
+You are not permitted to perform this action.,غير مسموح لك بتنفيذ هذا الإجراء.
+You do not have access to the IT Help Desk.,ليس لديك صلاحية الوصول إلى مكتب الدعم الفني.
+You do not have access to this.,ليس لديك صلاحية الوصول إلى هذا.
+You do not have permission to {0} {1}.,ليس لديك صلاحية {0} على {1}.
+Your ticket,تذكرتك
+e.g. LTP for laptops.,مثال: LTP للحواسيب المحمولة.
+Court Master,بيانات المحكمة
+Folder,المجلد
+Select,اختيار
+Time,الوقت
+Version,الإصدار
+{0} is required,{0} مطلوب
+{0}–{1} of {2},{0}–{1} من {2}
+Custom,مخصص
+{0} failed,{0} فشل
+{0} of {1} present,{0} من {1} موجود
+{0} records,{0} سجل
+{0} rows read.,قُرئ {0} صفًا.
+"{0} saved, {1} failed, of {2}",حُفظ {0}، فشل {1}، من {2}
+import,الاستيراد
+export,التصدير
+Success,نجح
+Partial Success,نجح جزئيًا
+Error,خطأ

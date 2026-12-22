@@ -1,0 +1,8 @@
+{
+	"name": "aqarat_it",
+	"private": true,
+	"description": "Build hook: `bench build --app aqarat_it` runs this build script, which builds the React app into aqarat_it/public/frontend.",
+	"scripts": {
+		"build": "cd frontend && npm ci --no-audit --no-fund && npm run build:app"
+	}
+}

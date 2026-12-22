@@ -1,0 +1,299 @@
+{
+  "../aqarat_it/translations/ar.csv?raw": {
+    "file": "assets/ar-DwqZjxIl.js",
+    "name": "ar",
+    "src": "../aqarat_it/translations/ar.csv?raw",
+    "isDynamicEntry": true
+  },
+  "_ConfirmDialog-kPHxZ5j_.js": {
+    "file": "assets/ConfirmDialog-kPHxZ5j_.js",
+    "name": "ConfirmDialog",
+    "imports": [
+      "index.html",
+      "_fields-BrcnjoIV.js"
+    ]
+  },
+  "_DataTable-CWSItFKX.js": {
+    "file": "assets/DataTable-CWSItFKX.js",
+    "name": "DataTable",
+    "imports": [
+      "index.html",
+      "_hijri-B1-EK7Wa.js"
+    ]
+  },
+  "_DeskLink-_JBaGXfm.js": {
+    "file": "assets/DeskLink-_JBaGXfm.js",
+    "name": "DeskLink",
+    "imports": [
+      "index.html",
+      "_external-link-txhtIFpq.js"
+    ]
+  },
+  "_FormInputs-CgaouoRV.js": {
+    "file": "assets/FormInputs-CgaouoRV.js",
+    "name": "FormInputs",
+    "imports": [
+      "index.html",
+      "_hijri-B1-EK7Wa.js",
+      "_fields-BrcnjoIV.js"
+    ]
+  },
+  "_api-BYtMtmA2.js": {
+    "file": "assets/api-BYtMtmA2.js",
+    "name": "api",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_api-Bmh6cn4q.js": {
+    "file": "assets/api-Bmh6cn4q.js",
+    "name": "api",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_chevron-down-BdaeqyR2.js": {
+    "file": "assets/chevron-down-BdaeqyR2.js",
+    "name": "chevron-down",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_custom-api-BWSSTavz.js": {
+    "file": "assets/custom-api-BWSSTavz.js",
+    "name": "custom-api",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_download-DhkwGY_f.js": {
+    "file": "assets/download-DhkwGY_f.js",
+    "name": "download",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_external-link-txhtIFpq.js": {
+    "file": "assets/external-link-txhtIFpq.js",
+    "name": "external-link",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_fields-BrcnjoIV.js": {
+    "file": "assets/fields-BrcnjoIV.js",
+    "name": "fields",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_hijri-B1-EK7Wa.js": {
+    "file": "assets/hijri-B1-EK7Wa.js",
+    "name": "hijri",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_keys-mL1I7bwt.js": {
+    "file": "assets/keys-mL1I7bwt.js",
+    "name": "keys"
+  },
+  "_loader-circle-dLvvg4Jb.js": {
+    "file": "assets/loader-circle-dLvvg4Jb.js",
+    "name": "loader-circle",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_status-CDbaIvL7.js": {
+    "file": "assets/status-CDbaIvL7.js",
+    "name": "status",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_trash-2-DVXtpQTm.js": {
+    "file": "assets/trash-2-DVXtpQTm.js",
+    "name": "trash-2",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "index.html": {
+    "file": "assets/index-DsWCQ942.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "../aqarat_it/translations/ar.csv?raw",
+      "src/features/dashboard/DashboardPage.tsx",
+      "src/features/reports/ReportsPage.tsx",
+      "src/features/reports/CustomReportView.tsx",
+      "src/features/exchange/ExchangePage.tsx",
+      "src/features/portal/FaqPage.tsx",
+      "src/features/portal/ContactPage.tsx",
+      "src/features/docs/DocListPage.tsx",
+      "src/features/docs/DocFormPage.tsx",
+      "src/features/docs/DocFormPage.tsx",
+      "src/features/docs/DocPage.tsx"
+    ],
+    "css": [
+      "assets/index-B0P3woIB.css"
+    ],
+    "assets": [
+      "assets/mark-DXc0fcXV.png",
+      "assets/cairo-arabic-wght-normal-CJWMIGCx.woff2",
+      "assets/cairo-latin-ext-wght-normal-at8nfxId.woff2",
+      "assets/cairo-latin-wght-normal-PfPtmrPZ.woff2"
+    ]
+  },
+  "node_modules/@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2": {
+    "file": "assets/cairo-arabic-wght-normal-CJWMIGCx.woff2",
+    "src": "node_modules/@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/cairo/files/cairo-latin-ext-wght-normal.woff2": {
+    "file": "assets/cairo-latin-ext-wght-normal-at8nfxId.woff2",
+    "src": "node_modules/@fontsource-variable/cairo/files/cairo-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/cairo/files/cairo-latin-wght-normal.woff2": {
+    "file": "assets/cairo-latin-wght-normal-PfPtmrPZ.woff2",
+    "src": "node_modules/@fontsource-variable/cairo/files/cairo-latin-wght-normal.woff2"
+  },
+  "src/assets/brand/aqarat/mark.png": {
+    "file": "assets/mark-DXc0fcXV.png",
+    "src": "src/assets/brand/aqarat/mark.png"
+  },
+  "src/features/dashboard/DashboardPage.tsx": {
+    "file": "assets/DashboardPage-DmlPiKV4.js",
+    "name": "DashboardPage",
+    "src": "src/features/dashboard/DashboardPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_ConfirmDialog-kPHxZ5j_.js",
+      "_loader-circle-dLvvg4Jb.js",
+      "_trash-2-DVXtpQTm.js",
+      "src/features/docs/DocListPage.tsx",
+      "_api-Bmh6cn4q.js",
+      "_fields-BrcnjoIV.js",
+      "_DataTable-CWSItFKX.js",
+      "_hijri-B1-EK7Wa.js",
+      "_status-CDbaIvL7.js",
+      "_api-BYtMtmA2.js",
+      "_chevron-down-BdaeqyR2.js"
+    ]
+  },
+  "src/features/docs/DocFormPage.tsx": {
+    "file": "assets/DocFormPage-2BLDl3lW.js",
+    "name": "DocFormPage",
+    "src": "src/features/docs/DocFormPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_fields-BrcnjoIV.js",
+      "_keys-mL1I7bwt.js",
+      "_api-BYtMtmA2.js",
+      "_FormInputs-CgaouoRV.js",
+      "_hijri-B1-EK7Wa.js",
+      "_trash-2-DVXtpQTm.js"
+    ]
+  },
+  "src/features/docs/DocListPage.tsx": {
+    "file": "assets/DocListPage-DCYUGvFg.js",
+    "name": "DocListPage",
+    "src": "src/features/docs/DocListPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_DataTable-CWSItFKX.js",
+      "_status-CDbaIvL7.js",
+      "_api-BYtMtmA2.js",
+      "_chevron-down-BdaeqyR2.js",
+      "_hijri-B1-EK7Wa.js"
+    ]
+  },
+  "src/features/docs/DocPage.tsx": {
+    "file": "assets/DocPage-B2vdJv3O.js",
+    "name": "DocPage",
+    "src": "src/features/docs/DocPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_DataTable-CWSItFKX.js",
+      "_ConfirmDialog-kPHxZ5j_.js",
+      "_DeskLink-_JBaGXfm.js",
+      "_status-CDbaIvL7.js",
+      "_keys-mL1I7bwt.js",
+      "_fields-BrcnjoIV.js",
+      "_FormInputs-CgaouoRV.js",
+      "src/features/docs/DocListPage.tsx",
+      "_api-BYtMtmA2.js",
+      "_trash-2-DVXtpQTm.js",
+      "_hijri-B1-EK7Wa.js",
+      "_external-link-txhtIFpq.js",
+      "_chevron-down-BdaeqyR2.js"
+    ]
+  },
+  "src/features/exchange/ExchangePage.tsx": {
+    "file": "assets/ExchangePage-DWacDzhV.js",
+    "name": "ExchangePage",
+    "src": "src/features/exchange/ExchangePage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_loader-circle-dLvvg4Jb.js",
+      "_trash-2-DVXtpQTm.js",
+      "_external-link-txhtIFpq.js",
+      "_download-DhkwGY_f.js"
+    ]
+  },
+  "src/features/portal/ContactPage.tsx": {
+    "file": "assets/ContactPage-Z1b634M6.js",
+    "name": "ContactPage",
+    "src": "src/features/portal/ContactPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_api-Bmh6cn4q.js"
+    ]
+  },
+  "src/features/portal/FaqPage.tsx": {
+    "file": "assets/FaqPage-Cmh3m0y8.js",
+    "name": "FaqPage",
+    "src": "src/features/portal/FaqPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_api-Bmh6cn4q.js",
+      "_chevron-down-BdaeqyR2.js"
+    ]
+  },
+  "src/features/reports/CustomReportView.tsx": {
+    "file": "assets/CustomReportView-Bz10--TL.js",
+    "name": "CustomReportView",
+    "src": "src/features/reports/CustomReportView.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_DeskLink-_JBaGXfm.js",
+      "_fields-BrcnjoIV.js",
+      "_FormInputs-CgaouoRV.js",
+      "_custom-api-BWSSTavz.js",
+      "_DataTable-CWSItFKX.js",
+      "_download-DhkwGY_f.js",
+      "_hijri-B1-EK7Wa.js",
+      "_external-link-txhtIFpq.js"
+    ]
+  },
+  "src/features/reports/ReportsPage.tsx": {
+    "file": "assets/ReportsPage-D5-fI_ai.js",
+    "name": "ReportsPage",
+    "src": "src/features/reports/ReportsPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_status-CDbaIvL7.js",
+      "_custom-api-BWSSTavz.js"
+    ]
+  }
+}

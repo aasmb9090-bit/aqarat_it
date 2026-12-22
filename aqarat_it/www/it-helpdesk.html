@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#6b3fa0" />
+		<title>Aqarat IT Help Desk</title>
+		<link rel="icon" type="image/svg+xml" href="/assets/aqarat_it/images/favicon.svg" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/assets/aqarat_it/images/favicon-32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="/assets/aqarat_it/images/favicon-16.png" />
+		<link rel="shortcut icon" href="/assets/aqarat_it/images/favicon.ico" />
+		<link rel="apple-touch-icon" href="/assets/aqarat_it/images/apple-touch-icon.png" />
+		<link rel="manifest" href="/assets/aqarat_it/images/site.webmanifest" />
+		{% for href in entry_css %}
+		<link rel="stylesheet" href="{{ href }}" />
+		{% endfor %}
+	</head>
+	<body>
+		<div id="root"></div>
+		<script>
+			window.csrf_token = "{{ csrf_token }}";
+		</script>
+		{% if entry_js %}
+		<script type="module" src="{{ entry_js }}"></script>
+		{% else %}
+		<p style="font-family: sans-serif; padding: 2rem">
+			The IT Help Desk frontend has not been built. Run <code>bench build --app aqarat_it</code>.
+		</p>
+		{% endif %}
+	</body>
+</html>

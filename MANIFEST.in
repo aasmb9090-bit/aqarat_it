@@ -1,0 +1,2 @@
+include *.txt *.md *.py *.json
+recursive-include aqarat_it *
