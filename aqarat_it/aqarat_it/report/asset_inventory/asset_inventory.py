@@ -15,6 +15,7 @@ def get_columns():
 		{"label": _("Status"), "fieldname": "status", "fieldtype": "Data", "width": 100},
 		{"label": _("Health"), "fieldname": "health", "fieldtype": "Data", "width": 120},
 		{"label": _("Assigned to"), "fieldname": "assigned_to_name", "fieldtype": "Data", "width": 160},
+		{"label": _("Username"), "fieldname": "device_username", "fieldtype": "Data", "width": 120},
 		{"label": _("Department"), "fieldname": "department", "fieldtype": "Data", "width": 120},
 		{"label": _("Brand"), "fieldname": "brand", "fieldtype": "Data", "width": 100},
 		{"label": _("Model"), "fieldname": "model", "fieldtype": "Data", "width": 140},
@@ -33,6 +34,6 @@ def get_data(filters):
 			values[key] = filters[key]
 	where = ("where " + " and ".join(conditions)) if conditions else ""
 	return frappe.db.sql(
-		f"""select asset_tag, asset_name, asset_category, status, health, assigned_to_name, department, brand, model, serial_no,
+		f"""select asset_tag, asset_name, asset_category, status, health, assigned_to_name, device_username, department, brand, model, serial_no,
 		warranty_expiry, warranty_status, purchase_cost from `tabDevice Asset` {where} order by asset_category, asset_tag""",
 		values, as_dict=True)

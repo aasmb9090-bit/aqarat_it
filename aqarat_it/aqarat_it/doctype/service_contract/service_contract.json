@@ -1,0 +1,287 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-20 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "contract_title",
+  "contract_type",
+  "vendor",
+  "status",
+  "cb_37",
+  "contract_no",
+  "contract_owner",
+  "renewed_from",
+  "sb_38",
+  "start_date",
+  "end_date",
+  "cb_39",
+  "signed_date",
+  "auto_renew",
+  "renewal_notice_days",
+  "sb_40",
+  "contract_value",
+  "billing_cycle",
+  "cb_41",
+  "payment_terms",
+  "sb_42",
+  "scope",
+  "terms",
+  "assets",
+  "contract_file"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CNT-.YYYY.-.#####",
+   "default": "CNT-.YYYY.-.#####",
+   "hidden": 1,
+   "set_only_once": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "contract_title",
+   "fieldtype": "Data",
+   "label": "Contract title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "contract_type",
+   "fieldtype": "Select",
+   "label": "Contract type",
+   "options": "Maintenance and Support\nSoftware License\nSubscription\nWarranty Extension\nInternet and Telecom\nLease\nService Level Agreement\nOther",
+   "default": "Maintenance and Support",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "vendor",
+   "fieldtype": "Link",
+   "label": "Vendor",
+   "options": "Service Vendor",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nActive\nExpiring Soon\nExpired\nTerminated\nRenewed",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_37",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contract_no",
+   "fieldtype": "Data",
+   "label": "Contract number",
+   "description": "The number on the vendor's contract."
+  },
+  {
+   "fieldname": "contract_owner",
+   "fieldtype": "Link",
+   "label": "Contract owner",
+   "options": "User",
+   "default": "__user"
+  },
+  {
+   "fieldname": "renewed_from",
+   "fieldtype": "Link",
+   "label": "Renewal of",
+   "options": "Service Contract",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sb_38",
+   "fieldtype": "Section Break",
+   "label": "Period"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_39",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "signed_date",
+   "fieldtype": "Date",
+   "label": "Signed on"
+  },
+  {
+   "fieldname": "auto_renew",
+   "fieldtype": "Check",
+   "label": "Renews automatically"
+  },
+  {
+   "fieldname": "renewal_notice_days",
+   "fieldtype": "Int",
+   "label": "Warn before the end (days)",
+   "default": "60"
+  },
+  {
+   "fieldname": "sb_40",
+   "fieldtype": "Section Break",
+   "label": "Value"
+  },
+  {
+   "fieldname": "contract_value",
+   "fieldtype": "Currency",
+   "label": "Contract value",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "billing_cycle",
+   "fieldtype": "Select",
+   "label": "Billing cycle",
+   "options": "\nOne-time\nMonthly\nQuarterly\nSemi-annual\nAnnual"
+  },
+  {
+   "fieldname": "cb_41",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_terms",
+   "fieldtype": "Data",
+   "label": "Payment terms"
+  },
+  {
+   "fieldname": "sb_42",
+   "fieldtype": "Section Break",
+   "label": "Scope"
+  },
+  {
+   "fieldname": "scope",
+   "fieldtype": "Text Editor",
+   "label": "Scope of service"
+  },
+  {
+   "fieldname": "terms",
+   "fieldtype": "Small Text",
+   "label": "Key terms and penalties"
+  },
+  {
+   "fieldname": "assets",
+   "fieldtype": "Table",
+   "label": "Devices covered",
+   "options": "Contract Asset"
+  },
+  {
+   "fieldname": "contract_file",
+   "fieldtype": "Attach",
+   "label": "Contract file"
+  }
+ ],
+ "icon": "file-text",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-20 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Aqarat IT",
+ "name": "Service Contract",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1,
+   "permlevel": 0
+  },
+  {
+   "role": "IT Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1,
+   "permlevel": 0
+  },
+  {
+   "role": "IT Agent",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 0,
+   "permlevel": 0
+  },
+  {
+   "role": "IT Viewer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 0,
+   "permlevel": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "allow_import": 1,
+ "quick_entry": 0,
+ "autoname": "naming_series:",
+ "title_field": "contract_title",
+ "show_title_field_in_link": 1,
+ "search_fields": "contract_title,contract_no,vendor"
+}

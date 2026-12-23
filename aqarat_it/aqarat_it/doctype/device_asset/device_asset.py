@@ -8,8 +8,11 @@ class DeviceAsset(Document):
 		self.set_warranty_status()
 		if self.status == "Assigned" and not self.assigned_to:
 			frappe.throw(_("An assigned asset needs the person it is assigned to."))
-		if self.status != "Assigned" and self.assigned_to:
+		if self.status != "Assigned":
 			self.assigned_to = None
+			self.device_username = None
+		elif self.assigned_to and not self.device_username:
+			self.device_username = frappe.db.get_value("User", self.assigned_to, "username") or self.assigned_to.split("@")[0]
 		if self.purchase_date and self.warranty_expiry and self.warranty_expiry < self.purchase_date:
 			frappe.throw(_("Warranty expiry cannot be before the purchase date."))
 

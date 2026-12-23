@@ -10,7 +10,9 @@ environment as the Legal app: a `registry.py` describes screens, forms and actio
 - **Assets** – tag, category, brand / model / serial, specs, purchase and warranty (status updates daily), assignment, health, next inspection.
 - **Device handovers (استلامات الأجهزة)** – *Issue* or *Return*; submitting changes the asset (Assigned / In Stock / In Repair) and records who has it. Print: *Aqarat IT - Handover Receipt* (Arabic + English, signature lines).
 - **Technical reports** – inspection, maintenance, repair, diagnostic, upgrade, decommission; condition snapshot (OS, CPU, RAM, disk and battery health, antivirus, patches, encryption), parts and costs. The latest report updates the asset.
-- **Reports** – Asset Inventory, Warranty Expiry, Asset Handover Log, Device Technical Reports, Maintenance Cost by Asset, Ticket Summary.
+- **Contract management (إدارة العقود)** – service contracts with vendor, period, value, billing cycle, covered devices, status that follows the calendar (Expiring Soon / Expired), renewal shortcut and weekly e-mail digest.
+- **Vendors (الموردين)** – supplier register with contact and company details; assets and contracts link to it.
+- **Reports** – Asset Inventory, Warranty Expiry, Asset Handover Log, Device Technical Reports, Maintenance Cost by Asset, Ticket Summary, Contract Register, Vendor Summary.
 - **FAQ** (Arabic and English answers), **Contact IT**, notices and contacts from *Help Desk Settings*.
 
 ## Roles

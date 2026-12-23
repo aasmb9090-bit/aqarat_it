@@ -1,0 +1,1 @@
+import{b as r}from"./index-BVbCZt7s.js";const c={list:s=>["reports","custom","list",s],run:(s,t)=>["reports","custom","run",s,t]},p={list:s=>r("custom_reports.list_reports",{search:s}),run:(s,t)=>r("custom_reports.run",{report:s,filters:t})};export{c as a,p as c};

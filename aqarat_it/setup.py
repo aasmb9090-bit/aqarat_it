@@ -12,9 +12,10 @@ def after_migrate():
 
 
 def _refresh_warranty():
-	from aqarat_it.tasks import refresh_warranty_status
+	from aqarat_it.tasks import refresh_contract_status, refresh_warranty_status
 
 	try:
 		refresh_warranty_status()
+		refresh_contract_status()
 	except Exception as e:  # noqa: BLE001 - the tables may not exist yet on a first install
 		frappe.log_error(f"Aqarat IT refresh_warranty_status: {e}")

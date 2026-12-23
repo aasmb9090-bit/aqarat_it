@@ -39,10 +39,10 @@ website_route_rules = [
 
 # ── Scheduled Tasks ──────────────────────────────────────────────────────────
 scheduler_events = {
-	"daily": ["aqarat_it.tasks.refresh_warranty_status"],
+	"daily": ["aqarat_it.tasks.refresh_warranty_status", "aqarat_it.tasks.refresh_contract_status"],
 	"cron": {
 		"0 8 * * *": ["aqarat_it.tasks.overdue_tickets_digest"],
-		"0 8 * * 1": ["aqarat_it.tasks.warranty_digest"],
+		"0 8 * * 1": ["aqarat_it.tasks.warranty_digest", "aqarat_it.tasks.contract_digest"],
 	},
 }
 

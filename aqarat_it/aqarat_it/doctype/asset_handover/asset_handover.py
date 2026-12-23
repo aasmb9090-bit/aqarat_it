@@ -25,10 +25,11 @@ class AssetHandover(Document):
 
 	def on_submit(self):
 		if self.handover_type == "Issue":
-			frappe.db.set_value("Device Asset", self.asset, {"status": "Assigned", "assigned_to": self.employee, "department": self.department or None})
+			username = frappe.db.get_value("User", self.employee, "username") or self.employee.split("@")[0]
+			frappe.db.set_value("Device Asset", self.asset, {"status": "Assigned", "assigned_to": self.employee, "device_username": username, "department": self.department or None})
 		else:
 			status = "In Repair" if self.condition == "Damaged" else "In Stock"
-			values = {"status": status, "assigned_to": None}
+			values = {"status": status, "assigned_to": None, "device_username": None}
 			if self.condition == "Damaged":
 				values["health"] = "Faulty"
 			frappe.db.set_value("Device Asset", self.asset, values)
@@ -38,6 +39,7 @@ class AssetHandover(Document):
 		if later:
 			frappe.throw(_("A later handover exists for this device. Cancel that one first."))
 		if self.handover_type == "Issue":
-			frappe.db.set_value("Device Asset", self.asset, {"status": "In Stock", "assigned_to": None})
+			frappe.db.set_value("Device Asset", self.asset, {"status": "In Stock", "assigned_to": None, "device_username": None})
 		else:
-			frappe.db.set_value("Device Asset", self.asset, {"status": "Assigned", "assigned_to": self.employee})
+			username = frappe.db.get_value("User", self.employee, "username") or self.employee.split("@")[0]
+			frappe.db.set_value("Device Asset", self.asset, {"status": "Assigned", "assigned_to": self.employee, "device_username": username})

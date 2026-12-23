@@ -27,7 +27,7 @@ class DeviceTechnicalReport(Document):
 		values = {"health": health, "last_report_date": self.report_date, "next_inspection_date": self.next_inspection_date}
 		status = frappe.db.get_value("Device Asset", self.asset, "status")
 		if self.result == "Retired":
-			values.update({"status": "Retired", "assigned_to": None})
+			values.update({"status": "Retired", "assigned_to": None, "device_username": None})
 		elif self.result == "Faulty" and self.report_type in ("Repair", "Diagnostic") and status == "In Stock":
 			values["status"] = "In Repair"
 		elif self.result in ("Healthy", "Needs Attention") and status == "In Repair" and self.report_type == "Repair":

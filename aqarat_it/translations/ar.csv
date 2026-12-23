@@ -539,3 +539,90 @@ export,التصدير
 Success,نجح
 Partial Success,نجح جزئيًا
 Error,خطأ
+Username,اسم المستخدم
+Login name of the person using the device.,اسم الدخول الخاص بمستخدم الجهاز.
+Location and user,الموقع والمستخدم
+"Search by tag, name, serial number, user, username, IP",ابحث بالرقم أو الاسم أو الرقم التسلسلي أو المستخدم أو اسم المستخدم أو IP
+Contracts and vendors,العقود والموردون
+Contract management,إدارة العقود
+Contract,عقد
+Contracts,العقود
+Service Contract,عقد خدمة
+Service Vendor,مورّد
+Contract Asset,أصل العقد
+Vendors,الموردون
+Vendor,المورّد
+Vendor name,اسم المورّد
+Vendor type,نوع المورّد
+Contact person,الشخص المسؤول
+Phone,الهاتف
+Website,الموقع الإلكتروني
+City,المدينة
+Address,العنوان
+VAT number,الرقم الضريبي
+Commercial registration,السجل التجاري
+Payment terms,شروط الدفع
+Company details,بيانات الشركة
+Contact,التواصل
+Inactive,غير نشط
+Blacklisted,محظور
+Hardware Supplier,مورّد أجهزة
+Software and Licensing,برمجيات وتراخيص
+Network and Telecom,شبكات واتصالات
+Maintenance and Support,صيانة ودعم
+Cloud and Hosting,سحابة واستضافة
+Contract title,عنوان العقد
+Contract type,نوع العقد
+Contract number,رقم العقد
+Contract owner,مسؤول العقد
+Contract value,قيمة العقد
+Contract file,ملف العقد
+Contract Register,سجل العقود
+Vendor Summary,ملخص الموردين
+Software License,ترخيص برمجيات
+Subscription,اشتراك
+Warranty Extension,تمديد ضمان
+Internet and Telecom,إنترنت واتصالات
+Lease,إيجار
+Service Level Agreement,اتفاقية مستوى خدمة
+Renewal of,تجديد للعقد
+Renews automatically,يتجدد تلقائياً
+Warn before the end (days),التنبيه قبل الانتهاء (أيام)
+Start date,تاريخ البداية
+End date,تاريخ النهاية
+Signed on,تاريخ التوقيع
+Billing cycle,دورة الفوترة
+One-time,دفعة واحدة
+Monthly,شهري
+Quarterly,ربع سنوي
+Semi-annual,نصف سنوي
+Annual,سنوي
+Scope,النطاق
+Scope of service,نطاق الخدمة
+Key terms and penalties,أبرز الشروط والغرامات
+Devices covered,الأجهزة المشمولة
+Period,المدة
+Ending soon,تنتهي قريباً
+Expiring Soon ,ينتهي قريباً
+Terminated,منتهي بالإنهاء
+Renewed,تم تجديده
+Terminate,إنهاء العقد
+Activate,تفعيل
+Terminate this contract?,إنهاء هذا العقد؟
+Contract activated,تم تفعيل العقد
+Contract terminated,تم إنهاء العقد
+Renew,تجديد
+Active contracts,العقود السارية
+Contracts ending soon,عقود تنتهي قريباً
+Active contract value,قيمة العقود السارية
+Ending within (days),تنتهي خلال (أيام)
+"Search contracts by title, number or vendor",ابحث في العقود بالعنوان أو الرقم أو المورّد
+"Search vendors by name, contact or phone",ابحث في الموردين بالاسم أو جهة الاتصال أو الهاتف
+My contracts,عقودي
+Supplier (legacy),المورّد (قديم)
+The number on the vendor's contract.,الرقم الوارد في عقد المورّد.
+The end date cannot be before the start date.,لا يمكن أن يسبق تاريخ النهاية تاريخ البداية.
+{0} is listed twice.,{0} مكرر في القائمة.
+Contracts ending soon or expired,عقود تنتهي قريباً أو منتهية
+{0} is used by {1} records and cannot be deleted. Mark it Inactive instead.,{0} مستخدم في {1} سجلات ولا يمكن حذفه. غيّر حالته إلى غير نشط.
+Draft ,مسودة

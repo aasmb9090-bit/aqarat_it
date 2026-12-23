@@ -15,6 +15,32 @@ def refresh_warranty_status():
 	frappe.db.commit()
 
 
+def refresh_contract_status():
+	"""Daily: Active -> Expiring Soon -> Expired follows the calendar (Draft, Terminated and Renewed stay as set)."""
+	today = nowdate()
+	frappe.db.sql("update `tabService Contract` set status='Expired' where status in ('Active','Expiring Soon') and end_date < %s", today)
+	frappe.db.sql(
+		"""update `tabService Contract` set status='Expiring Soon' where status in ('Active','Expiring Soon') and end_date >= %s
+		and end_date <= date_add(%s, interval ifnull(renewal_notice_days, 60) day)""", (today, today))
+	frappe.db.sql(
+		"""update `tabService Contract` set status='Active' where status in ('Active','Expiring Soon')
+		and end_date > date_add(%s, interval ifnull(renewal_notice_days, 60) day)""", today)
+	frappe.db.commit()
+
+
+def contract_digest():
+	"""Weekly (Monday): contracts that are ending soon or have just expired."""
+	rows = frappe.get_all(
+		"Service Contract", filters={"status": ["in", ["Expiring Soon", "Expired"]], "end_date": [">=", add_days(nowdate(), -30)]},
+		fields=["name", "contract_title", "vendor", "end_date", "status"], order_by="end_date asc", limit_page_length=200,
+	)
+	to = _managers()
+	if not rows or not to:
+		return
+	body = "".join("<li>{0} — {1} ({2}, {3}) — {4}</li>".format(r.name, frappe.utils.escape_html(r.contract_title), r.vendor, r.end_date, _(r.status)) for r in rows)
+	frappe.sendmail(recipients=to, subject=_("Contracts ending soon or expired"), message="<ul>{0}</ul>".format(body), delayed=True)
+
+
 def _managers():
 	users = frappe.get_all("Has Role", filters={"role": "IT Manager", "parenttype": "User"}, pluck="parent")
 	return [u for u in users if u not in ("Administrator", "Guest") and frappe.db.get_value("User", u, "enabled")]

@@ -6,8 +6,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location("registry", os.path.join(ROOT, "aqarat_it", "registry.py"))
 reg = importlib.util.module_from_spec(spec); spec.loader.exec_module(reg)
 docs = {}
+raw = {}
 for p in glob.glob(os.path.join(ROOT, "aqarat_it", "aqarat_it", "doctype", "*", "*.json")):
-    d = json.load(open(p, encoding="utf-8")); docs[d["name"]] = {f["fieldname"] for f in d["fields"]} | {"name", "docstatus", "creation", "modified", "owner"}
+    d = json.load(open(p, encoding="utf-8")); raw[d["name"]] = d; docs[d["name"]] = {f["fieldname"] for f in d["fields"]} | {"name", "docstatus", "creation", "modified", "owner"}
 errors = []
 for key, k in reg.KINDS.items():
     dt = k["doctype"]
@@ -24,8 +25,8 @@ for key, k in reg.KINDS.items():
         if rel["kind"] not in reg.KINDS: errors.append(f"{key}: related kind {rel['kind']} unknown")
         elif rel["link_field"] not in docs[reg.KINDS[rel["kind"]]["doctype"]]: errors.append(f"{key}: related link_field {rel['link_field']} missing")
     for t in k.get("tables", []):
-        child = json.load(open(os.path.join(ROOT, "aqarat_it", "aqarat_it", "doctype", "report_part", "report_part.json")))
-        cols = {f["fieldname"] for f in child["fields"]}
+        table = next(f for f in raw[dt]["fields"] if f["fieldname"] == t["field"])
+        cols = {f["fieldname"] for f in raw[table["options"]]["fields"]}
         for c in t["columns"]:
             if c[0] not in cols: errors.append(f"{key}: table column {c[0]} missing")
     for sh in k.get("shortcuts", []):

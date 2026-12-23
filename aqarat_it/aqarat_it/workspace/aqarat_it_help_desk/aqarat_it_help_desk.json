@@ -11,7 +11,7 @@
  "for_user": "",
  "parent_page": "",
  "sequence_id": 1.0,
- "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Aqarat IT Help Desk</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Support Ticket\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Device Asset\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Asset Handover\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Device Technical Report\", \"col\": 3}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Hardware Request\", \"col\": 3}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access Request\", \"col\": 3}}, {\"id\": \"s6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Help Desk Question\", \"col\": 3}}, {\"id\": \"s7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Help Desk Settings\", \"col\": 3}}, {\"id\": \"h2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Technical reports\", \"col\": 6}}]",
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Aqarat IT Help Desk</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Support Ticket\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Device Asset\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Asset Handover\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Device Technical Report\", \"col\": 3}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Hardware Request\", \"col\": 3}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access Request\", \"col\": 3}}, {\"id\": \"s6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Service Contract\", \"col\": 3}}, {\"id\": \"s7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Service Vendor\", \"col\": 3}}, {\"id\": \"s8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Help Desk Question\", \"col\": 3}}, {\"id\": \"s9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Help Desk Settings\", \"col\": 3}}, {\"id\": \"h2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Technical reports\", \"col\": 6}}]",
  "owner": "Administrator",
  "creation": "2026-12-20 09:00:00.000000",
  "modified": "2026-12-20 09:00:00.000000",
@@ -79,6 +79,20 @@
    "color": "#0e7c86"
   },
   {
+   "label": "Service Contract",
+   "link_to": "Service Contract",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "#5cb531"
+  },
+  {
+   "label": "Service Vendor",
+   "link_to": "Service Vendor",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "#f08a24"
+  },
+  {
    "label": "Help Desk Question",
    "link_to": "Help Desk Question",
    "type": "DocType",
@@ -105,7 +119,7 @@
    "label": "Technical reports",
    "hidden": 0,
    "is_query_report": 0,
-   "link_count": 6,
+   "link_count": 8,
    "onboard": 0
   },
   {
@@ -157,6 +171,26 @@
    "hidden": 0,
    "onboard": 0,
    "dependencies": "Device Technical Report"
+  },
+  {
+   "type": "Link",
+   "label": "Contract Register",
+   "link_type": "Report",
+   "link_to": "Contract Register",
+   "is_query_report": 1,
+   "hidden": 0,
+   "onboard": 0,
+   "dependencies": "Service Contract"
+  },
+  {
+   "type": "Link",
+   "label": "Vendor Summary",
+   "link_type": "Report",
+   "link_to": "Vendor Summary",
+   "is_query_report": 1,
+   "hidden": 0,
+   "onboard": 0,
+   "dependencies": "Service Vendor"
   },
   {
    "type": "Link",

@@ -30,7 +30,7 @@ from aqarat_it.registry import KINDS
 
 MODULE = "Aqarat IT"
 DI = "Data Import"
-EXCLUDED = frozenset({"Report Part"})
+EXCLUDED = frozenset({"Report Part", "Contract Asset"})
 FILE_EXT = (".csv", ".xlsx", ".xls")
 MAX_BYTES = 50 * 1024 * 1024
 MAX_PACK_FILES = 150

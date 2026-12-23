@@ -13,7 +13,7 @@ from frappe.utils import add_days, add_to_date, now_datetime, nowdate
 KEY = "aqarat_it_demo_records"
 STATE_KEY = "aqarat_it_demo_state"
 # Deleted in this order (what depends on others first).
-ORDER = ["Asset Handover", "Device Technical Report", "Support Ticket", "Hardware Request", "Access Request", "Help Desk Question", "Device Asset"]
+ORDER = ["Asset Handover", "Device Technical Report", "Support Ticket", "Hardware Request", "Access Request", "Help Desk Question", "Service Contract", "Device Asset", "Service Vendor"]
 
 
 # ───────────────────────── state ─────────────────────────
@@ -82,6 +82,15 @@ def run_load():
 		people = _people()
 		me = people[0]
 
+		set_state("loading", "vendors")
+		for vname, vtype, contact, phone, city in (
+			("Jarir Business", "Hardware Supplier", "Sales Desk", "920000089", "Jeddah"),
+			("Gulf Network Partners", "Network and Telecom", "Khalid Support", "0126000000", "Jeddah"),
+			("TechCare Maintenance", "Maintenance and Support", "Service Desk", "0112000000", "Riyadh"),
+		):
+			if not frappe.db.exists("Service Vendor", vname):
+				_make("Service Vendor", {"vendor_name": vname, "vendor_type": vtype, "contact_person": contact, "phone": phone, "city": city, "status": "Active"}, rec)
+
 		set_state("loading", "devices")
 		assets = []
 		for tag, name, cat, brand, model, serial, cost, os_, cpu, ram, storage, dept, warranty_years in ASSETS:
@@ -89,10 +98,21 @@ def run_load():
 				continue
 			assets.append(_make("Device Asset", {
 				"asset_tag": tag, "asset_name": name, "asset_category": cat, "brand": brand, "model": model, "serial_no": serial, "purchase_cost": cost,
-				"purchase_date": add_days(nowdate(), -365), "warranty_expiry": add_days(nowdate(), int(warranty_years * 365)), "supplier": "Jarir Business",
+				"purchase_date": add_days(nowdate(), -365), "warranty_expiry": add_days(nowdate(), int(warranty_years * 365)), "vendor": "Jarir Business" if cat != "Network Equipment" else "Gulf Network Partners",
 				"operating_system": os_, "cpu": cpu, "ram_gb": ram, "storage_gb": storage, "department": dept, "location": "Jeddah HQ", "status": "In Stock",
 				"next_inspection_date": add_days(nowdate(), 10 if tag == "LTP-0001" else 120),
 			}, rec))
+
+		set_state("loading", "contracts")
+		if assets:
+			_make("Service Contract", {"contract_title": "Laptop maintenance and support", "contract_type": "Maintenance and Support", "vendor": "TechCare Maintenance",
+				"contract_no": "TC-2026-114", "status": "Active", "start_date": add_days(nowdate(), -200), "end_date": add_days(nowdate(), 165), "contract_value": 36000,
+				"billing_cycle": "Quarterly", "contract_owner": me, "assets": [{"asset": a.name} for a in assets[:3]]}, rec)
+			_make("Service Contract", {"contract_title": "Internet line - head office", "contract_type": "Internet and Telecom", "vendor": "Gulf Network Partners",
+				"contract_no": "GNP-77", "status": "Active", "start_date": add_days(nowdate(), -340), "end_date": add_days(nowdate(), 25), "contract_value": 54000,
+				"billing_cycle": "Monthly", "contract_owner": me}, rec)
+			_make("Service Contract", {"contract_title": "Antivirus licences (50 users)", "contract_type": "Software License", "vendor": "Jarir Business",
+				"status": "Active", "start_date": add_days(nowdate(), -400), "end_date": add_days(nowdate(), -10), "contract_value": 9500, "billing_cycle": "Annual", "contract_owner": me}, rec)
 
 		set_state("loading", "handovers")
 		for i, a in enumerate(assets[:3]):

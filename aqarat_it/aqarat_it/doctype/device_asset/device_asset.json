@@ -23,6 +23,7 @@
   "sb_4",
   "assigned_to",
   "assigned_to_name",
+  "device_username",
   "cb_5",
   "department",
   "location",
@@ -30,8 +31,9 @@
   "purchase_date",
   "purchase_cost",
   "cb_7",
-  "supplier",
+  "vendor",
   "warranty_expiry",
+  "supplier",
   "sb_8",
   "operating_system",
   "cpu",
@@ -162,6 +164,13 @@
    "read_only": 1
   },
   {
+   "fieldname": "device_username",
+   "fieldtype": "Data",
+   "label": "Username",
+   "in_standard_filter": 1,
+   "description": "Login name of the person using the device."
+  },
+  {
    "fieldname": "cb_5",
    "fieldtype": "Column Break"
   },
@@ -195,14 +204,23 @@
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "supplier",
-   "fieldtype": "Data",
-   "label": "Supplier"
+   "fieldname": "vendor",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Service Vendor",
+   "in_standard_filter": 1
   },
   {
    "fieldname": "warranty_expiry",
    "fieldtype": "Date",
    "label": "Warranty expiry"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Data",
+   "label": "Supplier (legacy)",
+   "hidden": 1,
+   "read_only": 1
   },
   {
    "fieldname": "sb_8",
@@ -432,6 +450,6 @@
  "autoname": "format:AST-{#####}",
  "title_field": "asset_name",
  "show_title_field_in_link": 1,
- "search_fields": "asset_tag,asset_name,serial_no,assigned_to_name,brand,model",
+ "search_fields": "asset_tag,asset_name,serial_no,assigned_to_name,device_username,brand,model",
  "image_field": "image"
 }

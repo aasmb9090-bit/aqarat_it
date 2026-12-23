@@ -10,3 +10,8 @@
 - **Technical reports**: inspection / repair / diagnostic / upgrade / decommission with condition snapshot, parts and cost; the latest report updates the asset's health and next inspection.
 - Six script reports (inventory, warranty expiry, handover log, technical reports, maintenance cost by asset, ticket summary), weekly warranty and daily overdue-ticket digests.
 - FAQ in both languages, Contact IT page, demo data loader, data import / export.
+
+## 1.1.0
+- Assets: **Username** field (filled from the employee when a device is issued, cleared on return).
+- New tab **Contract management** (Service Contract) and new tab **Vendors** (Service Vendor); assets now link to a vendor (a patch converts the old free-text supplier).
+- Reports: Contract Register, Vendor Summary. Daily contract status refresh and weekly contract digest.
