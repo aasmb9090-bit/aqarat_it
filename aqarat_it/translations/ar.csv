@@ -626,3 +626,118 @@ The end date cannot be before the start date.,لا يمكن أن يسبق تار
 Contracts ending soon or expired,عقود تنتهي قريباً أو منتهية
 {0} is used by {1} records and cannot be deleted. Mark it Inactive instead.,{0} مستخدم في {1} سجلات ولا يمكن حذفه. غيّر حالته إلى غير نشط.
 Draft ,مسودة
+Access follows the user's ERPNext account. The roles set here also apply in ERPNext.,الصلاحيات مرتبطة بحساب المستخدم في ERPNext، والأدوار المحددة هنا تسري في ERPNext أيضاً.
+Access level,مستوى الصلاحية
+Access updated,تم تحديث الصلاحيات
+Account disabled,تم تعطيل الحساب
+Account enabled,تم تفعيل الحساب
+Add a rule,إضافة قاعدة
+Add a user,إضافة مستخدم
+Administrator,المسؤول
+Administrators,المسؤولون
+Administrators and limited administrators,المسؤولون والمسؤولون بصلاحيات محددة
+All levels,كل المستويات
+Ask for before the change,اطلب قبل التغيير
+"Assets, handovers and technical reports",الأصول والتسليم والتقارير التقنية
+Assign to the user,إسناد إلى المستخدم
+Available when the status is,يظهر عندما تكون الحالة
+Button,الزر
+Cannot open the help desk,لا يستطيع فتح مكتب المساعدة
+"Choose who may run each report, or switch a report off. Administrators always can.",حدد من يستطيع تشغيل كل تقرير أو أوقف التقرير. المسؤولون يستطيعون دائماً.
+Contact details and notices,بيانات التواصل والتنبيهات
+Create,إنشاء
+Creates the account in ERPNext and gives it help desk access.,ينشئ الحساب في ERPNext ويمنحه صلاحية الدخول إلى مكتب المساعدة.
+Daily list of overdue tickets,قائمة يومية بالتذاكر المتأخرة
+Default workflow restored,تمت استعادة سير العمل الافتراضي
+Disable account,تعطيل الحساب
+Disabled,معطّل
+E-mail the administrators when a hardware or access request is submitted,إرسال بريد للمسؤولين عند تقديم طلب أجهزة أو صلاحيات
+E-mail the employee a confirmation when a device handover is submitted,إرسال تأكيد بالبريد للموظف عند اعتماد تسليم جهاز
+E-mail the technician when a ticket is assigned to them,إرسال بريد للفني عند إسناد تذكرة إليه
+ERPNext users,مستخدمو ERPNext
+"Each rule is a button on the record. It also decides who may change the status, in ERPNext as well. Administrators are never blocked.",كل قاعدة هي زر على السجل، وتحدد أيضاً من يستطيع تغيير الحالة (في ERPNext كذلك). المسؤولون لا يُمنعون أبداً.
+Enable account,تفعيل الحساب
+Enabled,مفعّل
+"Everything, including Settings",كل شيء بما في ذلك الإعدادات
+First name,الاسم الأول
+Give access,منح الصلاحية
+Give access to all employees,منح الصلاحية لكل الموظفين
+Last name,اسم العائلة
+Limited Administrator,مسؤول بصلاحيات محددة
+Limited administrators with the Reports permission,المسؤولون المحدودون الحاصلون على صلاحية التقارير
+Main button,الزر الرئيسي
+Minimum access level,الحد الأدنى لمستوى الصلاحية
+No access,بدون صلاحية
+No rules: nothing restricts the status of these records and there are no status buttons.,لا توجد قواعد: لا قيود على حالة هذه السجلات ولا أزرار للحالة.
+No users found,لا يوجد مستخدمون
+Normal,عادي
+Nothing,لا شيء
+Only the areas you tick below,فقط المجالات التي تحددها أدناه
+Open the ERPNext user,فتح المستخدم في ERPNext
+Report access saved,تم حفظ صلاحيات التقرير
+Report setup,إعداد التقارير
+Restore the default workflow,استعادة سير العمل الافتراضي
+Search users,ابحث عن مستخدم
+Send the lists to,إرسال القوائم إلى
+Send the welcome e-mail with the password link,إرسال رسالة الترحيب مع رابط كلمة المرور
+Settings,الإعدادات
+Settings saved,تم حفظ الإعدادات
+Something went wrong,حدث خطأ ما
+Statuses,الحالات
+Style,النمط
+"Submits requests and sees their own tickets, devices and receipts",يقدّم الطلبات ويرى تذاكره وأجهزته وسنداته فقط
+Technicians,الفنيون
+This is a System Manager account; it always has administrator access. Change it in ERPNext.,هذا حساب مدير نظام وله صلاحية المسؤول دائماً. عدّله من ERPNext.
+"Tickets, requests and FAQ",التذاكر والطلبات والأسئلة الشائعة
+To status,إلى الحالة
+User created,تم إنشاء المستخدم
+Users,المستخدمون
+Users and access,المستخدمون والصلاحيات
+Users and access (Technician and User levels),المستخدمون والصلاحيات (مستويا الفني والمستخدم)
+"Users, access, workflow, reports and notifications",المستخدمون والصلاحيات وسير العمل والتقارير والإشعارات
+Warning (red),تحذير (أحمر)
+Weekly list of contracts that are ending,قائمة أسبوعية بالعقود التي تنتهي
+Weekly list of warranties that are ending,قائمة أسبوعية بالضمانات التي تنتهي
+What this administrator may manage,ما يستطيع هذا المسؤول إدارته
+Workflow,سير العمل
+Workflow of requests and inquiries,سير عمل الطلبات والاستفسارات
+Workflow saved,تم حفظ سير العمل
+"Works tickets, devices, handovers and technical reports",يعالج التذاكر والأجهزة والتسليم والتقارير التقنية
+{0} ERPNext users have no help desk access yet. They will become Users: they can submit tickets and requests and see their own records.,يوجد {0} مستخدماً في ERPNext بلا صلاحية لمكتب المساعدة. سيصبحون مستخدمين: يقدّمون التذاكر والطلبات ويرون سجلاتهم فقط.
+{0} users were given access,تم منح {0} مستخدماً الصلاحية
+Applies to,ينطبق على
+From status,من الحالة
+Help Desk Report Access,صلاحية تقرير
+Help Desk Workflow Rule,قاعدة سير العمل
+Report access,صلاحيات التقارير
+Workflow rules,قواعد سير العمل
+Workflow initialised,تهيئة سير العمل
+Role,الدور
+Scheduled e-mails,الرسائل المجدولة
+Ask for,اطلب
+"One or several statuses, separated by commas.",حالة أو أكثر مفصولة بفواصل.
+New request,طلب جديد
+Open the handover,افتح العملية
+A ticket was assigned to you,تم إسناد تذكرة إليك
+Device,الجهاز
+Device handover receipt,سند تسليم واستلام جهاز
+Limited administrator,مسؤول بصلاحيات محددة
+Choose an access level.,اختر مستوى الصلاحية.
+Enter a number of days between 1 and 730.,أدخل عدداً من الأيام بين 1 و730.
+Enter a valid e-mail address.,أدخل بريداً إلكترونياً صحيحاً.
+Every rule needs a button name.,كل قاعدة تحتاج إلى اسم للزر.
+First name is required.,الاسم الأول مطلوب.
+Only an administrator can give or change administrator access.,المسؤول وحده يستطيع منح صلاحيات المسؤولين أو تغييرها.
+There must be at least one administrator.,يجب أن يبقى مسؤول واحد على الأقل.
+You cannot change your own access level.,لا يمكنك تغيير مستوى صلاحيتك.
+You cannot disable your own account.,لا يمكنك تعطيل حسابك.
+Rule '{0}': choose an access level.,القاعدة '{0}': اختر مستوى الصلاحية.
+Rule '{0}': choose at least one status to start from.,القاعدة '{0}': اختر حالة واحدة على الأقل للبدء منها.
+Rule '{0}': choose the status it leads to.,القاعدة '{0}': اختر الحالة التي تؤدي إليها.
+Rule '{0}': this field cannot be asked for.,القاعدة '{0}': لا يمكن طلب هذا الحقل.
+The workflow does not allow changing the status from {0} to {1} for your access level.,لا يسمح سير العمل بتغيير الحالة من {0} إلى {1} لمستوى صلاحيتك.
+{0} already has an ERPNext account. Find the user in the list and give access there.,{0} لديه حساب في ERPNext. ابحث عنه في القائمة وامنحه الصلاحية.
+{0} is a System Manager; change that account in ERPNext.,{0} مدير نظام؛ عدّل حسابه من ERPNext.
+{0} overdue help desk tickets,{0} تذكرة متأخرة
+Please describe the resolution before resolving or closing the ticket.,يرجى كتابة الحل قبل حل التذكرة أو إغلاقها.
+Status updated,تم تحديث الحالة

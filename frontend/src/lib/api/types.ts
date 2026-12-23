@@ -46,7 +46,7 @@ export interface NavExtra {
 
 export interface Bootstrap {
 	today: string;
-	user: { name: string; full_name: string; is_manager: boolean; is_staff: boolean; image?: string | null };
+	user: { name: string; full_name: string; is_manager: boolean; is_staff: boolean; level: string; capabilities: string[]; can_settings: boolean; image?: string | null };
 	lang: string;
 	defaults: { company?: string | null; currency?: string | null };
 	groups: NavGroup[];

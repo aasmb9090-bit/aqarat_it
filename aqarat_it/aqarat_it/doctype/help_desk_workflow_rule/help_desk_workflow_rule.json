@@ -1,0 +1,112 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-12-20 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "applies_to",
+  "from_status",
+  "action_label",
+  "to_status",
+  "min_level",
+  "assign_to_me",
+  "prompt_field",
+  "prompt_required",
+  "is_primary",
+  "tone",
+  "enabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "applies_to",
+   "fieldtype": "Select",
+   "label": "Applies to",
+   "options": "Support Ticket\nHardware Request\nAccess Request",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "from_status",
+   "fieldtype": "Data",
+   "label": "From status",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "One or several statuses, separated by commas."
+  },
+  {
+   "fieldname": "action_label",
+   "fieldtype": "Data",
+   "label": "Button",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "to_status",
+   "fieldtype": "Data",
+   "label": "To status",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "min_level",
+   "fieldtype": "Select",
+   "label": "Minimum access level",
+   "options": "Technician\nLimited Administrator\nAdministrator",
+   "default": "Technician",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "assign_to_me",
+   "fieldtype": "Check",
+   "label": "Assign to the user"
+  },
+  {
+   "fieldname": "prompt_field",
+   "fieldtype": "Data",
+   "label": "Ask for"
+  },
+  {
+   "fieldname": "prompt_required",
+   "fieldtype": "Check",
+   "label": "Required"
+  },
+  {
+   "fieldname": "is_primary",
+   "fieldtype": "Check",
+   "label": "Main button"
+  },
+  {
+   "fieldname": "tone",
+   "fieldtype": "Select",
+   "label": "Style",
+   "options": "default\ndanger",
+   "default": "default"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1
+  }
+ ],
+ "icon": "monitor",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-20 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Aqarat IT",
+ "name": "Help Desk Workflow Rule",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "allow_import": 0,
+ "quick_entry": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

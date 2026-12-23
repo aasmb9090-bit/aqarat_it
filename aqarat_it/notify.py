@@ -27,7 +27,7 @@ def ticket_created(doc):
 	s = _settings()
 	if not s.notify_new_tickets:
 		return
-	to = [s.support_email, doc.assigned_to]
+	to = [s.support_email] + ([doc.assigned_to] if s.notify_assignee else [])
 	_send(
 		to,
 		"[{0}] {1}".format(doc.name, doc.subject),
@@ -65,6 +65,58 @@ def request_decided(doc, label):
 		"<p>{0} (<b>{1}</b>) — {2}: <b>{3}</b></p>{4}<p><a href='{5}'>{6}</a></p>".format(
 			label, frappe.utils.escape_html(doc.get("item_description") or doc.get("system_name") or doc.name), _("status"), _(doc.status),
 			("<p>" + frappe.utils.escape_html(doc.decision_notes) + "</p>") if doc.decision_notes else "", _link(route + doc.name), _("Open the request"),
+		),
+		(doc.doctype, doc.name),
+	)
+
+
+def users_with_roles(roles):
+	"""E-mail addresses of the enabled users that hold any of the roles."""
+	names = frappe.get_all("Has Role", filters={"role": ["in", list(roles)], "parenttype": "User"}, pluck="parent")
+	return [u for u in dict.fromkeys(names) if u not in ("Administrator", "Guest") and frappe.db.get_value("User", u, "enabled")]
+
+
+def ticket_assigned(doc):
+	s = _settings()
+	if not s.notify_assignee or doc.assigned_to == frappe.session.user:
+		return
+	_send(
+		[doc.assigned_to],
+		"[{0}] {1}".format(doc.name, _("A ticket was assigned to you")),
+		"<p>{0}: <b>{1}</b></p><p>{2}: {3}</p><p><a href='{4}'>{5}</a></p>".format(
+			_("Ticket"), frappe.utils.escape_html(doc.subject), _("Priority"), _(doc.priority or ""), _link("tickets/" + doc.name), _("Open the ticket"),
+		),
+		(doc.doctype, doc.name),
+	)
+
+
+def request_created(doc, label):
+	"""A new hardware / access request: the administrators are the ones who approve."""
+	s = _settings()
+	if not s.notify_new_requests:
+		return
+	route = "hardware-requests/" if doc.doctype == "Hardware Request" else "access-requests/"
+	_send(
+		users_with_roles({"IT Manager", "IT Supervisor", "IT Tickets Admin"}) + [s.support_email],
+		"[{0}] {1}".format(doc.name, _("New request")),
+		"<p>{0} (<b>{1}</b>) — {2}: {3}</p><p><a href='{4}'>{5}</a></p>".format(
+			label, frappe.utils.escape_html(doc.get("item_description") or doc.get("system_name") or doc.name), _("Requester"),
+			frappe.utils.escape_html(doc.requester_name or doc.requester or ""), _link(route + doc.name), _("Open the request"),
+		),
+		(doc.doctype, doc.name),
+	)
+
+
+def handover_submitted(doc):
+	s = _settings()
+	if not s.notify_handover or not doc.employee:
+		return
+	_send(
+		[doc.employee],
+		"[{0}] {1}".format(doc.name, _("Device handover receipt")),
+		"<p>{0}: <b>{1}</b> — {2}: <b>{3}</b></p><p>{4}</p><p><a href='{5}'>{6}</a></p>".format(
+			_("Device"), frappe.utils.escape_html(doc.asset_name or doc.asset), _("Handover type"), _(doc.handover_type),
+			frappe.utils.escape_html(doc.accessories or ""), _link("handovers/" + doc.name), _("Open the handover"),
 		),
 		(doc.doctype, doc.name),
 	)

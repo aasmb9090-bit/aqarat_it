@@ -15,10 +15,24 @@ environment as the Legal app: a `registry.py` describes screens, forms and actio
 - **Reports** – Asset Inventory, Warranty Expiry, Asset Handover Log, Device Technical Reports, Maintenance Cost by Asset, Ticket Summary, Contract Register, Vendor Summary.
 - **FAQ** (Arabic and English answers), **Contact IT**, notices and contacts from *Help Desk Settings*.
 
-## Roles
-`IT Manager` (everything) · `IT Agent` (work tickets, assets, handovers, reports) · `IT Viewer` (read) ·
-`Help Desk User` (employees: submit tickets and requests, see own tickets, own devices and receipts, FAQ). System Manager always has full access.
-Give employees the role **Help Desk User**.
+## Access levels (linked to the ERPNext users)
+Settings → *Users and access* lists the ERPNext users and sets one of four levels; they are ordinary Frappe roles, so they hold in Desk too.
+
+| Level | Role | May |
+|---|---|---|
+| Administrator (المسؤول) | `IT Manager` | everything, including Settings |
+| Limited Administrator (مسؤول بصلاحيات محددة) | `IT Supervisor` + capability roles | only what is ticked: tickets / assets / contracts and vendors / reports / users |
+| Technician (الفني) | `IT Agent` | works tickets, devices, handovers and technical reports; reads contracts |
+| User (المستخدم) | `Help Desk User` | submits tickets and requests; sees own tickets, devices and receipts |
+
+System Manager is always an administrator. "Give access to all employees" gives the User level to every ERPNext user linked to an active Employee.
+
+## Settings tab (administrators)
+- **Users and access** – set the level, add a user (creates the ERPNext account), disable an account.
+- **Workflow** – the buttons and allowed status changes of tickets, hardware requests and access requests (who may do each step); enforced in Desk too.
+- **Report setup** – who may run each report, or switch it off.
+- **Notifications** – which e-mails are sent (new ticket, status change, assignment, new request, handover receipt, weekly and daily lists).
+- **General** – contact details and the notice shown before submitting.
 
 ## Install (same bench as Legal)
 ```bash

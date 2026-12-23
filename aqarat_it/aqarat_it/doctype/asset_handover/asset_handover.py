@@ -24,6 +24,9 @@ class AssetHandover(Document):
 			frappe.throw(_("The employee must acknowledge receipt before the handover is submitted."))
 
 	def on_submit(self):
+		from aqarat_it.notify import handover_submitted
+
+		handover_submitted(self)
 		if self.handover_type == "Issue":
 			username = frappe.db.get_value("User", self.employee, "username") or self.employee.split("@")[0]
 			frappe.db.set_value("Device Asset", self.asset, {"status": "Assigned", "assigned_to": self.employee, "device_username": username, "department": self.department or None})

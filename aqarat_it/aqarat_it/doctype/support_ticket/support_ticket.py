@@ -5,8 +5,15 @@ from frappe.model.document import Document
 
 class SupportTicket(Document):
 	def validate(self):
+		from aqarat_it.workflow import enforce
+
+		enforce(self)
 		if self.is_new():
 			self.apply_category_defaults()
+			if not self.department:
+				from aqarat_it.directory import employee_department
+
+				self.department = employee_department(self.requester)
 		if self.status in ("Resolved", "Closed"):
 			if not self.resolution:
 				frappe.throw(_("Please describe the resolution before resolving or closing the ticket."))
@@ -39,3 +46,7 @@ class SupportTicket(Document):
 			from aqarat_it.notify import ticket_status_changed
 
 			ticket_status_changed(self)
+		if before and before.assigned_to != self.assigned_to and self.assigned_to:
+			from aqarat_it.notify import ticket_assigned
+
+			ticket_assigned(self)

@@ -28,6 +28,8 @@ has_permission = {
 }
 
 # ── Installation / Migration ─────────────────────────────────────────────────
+before_install = "aqarat_it.install.ensure_roles"
+before_migrate = "aqarat_it.install.ensure_roles"
 after_install = "aqarat_it.install.after_install"
 after_migrate = "aqarat_it.setup.after_migrate"
 

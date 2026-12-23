@@ -12,6 +12,7 @@ from frappe import _
 from frappe.utils import cint, flt
 
 from aqarat_it.access import is_staff, require_app
+from aqarat_it.workflow import workflow_actions
 from aqarat_it.app_api.common import (
 	context_token,
 	count,
@@ -371,7 +372,7 @@ def get_document(kind, name):
 		)
 
 	submittable = bool(meta.is_submittable)
-	actions = [public_action(doc, a) for a in spec.get("actions", []) if action_allowed(doc, a)]
+	actions = [public_action(doc, a) for a in spec.get("actions", []) + workflow_actions(spec, doc) if action_allowed(doc, a)]
 	shortcuts = []
 	for s in spec.get("shortcuts", []):
 		target = KINDS.get(s["kind"])
@@ -463,7 +464,7 @@ def run_action(kind, name, action, params=None):
 	spec = get_kind(kind)
 	doc = get_doc_checked(spec["doctype"], name)
 	_assert_in_kind(spec, doc)
-	definition = next((a for a in spec.get("actions", []) if a["key"] == action), None)
+	definition = next((a for a in spec.get("actions", []) + workflow_actions(spec, doc) if a["key"] == action), None)
 	if not definition or not action_allowed(doc, definition):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 

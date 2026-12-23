@@ -4,7 +4,8 @@ import frappe
 from frappe import _
 from frappe.utils import nowdate
 
-from aqarat_it.access import is_manager, is_staff, require_app
+from aqarat_it.access import can_settings, is_manager, is_staff, require_app
+from aqarat_it.api.security import capabilities_of, level_of
 from aqarat_it.app_api.common import default_company, parse
 from aqarat_it.app_api.documents import (
 	base_filters,
@@ -31,6 +32,9 @@ def bootstrap():
 			"full_name": frappe.utils.get_fullname(user),
 			"is_manager": bool(is_manager()),
 			"is_staff": bool(is_staff()),
+			"level": level_of(),
+			"capabilities": capabilities_of(),
+			"can_settings": bool(can_settings()),
 			"image": frappe.db.get_value("User", user, "user_image"),
 		},
 		"lang": frappe.local.lang,

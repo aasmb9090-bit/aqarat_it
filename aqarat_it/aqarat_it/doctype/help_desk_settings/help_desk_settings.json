@@ -17,7 +17,21 @@
   "sb_32",
   "notify_new_tickets",
   "notify_requester",
-  "warranty_alert_days"
+  "notify_assignee",
+  "notify_new_requests",
+  "notify_handover",
+  "sb_33",
+  "digest_overdue_tickets",
+  "digest_warranty",
+  "digest_contracts",
+  "cb_34",
+  "digest_recipients",
+  "warranty_alert_days",
+  "sb_35",
+  "workflow_rules",
+  "workflow_initialised",
+  "sb_36",
+  "report_access"
  ],
  "fields": [
   {
@@ -85,10 +99,91 @@
    "default": "1"
   },
   {
+   "fieldname": "notify_assignee",
+   "fieldtype": "Check",
+   "label": "E-mail the technician when a ticket is assigned to them",
+   "default": "1"
+  },
+  {
+   "fieldname": "notify_new_requests",
+   "fieldtype": "Check",
+   "label": "E-mail the administrators when a hardware or access request is submitted",
+   "default": "1"
+  },
+  {
+   "fieldname": "notify_handover",
+   "fieldtype": "Check",
+   "label": "E-mail the employee a confirmation when a device handover is submitted",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_33",
+   "fieldtype": "Section Break",
+   "label": "Scheduled e-mails"
+  },
+  {
+   "fieldname": "digest_overdue_tickets",
+   "fieldtype": "Check",
+   "label": "Daily list of overdue tickets",
+   "default": "1"
+  },
+  {
+   "fieldname": "digest_warranty",
+   "fieldtype": "Check",
+   "label": "Weekly list of warranties that are ending",
+   "default": "1"
+  },
+  {
+   "fieldname": "digest_contracts",
+   "fieldtype": "Check",
+   "label": "Weekly list of contracts that are ending",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb_34",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "digest_recipients",
+   "fieldtype": "Select",
+   "label": "Send the lists to",
+   "options": "Administrators\nAdministrators and limited administrators",
+   "default": "Administrators"
+  },
+  {
    "fieldname": "warranty_alert_days",
    "fieldtype": "Int",
    "label": "Warn about warranties expiring within (days)",
    "default": "60"
+  },
+  {
+   "fieldname": "sb_35",
+   "fieldtype": "Section Break",
+   "label": "Workflow"
+  },
+  {
+   "fieldname": "workflow_rules",
+   "fieldtype": "Table",
+   "label": "Workflow rules",
+   "options": "Help Desk Workflow Rule"
+  },
+  {
+   "fieldname": "workflow_initialised",
+   "fieldtype": "Check",
+   "label": "Workflow initialised",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_36",
+   "fieldtype": "Section Break",
+   "label": "Report access"
+  },
+  {
+   "fieldname": "report_access",
+   "fieldtype": "Table",
+   "label": "Report access",
+   "options": "Help Desk Report Access"
   }
  ],
  "icon": "settings",

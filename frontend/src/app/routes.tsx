@@ -50,6 +50,7 @@ export const routes: RouteObject[] = [
 			{ path: "reports", lazy: page(() => import("@/features/reports/ReportsPage"), "ReportsPage") },
 			{ path: "reports/custom/:name", lazy: page(() => import("@/features/reports/CustomReportView"), "CustomReportView") },
 			{ path: "exchange", lazy: page(() => import("@/features/exchange/ExchangePage"), "ExchangePage") },
+			{ path: "settings", lazy: page(() => import("@/features/settings/SettingsPage"), "SettingsPage") },
 			{ path: "help", lazy: page(() => import("@/features/portal/FaqPage"), "FaqPage") },
 			{ path: "contact", lazy: page(() => import("@/features/portal/ContactPage"), "ContactPage") },
 			{ path: ":kind", lazy: page(() => import("@/features/docs/DocListPage"), "DocListPage") },

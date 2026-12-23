@@ -76,17 +76,7 @@ KINDS = {
 		"related": [
 			{"title": "Technical reports", "kind": "tech-reports", "link_field": "ticket"},
 		],
-		"actions": [
-			{"key": "take", "label": "Assign to me", "staff": True, "primary": True, "set": {"assigned_to": "{user}", "status": "In Progress"},
-			 "when": {"status": ["Open", "In Progress", "Waiting for User"]}, "message": "Ticket assigned to you"},
-			{"key": "wait", "label": "Waiting for the user", "staff": True, "set": {"status": "Waiting for User"},
-			 "when": {"status": ["Open", "In Progress"]}, "message": "Ticket is waiting for the user"},
-			{"key": "resolve", "label": "Resolve", "staff": True, "primary": True, "set": {"resolution": "{resolution}", "status": "Resolved"},
-			 "params": [{"name": "resolution", "label": "Resolution", "type": "Small Text", "reqd": 1}],
-			 "when": {"status": ["Open", "In Progress", "Waiting for User"]}, "message": "Ticket resolved"},
-			{"key": "close", "label": "Close", "staff": True, "set": {"status": "Closed"}, "when": {"status": ["Resolved"]}, "message": "Ticket closed"},
-			{"key": "reopen", "label": "Reopen", "staff": True, "set": {"status": "In Progress"}, "when": {"status": ["Resolved", "Closed"]}, "message": "Ticket reopened"},
-		],
+		# The status buttons come from the workflow rules (Settings > Workflow), see aqarat_it/workflow.py.
 		"shortcuts": [
 			{"label": "New technical report", "kind": "tech-reports", "prefill": {"ticket": "{name}", "asset": "{asset}"}, "when": {"status": OPEN_TICKET}},
 		],
@@ -132,14 +122,7 @@ KINDS = {
 			("decision_notes", "Decision notes", "Small Text"),
 			("fulfilled_asset", "Device provided", "Data", "assets"),
 		],
-		"actions": [
-			{"key": "approve", "label": "Approve", "staff": True, "primary": True, "set": {"status": "Approved"}, "when": {"status": ["Pending"]}, "message": "Request approved"},
-			{"key": "reject", "label": "Reject", "staff": True, "tone": "danger", "set": {"status": "Rejected", "decision_notes": "{decision_notes}"},
-			 "params": [{"name": "decision_notes", "label": "Reason", "type": "Small Text", "reqd": 1}], "when": {"status": ["Pending", "Approved"]}, "message": "Request rejected"},
-			{"key": "fulfil", "label": "Mark as fulfilled", "staff": True, "primary": True, "set": {"status": "Fulfilled", "fulfilled_asset": "{asset}"},
-			 "params": [{"name": "asset", "label": "Device provided", "type": "Link", "options": "Device Asset"}], "when": {"status": ["Approved"]}, "message": "Request fulfilled"},
-			{"key": "cancel", "label": "Cancel request", "set": {"status": "Cancelled"}, "confirm": "Cancel this request?", "staff": True, "when": {"status": ["Pending"]}, "message": "Request cancelled"},
-		],
+		# The status buttons come from the workflow rules (Settings > Workflow), see aqarat_it/workflow.py.
 		"shortcuts": [
 			{"label": "Issue the device", "kind": "handovers", "prefill": {"handover_type": "Issue", "asset": "{fulfilled_asset}", "employee": "{requester}"}, "when": {"status": ["Approved", "Fulfilled"]}},
 		],
@@ -180,12 +163,7 @@ KINDS = {
 			("approver", "Decided by", "Data"),
 			("decision_notes", "Decision notes", "Small Text"),
 		],
-		"actions": [
-			{"key": "approve", "label": "Approve", "staff": True, "primary": True, "set": {"status": "Approved"}, "when": {"status": ["Pending"]}, "message": "Request approved"},
-			{"key": "reject", "label": "Reject", "staff": True, "tone": "danger", "set": {"status": "Rejected", "decision_notes": "{decision_notes}"},
-			 "params": [{"name": "decision_notes", "label": "Reason", "type": "Small Text", "reqd": 1}], "when": {"status": ["Pending", "Approved"]}, "message": "Request rejected"},
-			{"key": "complete", "label": "Mark as completed", "staff": True, "primary": True, "set": {"status": "Completed"}, "when": {"status": ["Approved"]}, "message": "Request completed"},
-		],
+		# The status buttons come from the workflow rules (Settings > Workflow), see aqarat_it/workflow.py.
 		"form": {
 			"sections": [
 				{"title": "Request", "fields": ["system_name", "access_type", "permission_level", "needed_until"]},

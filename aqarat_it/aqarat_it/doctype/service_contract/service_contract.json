@@ -10,23 +10,23 @@
   "contract_type",
   "vendor",
   "status",
-  "cb_37",
+  "cb_41",
   "contract_no",
   "contract_owner",
   "renewed_from",
-  "sb_38",
+  "sb_42",
   "start_date",
   "end_date",
-  "cb_39",
+  "cb_43",
   "signed_date",
   "auto_renew",
   "renewal_notice_days",
-  "sb_40",
+  "sb_44",
   "contract_value",
   "billing_cycle",
-  "cb_41",
+  "cb_45",
   "payment_terms",
-  "sb_42",
+  "sb_46",
   "scope",
   "terms",
   "assets",
@@ -80,7 +80,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_37",
+   "fieldname": "cb_41",
    "fieldtype": "Column Break"
   },
   {
@@ -104,7 +104,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "sb_38",
+   "fieldname": "sb_42",
    "fieldtype": "Section Break",
    "label": "Period"
   },
@@ -124,7 +124,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_39",
+   "fieldname": "cb_43",
    "fieldtype": "Column Break"
   },
   {
@@ -144,7 +144,7 @@
    "default": "60"
   },
   {
-   "fieldname": "sb_40",
+   "fieldname": "sb_44",
    "fieldtype": "Section Break",
    "label": "Value"
   },
@@ -161,7 +161,7 @@
    "options": "\nOne-time\nMonthly\nQuarterly\nSemi-annual\nAnnual"
   },
   {
-   "fieldname": "cb_41",
+   "fieldname": "cb_45",
    "fieldtype": "Column Break"
   },
   {
@@ -170,7 +170,7 @@
    "label": "Payment terms"
   },
   {
-   "fieldname": "sb_42",
+   "fieldname": "sb_46",
    "fieldtype": "Section Break",
    "label": "Scope"
   },
@@ -242,16 +242,16 @@
   {
    "role": "IT Agent",
    "read": 1,
-   "write": 1,
-   "create": 1,
+   "write": 0,
+   "create": 0,
    "delete": 0,
    "submit": 0,
    "cancel": 0,
    "amend": 0,
    "report": 1,
-   "export": 1,
+   "export": 0,
    "import": 0,
-   "share": 1,
+   "share": 0,
    "print": 1,
    "email": 0,
    "permlevel": 0
@@ -271,6 +271,23 @@
    "share": 0,
    "print": 1,
    "email": 0,
+   "permlevel": 0
+  },
+  {
+   "role": "IT Contracts Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1,
    "permlevel": 0
   }
  ],

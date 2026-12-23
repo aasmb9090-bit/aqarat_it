@@ -8,19 +8,19 @@
   "vendor_name",
   "vendor_type",
   "status",
-  "cb_33",
+  "cb_37",
   "contact_person",
   "phone",
   "email",
   "website",
-  "sb_34",
+  "sb_38",
   "city",
   "address",
-  "cb_35",
+  "cb_39",
   "tax_number",
   "commercial_registration",
   "payment_terms",
-  "sb_36",
+  "sb_40",
   "notes"
  ],
  "fields": [
@@ -52,7 +52,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_33",
+   "fieldname": "cb_37",
    "fieldtype": "Column Break"
   },
   {
@@ -77,7 +77,7 @@
    "label": "Website"
   },
   {
-   "fieldname": "sb_34",
+   "fieldname": "sb_38",
    "fieldtype": "Section Break",
    "label": "Company details"
   },
@@ -92,7 +92,7 @@
    "label": "Address"
   },
   {
-   "fieldname": "cb_35",
+   "fieldname": "cb_39",
    "fieldtype": "Column Break"
   },
   {
@@ -111,7 +111,7 @@
    "label": "Payment terms"
   },
   {
-   "fieldname": "sb_36",
+   "fieldname": "sb_40",
    "fieldtype": "Section Break",
    "label": "Notes"
   },
@@ -167,22 +167,73 @@
   {
    "role": "IT Agent",
    "read": 1,
-   "write": 1,
-   "create": 1,
+   "write": 0,
+   "create": 0,
    "delete": 0,
    "submit": 0,
    "cancel": 0,
    "amend": 0,
    "report": 1,
-   "export": 1,
+   "export": 0,
    "import": 0,
-   "share": 1,
+   "share": 0,
    "print": 1,
    "email": 0,
    "permlevel": 0
   },
   {
    "role": "IT Viewer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 0,
+   "permlevel": 0
+  },
+  {
+   "role": "IT Contracts Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1,
+   "permlevel": 0
+  },
+  {
+   "role": "IT Tickets Admin",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 0,
+   "permlevel": 0
+  },
+  {
+   "role": "IT Assets Admin",
    "read": 1,
    "write": 0,
    "create": 0,

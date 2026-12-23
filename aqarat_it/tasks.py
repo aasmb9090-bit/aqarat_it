@@ -30,6 +30,8 @@ def refresh_contract_status():
 
 def contract_digest():
 	"""Weekly (Monday): contracts that are ending soon or have just expired."""
+	if not _on("digest_contracts"):
+		return
 	rows = frappe.get_all(
 		"Service Contract", filters={"status": ["in", ["Expiring Soon", "Expired"]], "end_date": [">=", add_days(nowdate(), -30)]},
 		fields=["name", "contract_title", "vendor", "end_date", "status"], order_by="end_date asc", limit_page_length=200,
@@ -42,12 +44,23 @@ def contract_digest():
 
 
 def _managers():
-	users = frappe.get_all("Has Role", filters={"role": "IT Manager", "parenttype": "User"}, pluck="parent")
-	return [u for u in users if u not in ("Administrator", "Guest") and frappe.db.get_value("User", u, "enabled")]
+	"""Who gets the scheduled lists (Help Desk Settings > Send the lists to)."""
+	from aqarat_it.notify import users_with_roles
+
+	roles = {"IT Manager"}
+	if frappe.db.get_single_value("Help Desk Settings", "digest_recipients") == "Administrators and limited administrators":
+		roles |= {"IT Supervisor", "IT Tickets Admin", "IT Assets Admin", "IT Contracts Admin"}
+	return users_with_roles(roles)
+
+
+def _on(field):
+	return bool(frappe.db.get_single_value("Help Desk Settings", field))
 
 
 def warranty_digest():
 	"""Weekly (Monday): devices whose warranty ends within the configured number of days."""
+	if not _on("digest_warranty"):
+		return
 	days = frappe.db.get_single_value("Help Desk Settings", "warranty_alert_days") or 60
 	rows = frappe.get_all(
 		"Device Asset", filters={"warranty_expiry": ["between", [nowdate(), add_days(nowdate(), days)]], "status": ["not in", ["Retired", "Lost"]]},
@@ -62,6 +75,8 @@ def warranty_digest():
 
 def overdue_tickets_digest():
 	"""Daily (08:00): tickets past their due time."""
+	if not _on("digest_overdue_tickets"):
+		return
 	rows = frappe.get_all(
 		"Support Ticket", filters={"status": ["in", ["Open", "In Progress", "Waiting for User"]], "due_by": ["<", frappe.utils.now_datetime()]},
 		fields=["name", "subject", "assigned_to", "due_by", "priority"], order_by="due_by asc", limit_page_length=100,

@@ -15,3 +15,8 @@
 - Assets: **Username** field (filled from the employee when a device is issued, cleared on return).
 - New tab **Contract management** (Service Contract) and new tab **Vendors** (Service Vendor); assets now link to a vendor (a patch converts the old free-text supplier).
 - Reports: Contract Register, Vendor Summary. Daily contract status refresh and weekly contract digest.
+
+## 1.2.0
+- Four access levels on ERPNext users: Administrator, Limited Administrator (capability roles), Technician, User.
+- **Settings** tab: users and access, configurable workflow of tickets and requests, report access, notifications, contact details.
+- Employee department filled from the ERPNext Employee record; new e-mails (assignment, new request, handover receipt).

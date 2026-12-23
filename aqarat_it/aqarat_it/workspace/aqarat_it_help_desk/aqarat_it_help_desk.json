@@ -26,10 +26,25 @@
    "role": "IT Manager"
   },
   {
+   "role": "IT Reports Viewer"
+  },
+  {
    "role": "IT Agent"
   },
   {
    "role": "IT Viewer"
+  },
+  {
+   "role": "IT Supervisor"
+  },
+  {
+   "role": "IT Tickets Admin"
+  },
+  {
+   "role": "IT Assets Admin"
+  },
+  {
+   "role": "IT Contracts Admin"
   },
   {
    "role": "Help Desk User"

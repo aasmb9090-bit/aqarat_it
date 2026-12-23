@@ -1,4 +1,4 @@
-import { ArrowLeftRight, BarChart3, CircleHelp, Headset, LayoutDashboard, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, BarChart3, CircleHelp, Headset, LayoutDashboard, type LucideIcon, Settings } from "lucide-react";
 import type { Bootstrap } from "@/lib/api/types";
 import { iconFor } from "@/lib/icons";
 
@@ -55,6 +55,9 @@ export function buildNav(boot: Bootstrap): NavSection[] {
 				...(boot.user.is_manager ? [{ to: "/exchange", label: "Data exchange", icon: ArrowLeftRight }] : []),
 			],
 		});
+	}
+	if (boot.user.can_settings) {
+		sections.push({ key: "settings", label: "", items: [{ to: "/settings", label: "Settings", icon: Settings }] });
 	}
 	return sections;
 }

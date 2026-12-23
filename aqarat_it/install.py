@@ -4,10 +4,16 @@ import frappe
 
 ROLES = [
 	# (role, desk access)
-	("IT Manager", 1),
-	("IT Agent", 1),
-	("IT Viewer", 1),
-	("Help Desk User", 0),
+	("IT Manager", 1),  # Administrator
+	("IT Supervisor", 1),  # Limited Administrator (base role; the capability roles below say what they may manage)
+	("IT Tickets Admin", 1),
+	("IT Assets Admin", 1),
+	("IT Contracts Admin", 1),
+	("IT Reports Viewer", 1),
+	("IT Users Admin", 1),
+	("IT Agent", 1),  # Technician
+	("IT Viewer", 1),  # read-only, kept for existing sites
+	("Help Desk User", 0),  # User (employee)
 ]
 
 # Doctypes the staff pickers read on behalf of the IT roles.
@@ -27,8 +33,17 @@ def ensure_all():
 	from aqarat_it import base_data
 
 	base_data.load()
+	_seed_settings()
 	frappe.db.commit()
 	frappe.clear_cache()
+
+
+def ensure_roles():
+	"""Roles first: reports, workspaces and DocTypes of the app refer to them while they are synced."""
+	try:
+		_create_roles()
+	except Exception as e:  # noqa: BLE001
+		print("Aqarat IT: roles not created yet:", e)
 
 
 def _create_roles():
@@ -56,7 +71,7 @@ def ensure_staff_permissions():
 	"""IT staff read the Frappe data their pickers show. Added as Custom DocPerm rows; existing ones are left alone."""
 	from frappe.permissions import add_permission, update_permission_property
 
-	for role in ("IT Manager", "IT Agent", "IT Viewer"):
+	for role in ("IT Manager", "IT Supervisor", "IT Tickets Admin", "IT Assets Admin", "IT Contracts Admin", "IT Reports Viewer", "IT Users Admin", "IT Agent", "IT Viewer"):
 		for doctype in STAFF_READ:
 			if not frappe.db.exists("DocType", doctype):
 				continue
@@ -66,3 +81,16 @@ def ensure_staff_permissions():
 				add_permission(doctype, role, 0)
 				update_permission_property(doctype, role, 0, "read", 1)
 	frappe.db.commit()
+
+
+def _seed_settings():
+	"""Default workflow rules (once) and the report access chosen in Settings."""
+	from aqarat_it import workflow
+	from aqarat_it.app_api.settings import apply_report_access
+
+	try:
+		workflow.seed()
+		apply_report_access()
+	except Exception as e:  # noqa: BLE001 - never block a migration on optional settings
+		frappe.log_error(frappe.get_traceback(), "Aqarat IT settings seed")
+		print("Aqarat IT: settings not seeded:", e)
