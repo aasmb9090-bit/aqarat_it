@@ -31,3 +31,8 @@
 - New tab **Technicians**: a profile for every user with the Technician level (kept in step by Settings and on migrate): availability, specialization, phone, photo, open and resolved tickets and technical reports.
 - File upload in the web forms (10 MB; images, PDF, Office files); the uploaded file is attached to the saved record.
 - Fix: the cost totals of a technical report now show on its page.
+
+## 1.5.0
+- **Interactive guide**: an animated tour that highlights the real screens (menu, search, quick links, forms) and opens them by itself; it starts once for each new user and can be repeated from *Take the tour* or the **Guide** page.
+- Guide page with role-aware lessons (submit a ticket, requests, work the queue, handovers, assets and technical reports, contracts and vendors, reports, settings) and a colour legend.
+- Arrow keys / Esc, RTL aware, reduced-motion friendly.

@@ -103,12 +103,14 @@ function DocList({ cfg }: { cfg: DocKind }) {
 					</Button>
 				</div>
 			)}
-			<ScopeChips scopes={scopes} value={s.scope} onChange={(scope) => update({ scope })} />
-			<div className="mb-4 flex flex-wrap items-center gap-2">
+			<div data-tour="scopes">
+				<ScopeChips scopes={scopes} value={s.scope} onChange={(scope) => update({ scope })} />
+			</div>
+			<div className="mb-4 flex flex-wrap items-center gap-2" data-tour="list-tools">
 				<SearchInput value={s.search} onChange={(search) => update({ search })} placeholder={tv(cfg.search_hint ?? "Search")} className="min-w-0 flex-1" />
 				<ViewSwitcher value={view} onChange={(m) => { setView(m); update({ view: "" }, { resetPage: false }); }} />
 			</div>
-			<Card className={view === "list" || view === "table" ? "px-4" : "border-0 bg-transparent p-0 shadow-none"}>
+			<Card data-tour="list" className={view === "list" || view === "table" ? "px-4" : "border-0 bg-transparent p-0 shadow-none"}>
 				{query.isLoading ? (
 					<LoadingRows rows={5} className="py-4" />
 				) : query.error ? (

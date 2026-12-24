@@ -11,6 +11,7 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/menu";
+import { GuideProvider } from "@/features/guide/GuideProvider";
 import { GlobalSearch } from "@/features/search/GlobalSearch";
 import { t } from "@/i18n";
 import { logout } from "@/lib/api/client";
@@ -49,28 +50,30 @@ export function AppShell() {
 	React.useEffect(() => setOpen(false), [location.pathname]);
 
 	return (
-		<div className="flex min-h-screen">
-			<a
-				href="#main"
-				className="sr-only focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:p-2"
-			>
-				{t("Skip to content")}
-			</a>
-			{open && (
-				<div
-					className="fixed inset-0 z-30 bg-sidebar/60 backdrop-blur-[2px] lg:hidden"
-					onClick={() => setOpen(false)}
-					aria-hidden
-				/>
-			)}
-			<Sidebar open={open} onClose={() => setOpen(false)} collapsed={collapsed} onToggle={toggleCollapsed} />
-			<div className="flex min-w-0 flex-1 flex-col">
-				<Topbar onMenu={() => setOpen(true)} />
-				<main id="main" className="w-full flex-1 px-4 py-5 sm:px-5 lg:px-6 lg:py-6">
-					<Outlet />
-				</main>
+		<GuideProvider>
+			<div className="flex min-h-screen" data-tour="shell">
+				<a
+					href="#main"
+					className="sr-only focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:p-2"
+				>
+					{t("Skip to content")}
+				</a>
+				{open && (
+					<div
+						className="fixed inset-0 z-30 bg-sidebar/60 backdrop-blur-[2px] lg:hidden"
+						onClick={() => setOpen(false)}
+						aria-hidden
+					/>
+				)}
+				<Sidebar open={open} onClose={() => setOpen(false)} collapsed={collapsed} onToggle={toggleCollapsed} />
+				<div className="flex min-w-0 flex-1 flex-col">
+					<Topbar onMenu={() => setOpen(true)} />
+					<main id="main" data-tour="main" className="w-full flex-1 px-4 py-5 sm:px-5 lg:px-6 lg:py-6">
+						<Outlet />
+					</main>
+				</div>
 			</div>
-		</div>
+		</GuideProvider>
 	);
 }
 
@@ -120,7 +123,9 @@ function Sidebar({
 								>
 									{t(section.label)}
 								</div>
-								{collapsed && <div className="mx-3 mt-2 hidden border-t border-white/10 lg:block" aria-hidden />}
+								{collapsed && (
+									<div className="mx-3 mt-2 hidden border-t border-white/10 lg:block" aria-hidden />
+								)}
 							</>
 						)}
 						{section.items.map((item) => (
@@ -128,6 +133,7 @@ function Sidebar({
 								key={item.to}
 								to={item.to}
 								end={item.end}
+								data-tour={`nav:${item.to}`}
 								title={collapsed ? t(item.label) : undefined}
 								aria-label={t(item.label)}
 								className={({ isActive }) =>
@@ -193,7 +199,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
 			<Link to="/" className="flex items-center gap-2 lg:hidden" aria-label={t("Home")}>
 				<Logo variant="full" className="h-8" />
 			</Link>
-			<div className="flex min-w-0 flex-1 justify-end sm:justify-start">
+			<div className="flex min-w-0 flex-1 justify-end sm:justify-start" data-tour="search">
 				<GlobalSearch />
 			</div>
 			<Button
@@ -201,6 +207,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
 				size="sm"
 				onClick={() => setLang(lang === "ar" ? "en" : "ar")}
 				aria-label={t("Change language")}
+				data-tour="language"
 			>
 				<Globe />
 				<span className="max-sm:hidden">{lang === "ar" ? "English" : "العربية"}</span>

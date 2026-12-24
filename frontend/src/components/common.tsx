@@ -25,7 +25,7 @@ export function PageHeader({
 	children?: React.ReactNode;
 }) {
 	return (
-		<header className="mb-6 space-y-3">
+		<header className="mb-6 space-y-3" data-tour="page-header">
 			{back && (
 				<Link
 					to={back.to}
@@ -42,7 +42,11 @@ export function PageHeader({
 					</h1>
 					{subtitle && <div className="mt-1.5 text-sm text-muted-foreground">{subtitle}</div>}
 				</div>
-				{actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+				{actions && (
+					<div className="flex flex-wrap items-center gap-2" data-tour="page-actions">
+						{actions}
+					</div>
+				)}
 			</div>
 			{children}
 		</header>

@@ -1,4 +1,4 @@
-import { ArrowLeftRight, BarChart3, CircleHelp, Headset, LayoutDashboard, type LucideIcon, Settings } from "lucide-react";
+import { ArrowLeftRight, BarChart3, CircleHelp, Compass, Headset, LayoutDashboard, type LucideIcon, Settings } from "lucide-react";
 import type { Bootstrap } from "@/lib/api/types";
 import { iconFor } from "@/lib/icons";
 
@@ -44,6 +44,7 @@ export function buildNav(boot: Bootstrap): NavSection[] {
 		items: [
 			{ to: "/help", label: "FAQ", icon: CircleHelp },
 			{ to: "/contact", label: "Contact IT", icon: Headset },
+			{ to: "/guide", label: "Guide", icon: Compass },
 		],
 	});
 	if (boot.user.is_staff) {

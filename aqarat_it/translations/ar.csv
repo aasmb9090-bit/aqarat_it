@@ -793,3 +793,108 @@ Uploading…,جارٍ الرفع…
 Choose a file.,اختر ملفاً.
 This file type is not allowed.,نوع الملف غير مسموح.
 The file is larger than 10 MB.,حجم الملف أكبر من 10 ميجابايت.
+"'My requests' lists your requests with their status: pending, approved, fulfilled or rejected.",يعرض «طلباتي» طلباتك مع حالتها: قيد الانتظار أو معتمد أو منفَّذ أو مرفوض.
+A minute to see where everything is. It highlights the screen as it explains.,دقيقة واحدة لتعرف مكان كل شيء. الجولة تُبرز عناصر الشاشة أثناء الشرح.
+A short tour of the screen. Use the buttons or the arrow keys. You can leave at any time and reopen it from Guide.,جولة قصيرة في الشاشة. استخدم الأزرار أو مفاتيح الأسهم. يمكنك الخروج في أي وقت وإعادة فتحها من الدليل.
+"Active, ending soon and expired contracts. The status follows the calendar, and administrators get a weekly list.",العقود السارية والتي تنتهي قريباً والمنتهية. تتبع الحالة التقويم تلقائياً، ويصل المسؤولين تقرير أسبوعي.
+"Add the logo, contact details, the bank account with its document, and every invoice with its file.",أضف الشعار وبيانات التواصل والحساب البنكي مع مرفقه، وكل فاتورة مع ملفها.
+"All support requests. Employees see their own; IT sees everyone's and can filter by status, priority or technician.",كل طلبات الدعم. الموظف يرى طلباته فقط، وفريق الدعم يرى الجميع ويصفّي بالحالة أو الأولوية أو الفني.
+"Answers to common questions, in Arabic and English.",إجابات عن الأسئلة الشائعة بالعربية والإنجليزية.
+"Ask for a new device, or for access to a system, and track the decision.",اطلب جهازاً جديداً أو صلاحية على نظام، وتابع القرار.
+Back,السابق
+Before you submit,قبل إرسال الطلب
+"Choose Issue or Return, the employee and the department from the list, then add every device in the table. Add as many rows as you need, each with its own condition.",اختر تسليم أو إرجاع، والموظف والإدارة من القائمة، ثم أضف كل جهاز في الجدول. أضف ما تحتاجه من الصفوف ولكل جهاز حالته.
+"Choose who may run each report, which e-mails are sent and who receives the weekly lists.",حدد من يشغّل كل تقرير، وأي الرسائل تُرسل، ومن يستلم القوائم الأسبوعية.
+"Click a ticket to see its status, the answer from IT and its history.",اضغط على التذكرة لترى حالتها وإجابة الدعم الفني وسجلها.
+Close the guide,إغلاق الدليل
+Come back here for lessons that match your role. The tour can be repeated at any time.,ارجع إلى هنا لدروس تناسب دورك. يمكن إعادة الجولة في أي وقت.
+Create a new handover to issue devices to an employee or to receive them back.,أنشئ عملية جديدة لتسليم أجهزة لموظف أو لاستلامها منه.
+Describe the problem,صف المشكلة
+"Describe the problem clearly, attach a screenshot if it helps and never write your password.",صف المشكلة بوضوح وأرفق لقطة شاشة إن أفادت، ولا تكتب كلمة المرور أبداً.
+During a tour use the arrow keys to move and Esc to leave.,أثناء الجولة استخدم مفاتيح الأسهم للتنقل وEsc للخروج.
+"Each rule is a button on a request: from which status, to which status and from which access level. It is enforced in ERPNext too.",كل قاعدة هي زر على الطلب: من أي حالة وإلى أي حالة ومن أي مستوى صلاحية، وتُطبَّق في ERPNext أيضاً.
+"Every device with its status, warranty and who has it. Employees see the devices assigned to them.",كل جهاز مع حالته وضمانه ومن يحوزه. يرى الموظف الأجهزة المسلَّمة له فقط.
+Fill in the handover,عبّئ بيانات العملية
+"Find a ticket, device, vendor or contract from any screen.",ابحث عن تذكرة أو جهاز أو مورّد أو عقد من أي شاشة.
+Find devices fast,اعثر على الأجهزة بسرعة
+"Find devices fast and record inspections, repairs and parts.",اعثر على الأجهزة بسرعة وسجّل الفحوصات والإصلاحات والقطع.
+Finish,إنهاء
+Follow your tickets,تابع تذاكرك
+"For administrators: give people access, set the workflow and the notifications.",للمسؤولين: امنح الصلاحيات وحدد سير العمل والإشعارات.
+"For technicians: take tickets, move them through the workflow and resolve them.",للفنيين: استلم التذاكر وحرّكها عبر سير العمل واحلّها.
+Give people access,امنح الصلاحيات
+Guide,الدليل
+Hand over or receive devices,تسليم الأجهزة أو استلامها
+"Hardware and access requests, from submission to approval.",طلبات الأجهزة والصلاحيات من التقديم حتى الاعتماد.
+Health and warranty,الصحة والضمان
+"In stock, assigned, in repair, needs attention, warranty ending, inspection due.",في المخزون، مسلَّم، قيد الصيانة، يحتاج متابعة، ضمان ينتهي، فحص مستحق.
+"Inventory, warranties, handovers, technical reports, costs, tickets and contracts.",الجرد والضمانات والتسليم والتقارير التقنية والتكاليف والتذاكر والعقود.
+"Inventory, warranties, handovers, technical reports, maintenance cost, tickets, contracts and vendors. Choose the filters, run it and export.",الجرد والضمانات والتسليم والتقارير التقنية وتكلفة الصيانة والتذاكر والعقود والموردون. اختر المرشحات ثم شغّل التقرير وصدّره.
+Issue devices to employees or receive them back. One receipt can include several devices.,سلّم الأجهزة للموظفين أو استلمها منهم. يشمل السند الواحد عدة أجهزة.
+"Issue several devices in one receipt, or take them back, with condition and acknowledgement.",سلّم عدة أجهزة بسند واحد أو استلمها، مع الحالة والإقرار.
+"Keep contracts, vendors, bank details and invoices in one place.",احتفظ بالعقود والموردين والحسابات البنكية والفواتير في مكان واحد.
+Language,اللغة
+"Learn the help desk step by step, on the real screens",تعلّم مكتب المساعدة خطوة بخطوة على الشاشات الحقيقية
+Lessons for you,دروس لك
+Manage assets and technical reports,إدارة الأصول والتقارير التقنية
+"Name the system and the permission level, and explain why you need it.",اذكر النظام ومستوى الصلاحية واشرح سبب حاجتك إليها.
+New here? Take the tour,جديد هنا؟ ابدأ الجولة
+"On a ticket the buttons follow the workflow: Assign to me, Waiting for the user, Resolve, Close, Reopen.",أزرار التذكرة تتبع سير العمل: إسناد إليّ، بانتظار المستخدم، حل، إغلاق، إعادة فتح.
+"One click to what you do most: a new ticket, your tickets, a hardware or access request, the FAQ and how to reach IT.",بضغطة واحدة إلى أكثر ما تفعله: تذكرة جديدة، تذاكرك، طلب جهاز أو صلاحية، الأسئلة الشائعة وطريقة الوصول للدعم.
+"Open a device for its handovers, technical reports and tickets, with buttons to issue it or start a report.",افتح الجهاز لترى عمليات تسليمه وتقاريره التقنية وتذاكره، مع أزرار لتسليمه أو بدء تقرير.
+Open a handover and press Print for the Arabic and English receipt with signature lines.,افتح العملية واضغط طباعة للحصول على السند بالعربية والإنجليزية مع خانات التوقيع.
+Open a ticket,افتح تذكرة
+"Pick an ERPNext user and choose Administrator, Limited Administrator, Technician or User. For a limited administrator, tick what they may manage.",اختر مستخدماً من ERPNext ثم مسؤول أو مسؤول بصلاحيات محددة أو فني أو مستخدم. وللمسؤول المحدود حدد ما يديره.
+"Press Save. IT is notified, and you receive an e-mail when the status changes.",اضغط حفظ. يصل الإشعار إلى الدعم الفني، وتصلك رسالة بريد عند تغيّر الحالة.
+Press the language button at the top to switch between Arabic and English.,اضغط زر اللغة في الأعلى للتبديل بين العربية والإنجليزية.
+Press this button whenever something is not working.,اضغط هذا الزر كلما تعطل شيء.
+Print the receipt,اطبع السند
+Quick links,روابط سريعة
+Record an inspection or repair with the condition snapshot and the parts used. The device's health and next inspection update by themselves.,سجّل الفحص أو الإصلاح مع حالة الجهاز والقطع المستخدمة. تتحدث صحة الجهاز وموعد الفحص القادم تلقائياً.
+Report a problem to IT and follow it until it is solved.,أبلغ الدعم الفني عن مشكلة وتابعها حتى تُحل.
+Reports and notifications,التقارير والإشعارات
+Request a device,اطلب جهازاً
+Request a device or access,اطلب جهازاً أو صلاحية
+Request access,اطلب صلاحية
+Requests,الطلبات
+Resolve with an answer,احلّ التذكرة بإجابة
+Run and export the reports of the help desk.,شغّل تقارير مكتب المساعدة وصدّرها.
+"Save the handover, ask the employee to acknowledge it, then Submit: every device changes status and the employee receives a confirmation.",احفظ العملية واطلب من الموظف الإقرار ثم اعتمدها: تتغير حالة كل جهاز ويصل الموظف تأكيد.
+"Save, then submit",احفظ ثم اعتمد
+"Say what you need, how many, when and why. The administrators are notified and approve or reject the request.",اذكر ما تحتاجه وعدده وموعده وسببه. يصل الإشعار إلى المسؤولين فيعتمدون الطلب أو يرفضونه.
+Search anything,ابحث عن أي شيء
+"Search at the top finds tickets, devices, vendors and contracts from any screen.",البحث في الأعلى يجد التذاكر والأجهزة والموردين والعقود من أي شاشة.
+"Search by asset tag, name, serial number, user name or IP address.",ابحث برقم الأصل أو الاسم أو الرقم التسلسلي أو اسم المستخدم أو عنوان IP.
+Send it,أرسله
+"Service contracts with their end dates, and vendors with bank details and invoices.",عقود الخدمة مع تواريخ انتهائها، والموردون مع حساباتهم البنكية وفواتيرهم.
+"Set your availability on your technician profile, so the team knows who can take a new ticket.",حدّد توفرك في ملفك كفني ليعرف الفريق من يستطيع استلام تذكرة جديدة.
+Skip,تخطّي
+Start,ابدأ
+Start a handover,ابدأ عملية تسليم
+Start here,ابدأ من هنا
+Start the tour,ابدأ الجولة
+Start with Unassigned and High priority. Overdue shows tickets past their due time.,ابدأ بغير المسندة وعالية الأولوية. المتأخرة تعرض التذاكر التي تجاوزت موعدها.
+Step {0} of {1},الخطوة {0} من {1}
+Still stuck?,ما زلت بحاجة إلى مساعدة؟
+"Submit a support request from this page, or open the Guide for step-by-step lessons.",قدّم طلب دعم من هذه الصفحة، أو افتح الدليل لدروس خطوة بخطوة.
+Submit a ticket,قدّم تذكرة
+Switch between Arabic and English whenever you like.,بدّل بين العربية والإنجليزية متى شئت.
+Take the tour,ابدأ الجولة
+The Guide,الدليل
+The device page,صفحة الجهاز
+The tabs of Settings,تبويبات الإعدادات
+Tips,نصائح
+Tour of the screen,جولة في الشاشة
+Track the decision,تابع القرار
+"Use the filters to see your own tickets, the open ones or the solved ones.",استخدم المرشحات لترى تذاكرك أو المفتوحة أو المحلولة.
+"Users and access, workflow, report setup and notifications.",المستخدمون والصلاحيات وسير العمل وإعداد التقارير والإشعارات.
+"Users and access, workflow, report setup, notifications and general details.",المستخدمون والصلاحيات وسير العمل وإعداد التقارير والإشعارات والبيانات العامة.
+Welcome to Aqarat IT Help Desk,مرحباً بك في عقارات - الدعم الفني
+What the colours mean,معنى الألوان
+When you resolve a ticket you write the resolution and the requester receives it by e-mail. Administrators decide who may do each step in Settings > Workflow.,عند حل التذكرة تكتب الحل ويصل مقدّم الطلب بالبريد. يحدد المسؤولون من يجري كل خطوة من الإعدادات ← سير العمل.
+"Where everything is: menu, search, language and your quick links.",مكان كل شيء: القائمة والبحث واللغة والروابط السريعة.
+Who is available and how many open tickets each one has.,من المتاح وعدد التذاكر المفتوحة لدى كل فني.
+Work the queue,اعمل على قائمة التذاكر
+Work the ticket queue,معالجة قائمة التذاكر
+"Write a short subject, choose the category and priority, pick the device if it is yours, and explain what happens.",اكتب موضوعاً قصيراً واختر الفئة والأولوية والجهاز إن كان جهازك، ثم اشرح ما يحدث.
+{0} steps,{0} خطوات

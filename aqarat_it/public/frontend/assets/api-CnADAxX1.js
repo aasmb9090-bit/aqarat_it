@@ -1,0 +1,1 @@
+import{b as t}from"./index-MAZyAy6n.js";const c={contact:["portal","contact"],faq:a=>["portal","faq",a]},p={contact:()=>t("helpdesk.contact_info"),faq:a=>t("helpdesk.faq_list",{search:a})};export{c as a,p};

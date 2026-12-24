@@ -18,13 +18,15 @@ export function SettingsPage() {
 			<QueryView query={query}>
 				{(o) => (
 					<Tabs defaultValue="users">
-						<TabsList>
-							<TabsTrigger value="users">{t("Users and access")}</TabsTrigger>
-							{o.admin && <TabsTrigger value="workflow">{t("Workflow")}</TabsTrigger>}
-							{o.admin && <TabsTrigger value="reports">{t("Report setup")}</TabsTrigger>}
-							{o.admin && <TabsTrigger value="notifications">{t("Notifications")}</TabsTrigger>}
-							{o.admin && <TabsTrigger value="general">{t("General")}</TabsTrigger>}
-						</TabsList>
+						<div data-tour="settings-tabs" className="mb-1 overflow-x-auto">
+							<TabsList>
+								<TabsTrigger value="users">{t("Users and access")}</TabsTrigger>
+								{o.admin && <TabsTrigger value="workflow">{t("Workflow")}</TabsTrigger>}
+								{o.admin && <TabsTrigger value="reports">{t("Report setup")}</TabsTrigger>}
+								{o.admin && <TabsTrigger value="notifications">{t("Notifications")}</TabsTrigger>}
+								{o.admin && <TabsTrigger value="general">{t("General")}</TabsTrigger>}
+							</TabsList>
+						</div>
 						<TabsContent value="users">
 							<UsersTab overview={o} />
 						</TabsContent>

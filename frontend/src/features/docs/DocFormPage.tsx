@@ -169,7 +169,7 @@ function FormBody({ form }: { form: FormDef }) {
 					</Button>
 				}
 			/>
-			<div className="space-y-6">
+			<div className="space-y-6" data-tour="form-body">
 				{form.sections.map((section) => (
 					<Card key={section.title}>
 						<CardHeader title={tv(section.title)} />
@@ -217,7 +217,7 @@ function FormBody({ form }: { form: FormDef }) {
 					/>
 				))}
 			</div>
-			<div className="mt-6 flex justify-end gap-2">
+			<div className="mt-6 flex justify-end gap-2" data-tour="form-save">
 				<Button type="button" variant="outline" onClick={() => navigate(back)}>
 					{t("Cancel")}
 				</Button>

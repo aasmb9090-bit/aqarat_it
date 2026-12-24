@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, CircleHelp, FilePlus2, Headset, Laptop, Lock, ListChecks } from "lucide-react";
+import { ArrowRight, CircleHelp, Compass, FilePlus2, Headset, Laptop, Lock, ListChecks } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/brand/aqarat/mark.png";
 import { useBoot } from "@/app/boot";
@@ -12,6 +12,7 @@ import { DemoDataCard } from "@/features/demo/DemoDataCard";
 import { DocRowView } from "@/features/docs/DocListPage";
 import { t, tv } from "@/i18n";
 import { iconFor } from "@/lib/icons";
+import { useGuide } from "@/features/guide/GuideProvider";
 import { portalApi, portalKeys } from "@/features/portal/api";
 import { dashboardApi, dashboardKeys, type Dashboard } from "./api";
 
@@ -36,31 +37,53 @@ const QUICK_LINKS = [
 
 export function DashboardPage() {
 	const { boot } = useBoot();
+	const guide = useGuide();
 	const query = useQuery({ queryKey: dashboardKeys.main, queryFn: dashboardApi.get });
 	const notice = useQuery({ queryKey: portalKeys.contact, queryFn: portalApi.contact });
 	const firstName = boot.user.full_name.split(" ")[0];
 	const ar = document.documentElement.lang === "ar";
-	const noticeText = (ar ? notice.data?.notice.ar : notice.data?.notice.en) || t("Describe the issue and attach a screenshot if it helps. Never include your password.");
+	const noticeText =
+		(ar ? notice.data?.notice.ar : notice.data?.notice.en) ||
+		t("Describe the issue and attach a screenshot if it helps. Never include your password.");
 	return (
 		<>
-			<section className="mb-6 overflow-hidden rounded-[var(--radius)] border border-border bg-gradient-to-br from-primary-soft via-surface to-accent-soft p-6 sm:p-8">
+			<section
+				data-tour="home-hero"
+				className="mb-6 overflow-hidden rounded-[var(--radius)] border border-border bg-gradient-to-br from-primary-soft via-surface to-accent-soft p-6 sm:p-8"
+			>
 				<div className="flex items-center justify-between gap-6">
 					<div className="min-w-0 space-y-3">
-						<p className="text-label font-semibold text-muted-foreground">{t("Welcome, {0}", firstName)} · {longDate(boot.today)}</p>
-						<h1 className="text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">{t("IT Help Desk")}</h1>
-						<p className="max-w-xl text-base text-foreground/80">{t("Submit a support request, track your tickets, or find answers to common IT questions.")}</p>
-						<Button asChild size="lg">
-							<Link to="/tickets/new">
-								{t("Submit a Ticket")}
-								<ArrowRight className="rtl:rotate-180" />
-							</Link>
-						</Button>
+						<p className="text-label font-semibold text-muted-foreground">
+							{t("Welcome, {0}", firstName)} · {longDate(boot.today)}
+						</p>
+						<h1 className="text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
+							{t("IT Help Desk")}
+						</h1>
+						<p className="max-w-xl text-base text-foreground/80">
+							{t("Submit a support request, track your tickets, or find answers to common IT questions.")}
+						</p>
+						<div className="flex flex-wrap gap-2">
+							<Button asChild size="lg" data-tour="home-submit">
+								<Link to="/tickets/new">
+									{t("Submit a Ticket")}
+									<ArrowRight className="rtl:rotate-180" />
+								</Link>
+							</Button>
+							<Button size="lg" variant="outline" onClick={() => guide.start("welcome")}>
+								<Compass />
+								{t("Take the tour")}
+							</Button>
+						</div>
 					</div>
 					<img src={logo} alt="" className="hidden size-36 shrink-0 select-none sm:block" draggable={false} />
 				</div>
 			</section>
 			<h2 className="mb-3 text-xl font-extrabold">{t("Quick Links")}</h2>
-			<section className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-3" aria-label={t("Quick Links")}>
+			<section
+				data-tour="quick-links"
+				className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-3"
+				aria-label={t("Quick Links")}
+			>
 				{QUICK_LINKS.map((q) => (
 					<Link
 						key={q.to}
@@ -72,11 +95,18 @@ export function DashboardPage() {
 					</Link>
 				))}
 			</section>
-			<section className="mb-8 flex items-start gap-3 rounded-[var(--radius)] border border-border bg-accent-soft/70 p-4">
-				<span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent/15 font-serif text-lg font-bold italic text-accent">i</span>
+			<section
+				data-tour="home-notice"
+				className="mb-8 flex items-start gap-3 rounded-[var(--radius)] border border-border bg-accent-soft/70 p-4"
+			>
+				<span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent/15 font-serif text-lg font-bold italic text-accent">
+					i
+				</span>
 				<div>
 					<div className="font-bold">{t("Before You Submit")}</div>
-					<p className="text-label text-foreground/80" dir="auto">{noticeText}</p>
+					<p className="text-label text-foreground/80" dir="auto">
+						{noticeText}
+					</p>
 				</div>
 			</section>
 			<DemoDataCard />
@@ -115,7 +145,7 @@ function DashboardBody({ data }: { data: Dashboard }) {
 							label={tv(tile.label)}
 							value={tile.value ?? 0}
 							display={tile.value == null ? "—" : undefined}
-							money={tile.money ? boot.defaults.currency ?? "" : undefined}
+							money={tile.money ? (boot.defaults.currency ?? "") : undefined}
 							tone={tile.tone}
 							to={tile.to ?? undefined}
 						/>
@@ -129,7 +159,11 @@ function DashboardBody({ data }: { data: Dashboard }) {
 							<CardHeader title={tv(chart.title)} />
 							<CardBody>
 								{chart.type === "bars" ? (
-									<BarsChart categories={chart.categories ?? []} series={chart.series ?? []} currency={chart.money ? boot.defaults.currency ?? undefined : undefined} />
+									<BarsChart
+										categories={chart.categories ?? []}
+										series={chart.series ?? []}
+										currency={chart.money ? (boot.defaults.currency ?? undefined) : undefined}
+									/>
 								) : (
 									<DonutChart data={chart.data ?? []} />
 								)}
@@ -151,7 +185,10 @@ function DashboardBody({ data }: { data: Dashboard }) {
 						/>
 						<CardBody className="py-0">
 							{block.rows.length === 0 ? (
-								<EmptyState title={t("Nothing here")} hint={kindTitle(block.kind) ? tv(kindTitle(block.kind) as string) : undefined} />
+								<EmptyState
+									title={t("Nothing here")}
+									hint={kindTitle(block.kind) ? tv(kindTitle(block.kind) as string) : undefined}
+								/>
 							) : (
 								<div className="divide-y divide-border/70">
 									{block.rows.map((r) => (
