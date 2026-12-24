@@ -117,6 +117,16 @@ def save_settings(values):
 
 
 # ───────────────────────── users ─────────────────────────
+def _sync_technician(user):
+	"""The technicians list follows the Technician level."""
+	from aqarat_it.directory import sync_technicians
+
+	try:
+		sync_technicians(user)
+	except Exception:  # noqa: BLE001 - the profile is a convenience; the access change already succeeded
+		frappe.log_error(frappe.get_traceback(), "Aqarat IT technician sync")
+
+
 def _user_rows(names):
 	if not names:
 		return {}
@@ -208,6 +218,7 @@ def _apply_level(user, level, caps):
 	doc.flags.ignore_permissions = True
 	doc.save()
 	frappe.clear_cache(user=user)
+	_sync_technician(user)
 	return doc
 
 
@@ -244,6 +255,7 @@ def create_user(email, first_name, last_name=None, level="user", capabilities=No
 			doc.append("roles", {"role": role})
 		doc.flags.ignore_permissions = True
 		doc.save()
+		_sync_technician(email)
 	return _shape(frappe.get_doc("User", email), _user_rows([email]))
 
 
@@ -258,6 +270,7 @@ def set_enabled(user, enabled):
 		frappe.throw(_("There must be at least one administrator."))
 	frappe.db.set_value("User", user, "enabled", 1 if cint(enabled) else 0)
 	frappe.clear_cache(user=user)
+	_sync_technician(user)
 	return {"name": user, "enabled": bool(cint(enabled))}
 
 

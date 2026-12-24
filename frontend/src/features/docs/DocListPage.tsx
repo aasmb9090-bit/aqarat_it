@@ -12,6 +12,7 @@ import { Card } from "@/components/ui/layout";
 import { t, tv } from "@/i18n";
 import type { DocKind } from "@/lib/api/types";
 import { formatAmount } from "@/lib/format";
+import { RowImage } from "@/components/RowImage";
 import { useUrlState } from "@/lib/hooks";
 import { docKeys, docsApi, type DocRow } from "./api";
 import { DocBoard, DocCards, DocTableView, ViewSwitcher, useViewMode } from "./views";
@@ -22,7 +23,8 @@ const PAGE = 20;
 export function DocRowView({ kind, row, extraLabel }: { kind: string; row: DocRow; extraLabel?: string | null }) {
 	return (
 		<div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
-			<div className="min-w-0 space-y-1">
+			<RowImage src={row.image} />
+			<div className="min-w-0 flex-1 space-y-1">
 				<div className="flex flex-wrap items-center gap-2">
 					<Link to={`/${kind}/${encodeURIComponent(row.name)}`} className="font-bold leading-snug hover:text-primary" dir="auto">
 						{row.title}

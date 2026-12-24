@@ -29,6 +29,6 @@ class DeviceAsset(Document):
 			self.warranty_status = "Active"
 
 	def on_trash(self):
-		for dt in ("Asset Handover", "Device Technical Report", "Support Ticket"):
+		for dt in ("Handover Asset", "Device Technical Report", "Support Ticket"):
 			if frappe.db.exists(dt, {"asset": self.name}):
 				frappe.throw(_("{0} is used by {1} records and cannot be deleted. Retire it instead.").format(self.name, _(dt)))

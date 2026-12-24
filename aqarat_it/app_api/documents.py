@@ -74,7 +74,7 @@ def get_scope(spec, key):
 
 def list_fields(spec, meta):
 	wanted = ["name", "docstatus"]
-	for key in ("party", "party_ar", "date", "amount", "currency", "status", "extra_amount"):
+	for key in ("party", "party_ar", "date", "amount", "currency", "status", "extra_amount", "image"):
 		if spec.get(key):
 			wanted.append(spec[key])
 	if spec.get("status_map"):
@@ -118,6 +118,7 @@ def row_of(spec, r):
 		"extra_amount": flt(r.get(spec["extra_amount"])) if spec.get("extra_amount") else None,
 		"currency": r.get(spec["currency"]) if spec.get("currency") else None,
 		"meta": [str(r.get(f)) for f in spec.get("meta", []) if r.get(f)],
+		"image": r.get(spec["image"]) if spec.get("image") else None,
 	}
 
 
@@ -156,6 +157,12 @@ def groups_config():
 
 
 # ───────────────────────── list ─────────────────────────
+def child_parents(spec, field, value):
+	"""Parents (of this kind) whose child table has a row with field = value, e.g. the handovers that include a device."""
+	child, child_field = spec["child_filters"][field]
+	return frappe.get_all(child, filters={child_field: value, "parenttype": spec["doctype"]}, pluck="parent", limit_page_length=0) or [""]
+
+
 @frappe.whitelist()
 def list_docs(kind, scope="", search=None, start=0, page_length=20, filters=None):
 	require_app()
@@ -164,7 +171,9 @@ def list_docs(kind, scope="", search=None, start=0, page_length=20, filters=None
 	start, page_length = paging(start, page_length)
 	flt_ = base_filters(spec, meta) + clean_filters(meta, get_scope(spec, scope)["filters"])
 	for field, value in (parse(filters, {}) or {}).items():  # exact-match filters from "related" screens
-		if has_field(meta, field) and value not in (None, ""):
+		if field in spec.get("child_filters", {}) and value not in (None, ""):
+			flt_.append(["name", "in", child_parents(spec, field, value)])
+		elif has_field(meta, field) and value not in (None, ""):
 			flt_.append([field, "=", value])
 	or_filters = like_filters(search, [f for f in spec["search"] if has_field(meta, f)])
 	total = count(spec["doctype"], flt_, or_filters)
@@ -351,7 +360,11 @@ def get_document(kind, name):
 		rmeta = frappe.get_meta(rspec["doctype"])
 		if not has_field(rmeta, rel["link_field"]):
 			continue
-		rfilters = base_filters(rspec, rmeta) + [[rel["link_field"], "=", doc.name]]
+		if rel["link_field"] in rspec.get("child_filters", {}):
+			link_filter = ["name", "in", child_parents(rspec, rel["link_field"], doc.name)]
+		else:
+			link_filter = [rel["link_field"], "=", doc.name]
+		rfilters = base_filters(rspec, rmeta) + [link_filter]
 		rows = frappe.get_list(
 			rspec["doctype"],
 			filters=rfilters,
@@ -503,6 +516,27 @@ def run_action(kind, name, action, params=None):
 
 
 # ───────────────────────── forms ─────────────────────────
+FILE_TYPES = ["Attach", "Attach Image"]
+
+
+def _attach_one(doc, url, fieldname):
+	if not url or not str(url).startswith(("/private/files/", "/files/")):
+		return
+	for name in frappe.get_all("File", filters={"file_url": url, "attached_to_doctype": ["is", "not set"]}, pluck="name", limit_page_length=1):
+		frappe.db.set_value("File", name, {"attached_to_doctype": doc.doctype, "attached_to_name": doc.name, "attached_to_field": fieldname})
+
+
+def attach_uploads(doc):
+	"""Files uploaded from the form (files.upload) become attachments of the saved record, in its fields and its table rows."""
+	for df in doc.meta.get("fields", {"fieldtype": ["in", FILE_TYPES]}):
+		_attach_one(doc, doc.get(df.fieldname), df.fieldname)
+	for tdf in doc.meta.get_table_fields():
+		child_meta = frappe.get_meta(tdf.options)
+		for row in doc.get(tdf.fieldname) or []:
+			for df in child_meta.get("fields", {"fieldtype": ["in", FILE_TYPES]}):
+				_attach_one(doc, row.get(df.fieldname), df.fieldname)
+
+
 def _writable(meta, df, spec=None):
 	"""Employees see neither the registry's staff_only fields nor fields of a permission level they cannot write."""
 	if spec and not is_staff() and df.fieldname in (spec.get("form") or {}).get("staff_only", []):
@@ -575,8 +609,13 @@ def get_form(kind, name=None, prefill=None):
 			frappe.throw(_("Not permitted"), frappe.PermissionError)
 		for key, default in form.get("defaults", {}).items():
 			values[key] = context_token(default)
+		table_cols = {t["fieldname"]: t["columns"] for t in tables}
 		for key, value in (parse(prefill, {}) or {}).items():
-			if meta.get_field(key):
+			if key in table_cols and table_cols[key]:
+				# a single value fills the first column of one row; a list gives one row per value
+				items = value if isinstance(value, list) else [value]
+				values[key] = [{table_cols[key][0]["fieldname"]: v} for v in items if v not in (None, "")]
+			elif meta.get_field(key):
 				values[key] = value
 
 	return {
@@ -652,6 +691,7 @@ def save_document(kind, values, name=None):
 		doc.save()
 	else:
 		doc.insert()
+	attach_uploads(doc)
 	return {"name": doc.name, "status": status_of(spec, doc)}
 
 

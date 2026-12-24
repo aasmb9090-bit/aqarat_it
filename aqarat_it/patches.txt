@@ -2,3 +2,4 @@
 
 [post_model_sync]
 aqarat_it.patches.v1_0.copy_supplier_to_vendor
+aqarat_it.patches.v1_2.handover_assets_table

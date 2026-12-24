@@ -1,12 +1,18 @@
 // Desk buttons for the main forms of Aqarat IT Help Desk.
+function new_handover(type, asset, employee) {
+	frappe.new_doc("Asset Handover", { handover_type: type, employee: employee || undefined }, (doc) => {
+		frappe.model.add_child(doc, "Handover Asset", "assets").asset = asset;
+	});
+}
+
 frappe.ui.form.on("Device Asset", {
 	refresh(frm) {
 		if (frm.is_new()) return;
 		if (frm.doc.status === "In Stock") {
-			frm.add_custom_button(__("Issue to an employee"), () => frappe.new_doc("Asset Handover", { handover_type: "Issue", asset: frm.doc.name }), __("Create"));
+			frm.add_custom_button(__("Issue to an employee"), () => new_handover("Issue", frm.doc.name, null), __("Create"));
 		}
 		if (frm.doc.status === "Assigned") {
-			frm.add_custom_button(__("Receive back"), () => frappe.new_doc("Asset Handover", { handover_type: "Return", asset: frm.doc.name, employee: frm.doc.assigned_to }), __("Create"));
+			frm.add_custom_button(__("Receive back"), () => new_handover("Return", frm.doc.name, frm.doc.assigned_to), __("Create"));
 		}
 		frm.add_custom_button(__("New technical report"), () => frappe.new_doc("Device Technical Report", { asset: frm.doc.name }), __("Create"));
 		frm.add_custom_button(__("Open in the web app"), () => window.open("/it-helpdesk/assets/" + encodeURIComponent(frm.doc.name)));

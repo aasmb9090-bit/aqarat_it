@@ -13,6 +13,7 @@ export interface DocRow {
 	extra_amount?: number | null;
 	currency?: string | null;
 	meta: string[];
+	image?: string | null;
 }
 
 export interface DocFilters {

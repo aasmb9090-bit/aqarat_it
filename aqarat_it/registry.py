@@ -124,7 +124,7 @@ KINDS = {
 		],
 		# The status buttons come from the workflow rules (Settings > Workflow), see aqarat_it/workflow.py.
 		"shortcuts": [
-			{"label": "Issue the device", "kind": "handovers", "prefill": {"handover_type": "Issue", "asset": "{fulfilled_asset}", "employee": "{requester}"}, "when": {"status": ["Approved", "Fulfilled"]}},
+			{"label": "Issue the device", "kind": "handovers", "prefill": {"handover_type": "Issue", "assets": "{fulfilled_asset}", "employee": "{requester}"}, "when": {"status": ["Approved", "Fulfilled"]}},
 		],
 		"form": {
 			"sections": [
@@ -172,6 +172,51 @@ KINDS = {
 			],
 			"staff_only": STAFF_FIELDS,
 			"defaults": {"access_type": "Grant"},
+		},
+	},
+	"technicians": {
+		"doctype": "Help Desk Technician",
+		"title": "Technicians",
+		"singular": "Technician",
+		"icon": "wrench",
+		"group": "support",
+		"staff_only": True,
+		"party": "technician_name",
+		"status": "availability",
+		"image": "photo",
+		"meta": ["specialization", "phone", "email"],
+		"search": ["name", "technician_name", "user", "phone", "specialization"],
+		"search_hint": "Search technicians by name, phone or specialization",
+		"scopes": _scopes(
+			("available", "Available", [["availability", "=", "Available"]]),
+			("busy", "Busy", [["availability", "=", "Busy"]]),
+			("leave", "On leave", [["availability", "=", "On Leave"]]),
+			("inactive", "Inactive", [["availability", "=", "Inactive"]]),
+		),
+		"fields": [
+			("user", "User", "Data"),
+			("email", "E-mail", "Data"),
+			("phone", "Phone / extension", "Data"),
+			("specialization", "Specialization", "Data"),
+			("notes", "Notes", "Small Text"),
+		],
+		"computed": [
+			{"label": "Open tickets", "doctype": "Support Ticket", "link_field": "assigned_to", "agg": "count", "type": "Int", "filters": [["status", "in", OPEN_TICKET]]},
+			{"label": "Tickets resolved", "doctype": "Support Ticket", "link_field": "assigned_to", "agg": "count", "type": "Int", "filters": [["status", "in", ["Resolved", "Closed"]]]},
+			{"label": "Technical reports", "doctype": "Device Technical Report", "link_field": "technician", "agg": "count", "type": "Int"},
+		],
+		"related": [
+			{"title": "Tickets", "kind": "tickets", "link_field": "assigned_to"},
+			{"title": "Technical reports", "kind": "tech-reports", "link_field": "technician"},
+		],
+		"form": {
+			"sections": [
+				{"title": "Technician", "fields": ["user", "availability", "specialization", "photo", "phone"]},
+				{"title": "Notes", "fields": ["notes"]},
+			],
+			"readonly": ["user"],
+			"staff_only": [],
+			"defaults": {"availability": "Available"},
 		},
 	},
 	# ───────────────────────── Asset management ─────────────────────────
@@ -229,8 +274,8 @@ KINDS = {
 			{"title": "Tickets", "kind": "tickets", "link_field": "asset"},
 		],
 		"shortcuts": [
-			{"label": "Issue to an employee", "kind": "handovers", "prefill": {"handover_type": "Issue", "asset": "{name}"}, "when": {"status": ["In Stock"]}},
-			{"label": "Receive back", "kind": "handovers", "prefill": {"handover_type": "Return", "asset": "{name}", "employee": "{assigned_to}"}, "when": {"status": ["Assigned"]}},
+			{"label": "Issue to an employee", "kind": "handovers", "prefill": {"handover_type": "Issue", "assets": "{name}"}, "when": {"status": ["In Stock"]}},
+			{"label": "Receive back", "kind": "handovers", "prefill": {"handover_type": "Return", "assets": "{name}", "employee": "{assigned_to}"}, "when": {"status": ["Assigned"]}},
 			{"label": "New technical report", "kind": "tech-reports", "prefill": {"asset": "{name}"}, "when": {"status": ["In Stock", "Assigned", "In Repair"]}},
 		],
 		"form": {
@@ -254,9 +299,10 @@ KINDS = {
 		"group": "assets",
 		"party": "asset_name",
 		"date": "handover_date",
-		"meta": ["handover_type", "employee_name", "condition", "asset"],
-		"search": ["name", "asset", "asset_name", "employee", "employee_name"],
-		"search_hint": "Search handovers by device or employee",
+		"meta": ["handover_type", "employee_name", "department"],
+		"search": ["name", "asset_name", "employee", "employee_name", "department"],
+		"search_hint": "Search handovers by device, employee or department",
+		"child_filters": {"asset": ["Handover Asset", "asset"]},
 		"print_format": "Aqarat IT - Handover Receipt",
 		"scopes": _scopes(
 			("draft", "Awaiting submission", [["docstatus", "=", 0]]),
@@ -266,26 +312,28 @@ KINDS = {
 		),
 		"fields": [
 			("handover_type", "Handover type", "Data"),
-			("asset", "Asset", "Data", "assets"),
 			("employee_name", "Employee", "Data"),
 			("department", "Department", "Data"),
 			("handover_date", "Handover date", "Date"),
 			("delivered_by", "Handled by (IT)", "Data"),
-			("condition", "Condition", "Data"),
 			("accessories", "Accessories", "Small Text"),
 			("notes", "Notes", "Small Text"),
-			("acknowledged", "Employee acknowledges receipt of the device in the condition above", "Check"),
+			("acknowledged", "Employee acknowledges receipt of the devices in the condition above", "Check"),
+		],
+		"tables": [
+			{"field": "assets", "title": "Devices", "columns": [("asset", "Asset", "Data"), ("asset_name", "Asset name", "Data"), ("serial_no", "Serial number", "Data"), ("condition", "Condition", "Data"), ("notes", "Notes", "Data")]},
 		],
 		"form": {
 			"sections": [
-				{"title": "Handover", "fields": ["handover_type", "asset", "handover_date", "delivered_by"]},
+				{"title": "Handover", "fields": ["handover_type", "handover_date", "delivered_by"]},
 				{"title": "Employee", "fields": ["employee", "department"]},
-				{"title": "Condition", "fields": ["condition", "accessories", "notes"]},
+				{"title": "Notes", "fields": ["accessories", "notes"]},
 				{"title": "Acknowledgement", "fields": ["acknowledged"]},
 			],
+			"tables": [{"field": "assets", "title": "Devices", "columns": ["asset", "condition", "notes"]}],
 			"staff_only": [],
-			"fill_from": {"asset": {"department": "department", "employee": "assigned_to"}},
-			"defaults": {"handover_type": "Issue", "handover_date": "{today}", "delivered_by": "{user}", "condition": "Good"},
+			"fill_from": {},
+			"defaults": {"handover_type": "Issue", "handover_date": "{today}", "delivered_by": "{user}"},
 		},
 	},
 	"tech-reports": {
@@ -333,11 +381,7 @@ KINDS = {
 		"tables": [
 			{"field": "parts", "title": "Parts used", "columns": [("part_name", "Part / item", "Data"), ("quantity", "Quantity", "Float"), ("unit_cost", "Unit cost", "Currency"), ("amount", "Amount", "Currency")]},
 		],
-		"totals": [
-			{"label": "Parts cost", "field": "parts_cost"},
-			{"label": "Labour cost", "field": "labor_cost"},
-			{"label": "Total cost", "field": "total_cost"},
-		],
+		"totals": [("parts_cost", "Parts cost"), ("labor_cost", "Labour cost"), ("total_cost", "Total cost")],
 		"form": {
 			"sections": [
 				{"title": "Report", "fields": ["asset", "report_type", "result", "report_date", "technician", "ticket", "next_inspection_date"]},
@@ -423,6 +467,7 @@ KINDS = {
 		"staff_only": True,
 		"party": "vendor_name",
 		"status": "status",
+		"image": "logo",
 		"meta": ["vendor_type", "contact_person", "phone", "city"],
 		"search": ["name", "vendor_name", "contact_person", "phone", "email", "tax_number"],
 		"search_hint": "Search vendors by name, contact or phone",
@@ -438,19 +483,33 @@ KINDS = {
 			("tax_number", "VAT number", "Data"),
 			("commercial_registration", "Commercial registration", "Data"),
 			("payment_terms", "Payment terms", "Data"),
+			("logo", "Logo", "Attach Image"),
+			("bank_name", "Bank", "Data"),
+			("account_holder", "Account holder", "Data"),
+			("iban", "IBAN", "Data"),
+			("account_number", "Account number", "Data"),
+			("swift_code", "SWIFT code", "Data"),
+			("bank_document", "Bank account document", "Attach"),
 			("notes", "Notes", "Small Text"),
 		],
+		"tables": [
+			{"field": "invoices", "title": "Invoices", "columns": [("invoice_no", "Invoice number", "Data"), ("invoice_date", "Invoice date", "Date"), ("due_date", "Due date", "Date"),
+				("amount", "Amount", "Currency"), ("status", "Status", "Data"), ("invoice_file", "Invoice file", "Attach"), ("notes", "Notes", "Data")]},
+		],
+		"totals": [("total_invoiced", "Total invoiced"), ("total_unpaid", "Unpaid invoices")],
 		"related": [
 			{"title": "Contracts", "kind": "contracts", "link_field": "vendor", "hide_empty": False},
 			{"title": "Assets", "kind": "assets", "link_field": "vendor"},
 		],
 		"form": {
 			"sections": [
-				{"title": "General", "fields": ["vendor_name", "vendor_type", "status"]},
+				{"title": "General", "fields": ["vendor_name", "vendor_type", "status", "logo"]},
 				{"title": "Contact", "fields": ["contact_person", "phone", "email", "website", "city", "address"]},
 				{"title": "Company details", "fields": ["tax_number", "commercial_registration", "payment_terms"]},
+				{"title": "Bank account", "fields": ["bank_name", "account_holder", "iban", "account_number", "swift_code", "bank_document"]},
 				{"title": "Notes", "fields": ["notes"]},
 			],
+			"tables": [{"field": "invoices", "title": "Invoices", "columns": ["invoice_no", "invoice_date", "due_date", "amount", "status", "invoice_file", "notes"]}],
 			"readonly": ["vendor_name"],
 			"staff_only": [],
 			"defaults": {"vendor_type": "Hardware Supplier", "status": "Active"},
@@ -508,6 +567,21 @@ KINDS = {
 			"staff_only": [],
 		},
 	},
+	"departments": {
+		"doctype": "Help Desk Department",
+		"title": "Departments",
+		"singular": "Department",
+		"icon": "building-2",
+		"group": "master",
+		"staff_only": True,
+		"party": "department_name",
+		"meta": ["description"],
+		"search": ["name", "department_name"],
+		"search_hint": "Search departments",
+		"scopes": _scopes(),
+		"fields": [("description", "Description", "Small Text")],
+		"form": {"sections": [{"title": "General", "fields": ["department_name", "description"]}], "readonly": ["department_name"], "staff_only": []},
+	},
 	"ticket-categories": {
 		"doctype": "Ticket Category",
 		"title": "Ticket categories",
@@ -535,6 +609,7 @@ KINDS = {
 DASHBOARD = {
 	"tiles": [
 		{"key": "open", "label": "Open tickets", "kind": "tickets", "scope": "open", "icon": "ticket"},
+		{"key": "technicians", "label": "Technicians available", "kind": "technicians", "scope": "available", "icon": "wrench"},
 		{"key": "unassigned", "label": "Unassigned tickets", "kind": "tickets", "scope": "unassigned", "tone": "warning", "icon": "user-x"},
 		{"key": "urgent", "label": "High priority tickets", "kind": "tickets", "scope": "urgent", "tone": "danger", "icon": "alert-triangle"},
 		{"key": "overdue", "label": "Overdue tickets", "kind": "tickets", "scope": "overdue", "tone": "danger", "icon": "alarm-clock"},

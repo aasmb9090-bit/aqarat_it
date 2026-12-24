@@ -1,3 +1,4 @@
+import { RowImage } from "@/components/RowImage";
 import { DateText } from "@/components/DateText";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, Columns3, LayoutGrid, List, Table2 } from "lucide-react";
@@ -147,7 +148,8 @@ function CardItem({ kind, row, extraLabel }: { kind: string; row: DocRow; extraL
 	return (
 		<Card className={cn("flex flex-col p-4", open && "sm:col-span-2")}>
 			<div className="flex items-start justify-between gap-2">
-				<Link to={`/${kind}/${encodeURIComponent(row.name)}`} className="min-w-0 font-bold leading-snug hover:text-primary" dir="auto">
+				<RowImage src={row.image} />
+				<Link to={`/${kind}/${encodeURIComponent(row.name)}`} className="min-w-0 flex-1 font-bold leading-snug hover:text-primary" dir="auto">
 					{row.title}
 				</Link>
 				<StatusBadge status={row.status} />
@@ -206,9 +208,12 @@ export function DocTableView({ kind, rows, extraLabel }: { kind: string; rows: D
 			key: "title",
 			header: t("Title"),
 			render: (r) => (
-				<Link to={`/${kind}/${encodeURIComponent(r.name)}`} className="font-semibold hover:text-primary" dir="auto">
-					{r.title}
-				</Link>
+				<span className="inline-flex items-center gap-2">
+					<RowImage src={r.image} />
+					<Link to={`/${kind}/${encodeURIComponent(r.name)}`} className="font-semibold hover:text-primary" dir="auto">
+						{r.title}
+					</Link>
+				</span>
 			),
 		},
 		{ key: "name", header: t("ID"), render: (r) => <span className="tabular text-muted-foreground">{r.name}</span> },

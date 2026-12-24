@@ -115,7 +115,7 @@ def handover_submitted(doc):
 		[doc.employee],
 		"[{0}] {1}".format(doc.name, _("Device handover receipt")),
 		"<p>{0}: <b>{1}</b> — {2}: <b>{3}</b></p><p>{4}</p><p><a href='{5}'>{6}</a></p>".format(
-			_("Device"), frappe.utils.escape_html(doc.asset_name or doc.asset), _("Handover type"), _(doc.handover_type),
+			_("Device"), frappe.utils.escape_html(", ".join(r.asset_name or r.asset for r in doc.assets)), _("Handover type"), _(doc.handover_type),
 			frappe.utils.escape_html(doc.accessories or ""), _link("handovers/" + doc.name), _("Open the handover"),
 		),
 		(doc.doctype, doc.name),

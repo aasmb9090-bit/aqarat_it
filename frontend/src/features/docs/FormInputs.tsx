@@ -1,5 +1,6 @@
 // Inputs of the create / edit form, chosen by the ERPNext fieldtype that documents.get_form describes.
 import { DatePair } from "@/components/DatePair";
+import { FileInput } from "@/components/FileInput";
 import { useQuery } from "@tanstack/react-query";
 import { Combobox, LookupSelect } from "@/components/fields";
 import { Checkbox, Input, Select, Textarea } from "@/components/ui/input";
@@ -99,6 +100,9 @@ export function FieldInput({
 		);
 	}
 	switch (field.fieldtype) {
+		case "Attach":
+		case "Attach Image":
+			return <FileInput id={id} value={text} image={field.fieldtype === "Attach Image"} disabled={off} onChange={(url) => onChange(url)} />;
 		case "Check":
 			return (
 				<Checkbox

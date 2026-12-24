@@ -20,3 +20,14 @@
 - Four access levels on ERPNext users: Administrator, Limited Administrator (capability roles), Technician, User.
 - **Settings** tab: users and access, configurable workflow of tickets and requests, report access, notifications, contact details.
 - Employee department filled from the ERPNext Employee record; new e-mails (assignment, new request, handover receipt).
+
+## 1.3.0
+- **Device handovers can include several devices**: a table of devices, each with its own condition and notes; submitting updates every device. The receipt, the handover log report and the asset's handover list follow.
+- **Department is a list**: new DocType *Help Desk Department* (Reference data → Departments), filled from the ERPNext departments on every migrate; the handover's Department field picks from it.
+- A patch moves existing handovers into the new table and their departments into the list.
+
+## 1.4.0
+- **Vendors**: logo, bank account (bank, holder, IBAN, account number, SWIFT, bank document attachment) and an invoices table where every invoice has its file; totals of invoiced and unpaid amounts. Logos show beside the vendor in lists.
+- New tab **Technicians**: a profile for every user with the Technician level (kept in step by Settings and on migrate): availability, specialization, phone, photo, open and resolved tickets and technical reports.
+- File upload in the web forms (10 MB; images, PDF, Office files); the uploaded file is attached to the saved record.
+- Fix: the cost totals of a technical report now show on its page.

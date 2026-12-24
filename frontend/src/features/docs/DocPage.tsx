@@ -5,6 +5,7 @@ import * as React from "react";
 import { toast } from "sonner";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useBoot } from "@/app/boot";
+import { FILE_TYPES, FileValue } from "@/components/FileInput";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { DataTable } from "@/components/DataTable";
 import { DeskLink } from "@/components/DeskLink";
@@ -160,7 +161,7 @@ function DocBody({ doc }: { doc: DocDetail }) {
 									header: tv(c.label),
 									numeric: NUMERIC_TYPES.includes(c.fieldtype),
 									render: (r: Record<string, unknown>) => (
-										<span dir="auto">{c.fieldtype === "Date" && r[c.fieldname] ? <DateText value={String(r[c.fieldname])} /> : displayValue(c.fieldtype, r[c.fieldname], doc.currency)}</span>
+										<span dir="auto">{FILE_TYPES.includes(c.fieldtype) && r[c.fieldname] ? <FileValue url={String(r[c.fieldname])} /> : c.fieldtype === "Date" && r[c.fieldname] ? <DateText value={String(r[c.fieldname])} /> : displayValue(c.fieldtype, r[c.fieldname], doc.currency)}</span>
 									),
 								}))}
 							/>
@@ -220,7 +221,7 @@ function DocBody({ doc }: { doc: DocDetail }) {
 												{String(f.value)}
 											</Link>
 										) : (
-											<span dir="auto">{f.type === "Date" && f.value ? <DateText value={String(f.value)} /> : displayValue(f.type, f.value, doc.currency)}</span>
+											<span dir="auto">{FILE_TYPES.includes(f.type) && f.value ? <FileValue url={String(f.value)} image={f.type === "Attach Image"} /> : f.type === "Date" && f.value ? <DateText value={String(f.value)} /> : displayValue(f.type, f.value, doc.currency)}</span>
 										)}
 									</KeyValue>
 								))}

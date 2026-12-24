@@ -116,11 +116,11 @@ def run_load():
 
 		set_state("loading", "handovers")
 		for i, a in enumerate(assets[:3]):
-			_make("Asset Handover", {"handover_type": "Issue", "asset": a.name, "employee": people[i % len(people)], "handover_date": add_days(nowdate(), -30 + i),
-				"condition": "New", "accessories": "Charger, carrying bag", "acknowledged": 1, "delivered_by": me}, rec, submit=True)
+			_make("Asset Handover", {"handover_type": "Issue", "assets": [{"asset": a.name, "condition": "New"}], "employee": people[i % len(people)], "handover_date": add_days(nowdate(), -30 + i),
+				"accessories": "Charger, carrying bag", "acknowledged": 1, "delivered_by": me}, rec, submit=True)
 		if len(assets) > 4:
-			_make("Asset Handover", {"handover_type": "Issue", "asset": assets[3].name, "employee": people[-1], "handover_date": add_days(nowdate(), -90), "condition": "Good", "acknowledged": 1}, rec, submit=True)
-			_make("Asset Handover", {"handover_type": "Return", "asset": assets[3].name, "employee": people[-1], "handover_date": add_days(nowdate(), -5), "condition": "Fair", "notes": "Keyboard worn", "delivered_by": me}, rec, submit=True)
+			_make("Asset Handover", {"handover_type": "Issue", "assets": [{"asset": assets[3].name, "condition": "Good"}, {"asset": assets[4].name, "condition": "Good"}], "employee": people[-1], "handover_date": add_days(nowdate(), -90), "accessories": "Keyboard, mouse", "acknowledged": 1}, rec, submit=True)
+			_make("Asset Handover", {"handover_type": "Return", "assets": [{"asset": assets[3].name, "condition": "Fair", "notes": "Keyboard worn"}], "employee": people[-1], "handover_date": add_days(nowdate(), -5), "delivered_by": me}, rec, submit=True)
 
 		set_state("loading", "technical reports")
 		if assets:

@@ -319,7 +319,7 @@ Parts cost,تكلفة القطع
 Parts used,القطع المستخدمة
 Pending,قيد الانتظار
 Phone / extension,الهاتف / التحويلة
-Photo,صورة
+Photo,الصورة
 Prefer a ticket?,تفضّل فتح تذكرة؟
 Previous,السابق
 Print,طباعة
@@ -741,3 +741,55 @@ The workflow does not allow changing the status from {0} to {1} for your access 
 {0} overdue help desk tickets,{0} تذكرة متأخرة
 Please describe the resolution before resolving or closing the ticket.,يرجى كتابة الحل قبل حل التذكرة أو إغلاقها.
 Status updated,تم تحديث الحالة
+Devices,الأجهزة
+Help Desk Department,الإدارة
+Handover Asset,جهاز في العملية
+Departments,الإدارات
+Department name,اسم الإدارة
+Add at least one device.,أضف جهازاً واحداً على الأقل.
+Choose the employee.,اختر الموظف.
+First device,الجهاز الأول
+"Search handovers by device, employee or department",ابحث في العمليات بالجهاز أو الموظف أو الإدارة
+Search departments,ابحث في الإدارات
+Employee acknowledges receipt of the devices in the condition above,يقرّ الموظف باستلام الأجهزة بالحالة الموضحة أعلاه
+Issue = hand the devices to an employee. Return = receive them back.,تسليم = إعطاء الأجهزة لموظف. إرجاع = استلامها منه.
+A later handover exists for {0}. Cancel that one first.,توجد عملية أحدث للجهاز {0}. ألغِها أولاً.
+Add,إضافة
+Logo,الشعار
+Bank account,الحساب البنكي
+Bank,البنك
+Account holder,اسم صاحب الحساب
+IBAN,الآيبان (IBAN)
+Account number,رقم الحساب
+SWIFT code,رمز SWIFT
+Bank account document,مرفق الحساب البنكي
+Invoices,الفواتير
+Invoice number,رقم الفاتورة
+Invoice date,تاريخ الفاتورة
+Due date,تاريخ الاستحقاق
+Invoice file,مرفق الفاتورة
+Total invoiced,إجمالي الفواتير
+Unpaid invoices,فواتير غير مسدّدة
+Unpaid,غير مسدّدة
+Paid,مسدّدة
+Vendor Invoice,فاتورة مورّد
+A Saudi IBAN has 24 characters (SA + 22 digits).,يتكوّن الآيبان السعودي من 24 خانة (SA + 22 رقماً).
+The due date of invoice {0} is before its date.,تاريخ استحقاق الفاتورة {0} يسبق تاريخها.
+Help Desk Technician,فني الدعم
+Technician name,اسم الفني
+Availability,التوفر
+Available,متاح
+Busy,مشغول
+On Leave,في إجازة
+On leave,في إجازة
+Specialization,التخصص
+Tickets resolved,التذاكر المحلولة
+"Search technicians by name, phone or specialization",ابحث في الفنيين بالاسم أو الهاتف أو التخصص
+Technicians available,فنيون متاحون
+Accounts and E-mail,الحسابات والبريد
+Choose a file,اختر ملفاً
+Choose an image,اختر صورة
+Uploading…,جارٍ الرفع…
+Choose a file.,اختر ملفاً.
+This file type is not allowed.,نوع الملف غير مسموح.
+The file is larger than 10 MB.,حجم الملف أكبر من 10 ميجابايت.

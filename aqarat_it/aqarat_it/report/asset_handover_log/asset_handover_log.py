@@ -15,7 +15,7 @@ def get_columns():
 		{"label": _("Asset"), "fieldname": "asset", "fieldtype": "Link", "options": "Device Asset", "width": 110},
 		{"label": _("Asset name"), "fieldname": "asset_name", "fieldtype": "Data", "width": 200},
 		{"label": _("Employee"), "fieldname": "employee_name", "fieldtype": "Data", "width": 170},
-		{"label": _("Department"), "fieldname": "department", "fieldtype": "Data", "width": 120},
+		{"label": _("Department"), "fieldname": "department", "fieldtype": "Link", "options": "Help Desk Department", "width": 130},
 		{"label": _("Condition"), "fieldname": "condition", "fieldtype": "Data", "width": 90},
 		{"label": _("Accessories"), "fieldname": "accessories", "fieldtype": "Data", "width": 200},
 		{"label": _("Handled by (IT)"), "fieldname": "delivered_by", "fieldtype": "Link", "options": "User", "width": 160},
@@ -23,17 +23,18 @@ def get_columns():
 
 
 def get_data(filters):
-	conditions, values = ["docstatus = 1"], {}
+	conditions, values = ["h.docstatus = 1"], {}
 	if filters.get("from_date"):
-		conditions.append("handover_date >= %(from_date)s")
+		conditions.append("h.handover_date >= %(from_date)s")
 		values["from_date"] = filters["from_date"]
 	if filters.get("to_date"):
-		conditions.append("handover_date <= %(to_date)s")
+		conditions.append("h.handover_date <= %(to_date)s")
 		values["to_date"] = filters["to_date"]
 	for key in ("handover_type", "employee"):
 		if filters.get(key):
-			conditions.append(f"{key} = %({key})s")
+			conditions.append(f"h.{key} = %({key})s")
 			values[key] = filters[key]
 	return frappe.db.sql(
-		f"""select name, handover_date, handover_type, asset, asset_name, employee_name, department, `condition`, accessories, delivered_by
-		from `tabAsset Handover` where {" and ".join(conditions)} order by handover_date desc, creation desc""", values, as_dict=True)
+		f"""select h.name, h.handover_date, h.handover_type, c.asset, c.asset_name, h.employee_name, h.department, c.`condition`, h.accessories, h.delivered_by
+		from `tabAsset Handover` h join `tabHandover Asset` c on c.parent = h.name where {" and ".join(conditions)}
+		order by h.handover_date desc, h.creation desc, c.idx""", values, as_dict=True)

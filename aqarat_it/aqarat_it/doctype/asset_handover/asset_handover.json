@@ -7,6 +7,7 @@
  "field_order": [
   "naming_series",
   "handover_type",
+  "assets",
   "asset",
   "asset_name",
   "handover_date",
@@ -16,9 +17,8 @@
   "department",
   "delivered_by",
   "sb_17",
-  "condition",
-  "cb_18",
   "accessories",
+  "cb_18",
   "notes",
   "sb_19",
   "acknowledged",
@@ -45,23 +45,30 @@
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "description": "Issue = hand the device to an employee. Return = receive it back."
+   "description": "Issue = hand the devices to an employee. Return = receive them back."
+  },
+  {
+   "fieldname": "assets",
+   "fieldtype": "Table",
+   "label": "Devices",
+   "options": "Handover Asset",
+   "reqd": 1
   },
   {
    "fieldname": "asset",
    "fieldtype": "Link",
-   "label": "Asset",
+   "label": "First device",
    "options": "Device Asset",
-   "reqd": 1,
-   "in_list_view": 1,
-   "in_standard_filter": 1
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
   },
   {
    "fieldname": "asset_name",
    "fieldtype": "Data",
-   "label": "Asset name",
-   "fetch_from": "asset.asset_name",
+   "label": "Devices",
    "read_only": 1,
+   "no_copy": 1,
    "in_list_view": 1
   },
   {
@@ -81,7 +88,6 @@
    "fieldtype": "Link",
    "label": "Employee",
    "options": "User",
-   "reqd": 1,
    "in_standard_filter": 1
   },
   {
@@ -93,8 +99,10 @@
   },
   {
    "fieldname": "department",
-   "fieldtype": "Data",
-   "label": "Department"
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Help Desk Department",
+   "in_standard_filter": 1
   },
   {
    "fieldname": "delivered_by",
@@ -106,25 +114,17 @@
   {
    "fieldname": "sb_17",
    "fieldtype": "Section Break",
-   "label": "Condition"
-  },
-  {
-   "fieldname": "condition",
-   "fieldtype": "Select",
-   "label": "Condition",
-   "options": "New\nGood\nFair\nDamaged",
-   "default": "Good",
-   "reqd": 1
-  },
-  {
-   "fieldname": "cb_18",
-   "fieldtype": "Column Break"
+   "label": "Notes"
   },
   {
    "fieldname": "accessories",
    "fieldtype": "Small Text",
    "label": "Accessories",
    "description": "Charger, bag, mouse, docking station..."
+  },
+  {
+   "fieldname": "cb_18",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "notes",
@@ -139,7 +139,7 @@
   {
    "fieldname": "acknowledged",
    "fieldtype": "Check",
-   "label": "Employee acknowledges receipt of the device in the condition above"
+   "label": "Employee acknowledges receipt of the devices in the condition above"
   },
   {
    "fieldname": "signature",
@@ -278,5 +278,5 @@
  "autoname": "naming_series:",
  "title_field": "asset_name",
  "show_title_field_in_link": 1,
- "search_fields": "asset,asset_name,employee,employee_name"
+ "search_fields": "asset_name,employee,employee_name,department"
 }

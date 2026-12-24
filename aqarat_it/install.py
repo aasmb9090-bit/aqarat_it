@@ -33,6 +33,8 @@ def ensure_all():
 	from aqarat_it import base_data
 
 	base_data.load()
+	_sync_departments()
+	_sync_technicians()
 	_seed_settings()
 	frappe.db.commit()
 	frappe.clear_cache()
@@ -81,6 +83,26 @@ def ensure_staff_permissions():
 				add_permission(doctype, role, 0)
 				update_permission_property(doctype, role, 0, "read", 1)
 	frappe.db.commit()
+
+
+def _sync_departments():
+	from aqarat_it.directory import sync_departments
+
+	try:
+		sync_departments()
+	except Exception as e:  # noqa: BLE001 - optional: ERPNext departments
+		frappe.log_error(frappe.get_traceback(), "Aqarat IT department sync")
+		print("Aqarat IT: departments not synced:", e)
+
+
+def _sync_technicians():
+	from aqarat_it.directory import sync_technicians
+
+	try:
+		sync_technicians()
+	except Exception as e:  # noqa: BLE001
+		frappe.log_error(frappe.get_traceback(), "Aqarat IT technician sync")
+		print("Aqarat IT: technicians not synced:", e)
 
 
 def _seed_settings():
