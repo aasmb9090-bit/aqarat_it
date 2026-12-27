@@ -6,6 +6,7 @@ from frappe.utils import nowdate
 
 from aqarat_it.access import can_settings, is_manager, is_staff, require_app
 from aqarat_it.api.security import capabilities_of, level_of
+from aqarat_it.directory import arabic_names, user_photo
 from aqarat_it.app_api.common import default_company, parse
 from aqarat_it.app_api.documents import (
 	base_filters,
@@ -35,9 +36,10 @@ def bootstrap():
 			"level": level_of(),
 			"capabilities": capabilities_of(),
 			"can_settings": bool(can_settings()),
-			"image": frappe.db.get_value("User", user, "user_image"),
+			"image": user_photo(user),
 		},
 		"lang": frappe.local.lang,
+		"names_ar": arabic_names(),
 		"defaults": {
 			"company": company,
 			"currency": (frappe.get_cached_value("Company", company, "default_currency") if company and frappe.db.exists("DocType", "Company") else None)
@@ -151,3 +153,15 @@ def search(query):
 		if rows:
 			groups.append({"kind": kind, "title": spec["title"], "rows": [row_of(spec, r) for r in rows]})
 	return {"groups": groups}
+
+
+@frappe.whitelist(methods=["POST"])
+def set_language(lang):
+	"""The app's language switch also sets the user's language, so messages, e-mails and printouts follow it."""
+	require_app()
+	if lang not in ("ar", "en"):
+		frappe.throw(_("Unsupported language."))
+	if frappe.db.get_value("User", frappe.session.user, "language") != lang:
+		frappe.db.set_value("User", frappe.session.user, "language", lang)
+		frappe.clear_cache(user=frappe.session.user)
+	return {"lang": lang}

@@ -10,6 +10,7 @@ export interface SearchGroup {
 
 export const metaApi = {
 	bootstrap: () => call<Bootstrap>("meta.bootstrap"),
+	setLanguage: (lang: string) => call<{ lang: string }>("meta.set_language", { lang }),
 	search: (query: string) => call<{ groups: SearchGroup[] }>("meta.search", { query }),
 	lookup: (doctype: LookupDoctype, txt?: string, filters?: Record<string, string>) =>
 		call<Option[]>("meta.lookup", { doctype, txt, filters }),

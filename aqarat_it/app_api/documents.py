@@ -579,6 +579,10 @@ def get_form(kind, name=None, prefill=None):
 
 	sections = []
 	for section in form["sections"]:
+		if section.get("table"):  # a child table placed between the sections
+			if meta.get_field(section["table"]):
+				sections.append({"title": section["table"], "fields": [], "table": section["table"]})
+			continue
 		fields = [i for i in (_field_info(meta, f, readonly, spec) for f in section["fields"]) if i]
 		if fields:
 			sections.append({"title": section["title"], "fields": fields})

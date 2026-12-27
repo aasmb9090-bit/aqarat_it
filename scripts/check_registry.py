@@ -17,7 +17,7 @@ for key, k in reg.KINDS.items():
     names |= {f[0] for f in k.get("fields", [])} | {f[3] for f in []}
     for f in k.get("fields", []):
         if len(f) > 3 and f[3] not in reg.KINDS: errors.append(f"{key}.{f[0]}: links to unknown kind {f[3]}")
-    for s in k.get("form", {}).get("sections", []): names |= set(s["fields"])
+    for s in k.get("form", {}).get("sections", []): names |= set(s.get("fields", []))
     for sc in k["scopes"]: names |= {x[0] for x in sc["filters"]}
     for field in names:
         if field not in docs[dt]: errors.append(f"{key}: field {field} not in {dt}")

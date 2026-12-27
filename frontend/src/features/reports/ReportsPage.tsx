@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { PageHeader, SearchInput } from "@/components/common";
 import { StatusBadge } from "@/components/status";
 import { Card, CardBody, CardHeader } from "@/components/ui/layout";
-import { t } from "@/i18n";
+import { t, tv } from "@/i18n";
 import { useDebounced } from "@/lib/hooks";
 import { customReportKeys, customReportsApi } from "./custom-api";
 
@@ -34,7 +34,7 @@ export function ReportsPage() {
 									>
 										<span className="min-w-0">
 											<span className="block truncate font-semibold" dir="auto">
-												{r.name}
+												{tv(r.name)}
 											</span>
 											<span className="block truncate text-xs text-muted-foreground" dir="auto">
 												{[r.module, r.ref_doctype, r.report_type].filter(Boolean).join(" · ")}

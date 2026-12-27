@@ -96,6 +96,8 @@ export function Avatar({
 	size?: "sm" | "md" | "lg";
 }) {
 	const dim = { sm: "size-6 text-[10px]", md: "size-8 text-xs", lg: "size-10 text-sm" }[size];
+	const [broken, setBroken] = React.useState(false);
+	React.useEffect(() => setBroken(false), [image]);
 	return (
 		<span
 			className={cn(
@@ -105,7 +107,17 @@ export function Avatar({
 			)}
 			aria-hidden
 		>
-			{image ? <img src={image} alt="" className="size-full object-cover" /> : initials(name)}
+			{image && !broken ? (
+				<img
+					src={image}
+					alt=""
+					className="size-full object-cover"
+					referrerPolicy="no-referrer"
+					onError={() => setBroken(true)}
+				/>
+			) : (
+				initials(name)
+			)}
 		</span>
 	);
 }

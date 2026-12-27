@@ -14,6 +14,14 @@ TICKET_CATEGORIES = [
 	("Printing", 24, "Low"), ("Phones and Telephony", 24, "Medium"), ("Security", 4, "Critical"), ("Other", 48, "Low"),
 ]
 
+# Arabic names of the base data (shown when the app is in Arabic)
+ARABIC = {
+	"Laptop": "حاسب محمول", "Desktop": "حاسب مكتبي", "Monitor": "شاشة", "Printer": "طابعة", "Mobile Phone": "هاتف جوال", "Tablet": "جهاز لوحي", "Server": "خادم",
+	"Network Equipment": "معدات الشبكة", "Projector": "جهاز عرض", "Accessory": "ملحقات",
+	"Hardware": "الأجهزة", "Software": "البرامج", "Network and Internet": "الشبكة والإنترنت", "E-mail and Accounts": "البريد والحسابات", "Printing": "الطباعة",
+	"Phones and Telephony": "الهواتف والاتصالات", "Security": "الأمن", "Other": "أخرى",
+}
+
 DOCTYPES = {"Device Category": DEVICE_CATEGORIES, "Ticket Category": TICKET_CATEGORIES}
 
 
@@ -37,5 +45,9 @@ def load():
 		if not frappe.db.exists("Ticket Category", name):
 			frappe.get_doc({"doctype": "Ticket Category", "category_name": name, "sla_hours": sla, "default_priority": priority}).insert(ignore_permissions=True)
 			made["Ticket Category"] += 1
+	for dt in ("Device Category", "Ticket Category"):
+		for name in frappe.get_all(dt, filters={"name_ar": ["is", "not set"]}, pluck="name", limit_page_length=0):
+			if name in ARABIC:
+				frappe.db.set_value(dt, name, "name_ar", ARABIC[name])
 	frappe.db.commit()
 	return made

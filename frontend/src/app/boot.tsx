@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import * as React from "react";
 import { Logo } from "@/components/Logo";
 import { ErrorState } from "@/components/states";
-import { loadLanguage, normalizeLang, rememberLang, storedLang, type Lang } from "@/i18n";
+import { loadLanguage, normalizeLang, rememberLang, setArabicNames, storedLang, type Lang } from "@/i18n";
 import { ApiError } from "@/lib/api/client";
 import { metaApi, metaKeys } from "@/lib/api/meta";
 import { BootContext } from "./boot-context";
@@ -17,12 +17,16 @@ export function BootGate({ children }: { children: React.ReactNode }) {
 
 	React.useEffect(() => {
 		if (!query.data || lang) return;
+		setArabicNames(query.data.names_ar);
 		const initial = storedLang() ?? normalizeLang(query.data.lang);
+		// The server side (messages, e-mails, printouts) follows the language chosen in the app.
+		if (initial !== normalizeLang(query.data.lang)) void metaApi.setLanguage(initial).catch(() => undefined);
 		void loadLanguage(initial).then(() => setLangState(initial));
 	}, [query.data, lang]);
 
 	const setLang = React.useCallback((next: Lang) => {
 		rememberLang(next);
+		void metaApi.setLanguage(next).catch(() => undefined);
 		void loadLanguage(next).then(() => setLangState(next));
 	}, []);
 

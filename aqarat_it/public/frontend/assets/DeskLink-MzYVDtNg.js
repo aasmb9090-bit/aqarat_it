@@ -1,0 +1,1 @@
+import{j as s,B as n,g as r}from"./index-B9jVGlHK.js";import{E as e}from"./external-link-BH-dOmCi.js";function o({url:t}){return s.jsx(n,{asChild:!0,variant:"outline",size:"sm",children:s.jsxs("a",{href:t,children:[s.jsx(e,{}),r("Open in ERPNext")]})})}export{o as D};

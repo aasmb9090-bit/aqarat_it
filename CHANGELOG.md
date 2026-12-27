@@ -36,3 +36,9 @@
 - **Interactive guide**: an animated tour that highlights the real screens (menu, search, quick links, forms) and opens them by itself; it starts once for each new user and can be repeated from *Take the tour* or the **Guide** page.
 - Guide page with role-aware lessons (submit a ticket, requests, work the queue, handovers, assets and technical reports, contracts and vendors, reports, settings) and a colour legend.
 - Arrow keys / Esc, RTL aware, reduced-motion friendly.
+
+## 1.6.0
+- Device handover form: the devices table now comes before the notes; new options *Send an e-mail to the recipient* and *Send an e-mail to the employee in charge of recording devices as custody* (custody officer, default set in Settings > General). The e-mails carry the receipt as a PDF.
+- **Arabic everywhere**: ticket and device categories and departments have an Arabic name (Departments / categories tabs) and show in Arabic when the app is in Arabic, in lists, pickers and detail pages. Status, type and other values are translated on every screen. The language switch now also sets the user's language, so messages, e-mails and printouts follow it.
+- Department is a list (Help Desk Department) in tickets, hardware and access requests and assets too.
+- Profile picture: falls back to the ERPNext employee photo, fixes relative paths and shows the initials if the image cannot load; user pictures in Settings.

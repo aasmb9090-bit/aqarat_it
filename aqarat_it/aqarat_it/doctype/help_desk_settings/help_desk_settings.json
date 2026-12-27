@@ -8,29 +8,30 @@
   "support_email",
   "support_phone",
   "whatsapp",
-  "cb_30",
+  "cb_31",
   "working_hours",
   "location",
-  "sb_31",
+  "sb_32",
   "notice_en",
   "notice_ar",
-  "sb_32",
+  "sb_33",
   "notify_new_tickets",
   "notify_requester",
   "notify_assignee",
   "notify_new_requests",
   "notify_handover",
-  "sb_33",
+  "custody_officer",
+  "sb_34",
   "digest_overdue_tickets",
   "digest_warranty",
   "digest_contracts",
-  "cb_34",
+  "cb_35",
   "digest_recipients",
   "warranty_alert_days",
-  "sb_35",
+  "sb_36",
   "workflow_rules",
   "workflow_initialised",
-  "sb_36",
+  "sb_37",
   "report_access"
  ],
  "fields": [
@@ -51,7 +52,7 @@
    "label": "WhatsApp number"
   },
   {
-   "fieldname": "cb_30",
+   "fieldname": "cb_31",
    "fieldtype": "Column Break"
   },
   {
@@ -65,7 +66,7 @@
    "label": "Support desk location"
   },
   {
-   "fieldname": "sb_31",
+   "fieldname": "sb_32",
    "fieldtype": "Section Break",
    "label": "Notices"
   },
@@ -82,7 +83,7 @@
    "default": "صف المشكلة وأرفق لقطة شاشة إن كانت مفيدة. لا تشارك كلمة المرور."
   },
   {
-   "fieldname": "sb_32",
+   "fieldname": "sb_33",
    "fieldtype": "Section Break",
    "label": "Notifications"
   },
@@ -114,10 +115,18 @@
    "fieldname": "notify_handover",
    "fieldtype": "Check",
    "label": "E-mail the employee a confirmation when a device handover is submitted",
-   "default": "1"
+   "default": "1",
+   "hidden": 1
   },
   {
-   "fieldname": "sb_33",
+   "fieldname": "custody_officer",
+   "fieldtype": "Link",
+   "label": "Custody officer",
+   "options": "User",
+   "description": "Receives the e-mail of a device handover when 'send to the custody officer' is ticked."
+  },
+  {
+   "fieldname": "sb_34",
    "fieldtype": "Section Break",
    "label": "Scheduled e-mails"
   },
@@ -140,7 +149,7 @@
    "default": "1"
   },
   {
-   "fieldname": "cb_34",
+   "fieldname": "cb_35",
    "fieldtype": "Column Break"
   },
   {
@@ -157,7 +166,7 @@
    "default": "60"
   },
   {
-   "fieldname": "sb_35",
+   "fieldname": "sb_36",
    "fieldtype": "Section Break",
    "label": "Workflow"
   },
@@ -175,7 +184,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "sb_36",
+   "fieldname": "sb_37",
    "fieldtype": "Section Break",
    "label": "Report access"
   },

@@ -44,7 +44,6 @@ export function downloadCsv(result: TabularResult) {
 	URL.revokeObjectURL(url);
 }
 
-
 export function ReportTable({ result }: { result: TabularResult }) {
 	return (
 		<DataTable
@@ -55,7 +54,11 @@ export function ReportTable({ result }: { result: TabularResult }) {
 				header: tv(c.label),
 				numeric: ["Float", "Int", "Currency", "Percent"].includes(c.fieldtype),
 				render: (r: Record<string, unknown>) =>
-					c.fieldtype === "Date" && r[c.fieldname] ? <DateText value={String(r[c.fieldname])} /> : <span dir="auto">{cell(c, r[c.fieldname])}</span>,
+					c.fieldtype === "Date" && r[c.fieldname] ? (
+						<DateText value={String(r[c.fieldname])} />
+					) : (
+						<span dir="auto">{cell(c, r[c.fieldname])}</span>
+					),
 			}))}
 		/>
 	);

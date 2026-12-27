@@ -3,7 +3,7 @@ import { ExternalLink, UserPlus, UsersRound } from "lucide-react";
 import * as React from "react";
 import { toast } from "sonner";
 import { Field } from "@/components/fields";
-import { SearchInput } from "@/components/common";
+import { Avatar, SearchInput } from "@/components/common";
 import { QueryView } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader } from "@/components/ui/dialog";
@@ -250,7 +250,8 @@ export function UsersTab({ overview }: { overview: SettingsOverview }) {
 									{data.users.map((u) => (
 										<li key={u.name}>
 											<button type="button" onClick={() => setEditing(u)} className="flex w-full items-center justify-between gap-3 py-3 text-start hover:text-primary">
-												<span className="min-w-0">
+												<Avatar name={u.employee.employee_name || u.full_name} image={u.image} size="lg" />
+												<span className="min-w-0 flex-1">
 													<span className="block truncate font-bold" dir="auto">
 														{u.employee.employee_name || u.full_name}
 													</span>

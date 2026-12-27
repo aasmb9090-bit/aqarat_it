@@ -1,3 +1,4 @@
+import { tv } from "@/i18n";
 import { formatAmount, formatDate, formatQty } from "@/lib/format";
 
 /** Display text of a registry field / column value by its ERPNext fieldtype. */
@@ -18,7 +19,7 @@ export function displayValue(type: string, value: unknown, currency?: string | n
 		case "Check":
 			return value ? "✓" : "—";
 		default:
-			return String(value);
+			return tv(String(value));
 	}
 }
 

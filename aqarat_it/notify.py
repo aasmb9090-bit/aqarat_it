@@ -13,12 +13,12 @@ def _link(route):
 	return get_url("/it-helpdesk/" + route)
 
 
-def _send(recipients, subject, message, reference):
+def _send(recipients, subject, message, reference, attachments=None):
 	recipients = [r for r in dict.fromkeys(recipients or []) if r and "@" in r]
 	if not recipients:
 		return
 	try:
-		frappe.sendmail(recipients=recipients, subject=subject, message=message, reference_doctype=reference[0], reference_name=reference[1], delayed=True)
+		frappe.sendmail(recipients=recipients, subject=subject, message=message, reference_doctype=reference[0], reference_name=reference[1], attachments=attachments, delayed=True)
 	except Exception:  # noqa: BLE001
 		frappe.log_error(frappe.get_traceback(), "Aqarat IT notification")
 
@@ -108,15 +108,23 @@ def request_created(doc, label):
 
 
 def handover_submitted(doc):
-	s = _settings()
-	if not s.notify_handover or not doc.employee:
+	"""On submit: the recipient and/or the custody officer get the handover with the receipt attached, as the form's ticks say."""
+	to = []
+	if doc.send_to_recipient and doc.employee:
+		to.append(doc.employee)
+	if doc.send_to_custodian and doc.custodian:
+		to.append(doc.custodian)
+	if not to:
 		return
-	_send(
-		[doc.employee],
-		"[{0}] {1}".format(doc.name, _("Device handover receipt")),
-		"<p>{0}: <b>{1}</b> — {2}: <b>{3}</b></p><p>{4}</p><p><a href='{5}'>{6}</a></p>".format(
-			_("Device"), frappe.utils.escape_html(", ".join(r.asset_name or r.asset for r in doc.assets)), _("Handover type"), _(doc.handover_type),
-			frappe.utils.escape_html(doc.accessories or ""), _link("handovers/" + doc.name), _("Open the handover"),
-		),
-		(doc.doctype, doc.name),
+	devices = "".join("<li>{0} — {1} ({2})</li>".format(
+		frappe.utils.escape_html(r.asset_name or r.asset), frappe.utils.escape_html(r.serial_no or "-"), _(r.condition or "Good")) for r in doc.assets)
+	body = "<p>{0}: <b>{1}</b> — {2}: <b>{3}</b></p><p>{4}: {5}</p><ul>{6}</ul>{7}<p><a href='{8}'>{9}</a></p>".format(
+		_("Handover type"), _(doc.handover_type), _("Employee"), frappe.utils.escape_html(doc.employee_name or doc.employee),
+		_("Department"), frappe.utils.escape_html(doc.department or "-"), devices,
+		("<p>" + frappe.utils.escape_html(doc.accessories) + "</p>") if doc.accessories else "", _link("handovers/" + doc.name), _("Open the handover"),
 	)
+	subject = "[{0}] {1}".format(doc.name, _("Device handover receipt"))
+	attachments = None
+	if frappe.db.exists("Print Format", "Aqarat IT - Handover Receipt"):
+		attachments = [{"print_format_attachment": 1, "doctype": doc.doctype, "name": doc.name, "print_format": "Aqarat IT - Handover Receipt", "lang": frappe.local.lang}]
+	_send(to, subject, body, (doc.doctype, doc.name), attachments)

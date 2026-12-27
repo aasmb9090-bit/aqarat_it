@@ -6,6 +6,10 @@ from frappe.model.document import Document
 class DeviceAsset(Document):
 	def validate(self):
 		self.set_warranty_status()
+		if self.department:
+			from aqarat_it.directory import ensure_department
+
+			ensure_department(self.department)
 		if self.status == "Assigned" and not self.assigned_to:
 			frappe.throw(_("An assigned asset needs the person it is assigned to."))
 		if self.status != "Assigned":

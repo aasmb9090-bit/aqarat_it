@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { Card, CardBody, CardHeader } from "@/components/ui/layout";
 import { t } from "@/i18n";
-import { type GeneralSettings, settingsApi, settingsKeys } from "./api";
+import { type AppUser, type GeneralSettings, settingsApi, settingsKeys } from "./api";
 import { CheckRow, onError } from "./common";
 
 const TEXT: { key: keyof GeneralSettings; label: string; area?: boolean; ltr?: boolean }[] = [
@@ -25,7 +25,6 @@ const CHECKS: { key: keyof GeneralSettings; label: string }[] = [
 	{ key: "notify_requester", label: "E-mail the requester when a ticket or request changes status" },
 	{ key: "notify_assignee", label: "E-mail the technician when a ticket is assigned to them" },
 	{ key: "notify_new_requests", label: "E-mail the administrators when a hardware or access request is submitted" },
-	{ key: "notify_handover", label: "E-mail the employee a confirmation when a device handover is submitted" },
 	{ key: "digest_overdue_tickets", label: "Daily list of overdue tickets" },
 	{ key: "digest_warranty", label: "Weekly list of warranties that are ending" },
 	{ key: "digest_contracts", label: "Weekly list of contracts that are ending" },
@@ -48,42 +47,105 @@ export function GeneralTab({ part }: { part: "general" | "notifications" }) {
 		},
 		onError,
 	});
-	const set = <K extends keyof GeneralSettings>(key: K, value: GeneralSettings[K]) => setForm((f) => (f ? { ...f, [key]: value } : f));
+	const staff = useQuery({
+		queryKey: ["settings", "staff-users"],
+		queryFn: () => settingsApi.users("", ""),
+		enabled: part === "general",
+	});
+	const officers: AppUser[] = (staff.data?.users ?? []).filter(
+		(u) => u.enabled && u.level !== "user" && u.level !== "none",
+	);
+	const set = <K extends keyof GeneralSettings>(key: K, value: GeneralSettings[K]) =>
+		setForm((f) => (f ? { ...f, [key]: value } : f));
 	return (
 		<QueryView query={query}>
 			{() =>
 				form && (
 					<Card>
-						<CardHeader title={part === "general" ? t("Contact details and notices") : t("Notifications")} />
+						<CardHeader
+							title={part === "general" ? t("Contact details and notices") : t("Notifications")}
+						/>
 						<CardBody className="space-y-4">
 							{part === "general" ? (
 								<div className="grid gap-4 md:grid-cols-2">
 									{TEXT.map((f) => (
 										<Field key={f.key} label={t(f.label)} htmlFor={`g-${f.key}`}>
 											{f.area ? (
-												<Textarea id={`g-${f.key}`} rows={3} dir="auto" value={String(form[f.key] ?? "")} onChange={(e) => set(f.key, e.target.value as never)} />
+												<Textarea
+													id={`g-${f.key}`}
+													rows={3}
+													dir="auto"
+													value={String(form[f.key] ?? "")}
+													onChange={(e) => set(f.key, e.target.value as never)}
+												/>
 											) : (
-												<Input id={`g-${f.key}`} dir={f.ltr ? "ltr" : "auto"} value={String(form[f.key] ?? "")} onChange={(e) => set(f.key, e.target.value as never)} />
+												<Input
+													id={`g-${f.key}`}
+													dir={f.ltr ? "ltr" : "auto"}
+													value={String(form[f.key] ?? "")}
+													onChange={(e) => set(f.key, e.target.value as never)}
+												/>
 											)}
 										</Field>
 									))}
+									<Field
+										label={t("Custody officer")}
+										htmlFor="g-custody"
+										hint={t(
+											"Receives the e-mail of a device handover when 'send to the custody officer' is ticked.",
+										)}
+									>
+										<Select
+											id="g-custody"
+											value={form.custody_officer ?? ""}
+											onChange={(e) => set("custody_officer", e.target.value)}
+										>
+											<option value="">{t("Nobody")}</option>
+											{officers.map((u) => (
+												<option key={u.name} value={u.name}>
+													{u.full_name}
+												</option>
+											))}
+										</Select>
+									</Field>
 								</div>
 							) : (
 								<>
 									<div className="grid gap-x-8 md:grid-cols-2">
 										{CHECKS.map((c) => (
-											<CheckRow key={c.key} label={t(c.label)} checked={Boolean(form[c.key])} onChange={(v) => set(c.key, (v ? 1 : 0) as never)} />
+											<CheckRow
+												key={c.key}
+												label={t(c.label)}
+												checked={Boolean(form[c.key])}
+												onChange={(v) => set(c.key, (v ? 1 : 0) as never)}
+											/>
 										))}
 									</div>
 									<div className="grid gap-4 md:grid-cols-2">
 										<Field label={t("Send the lists to")} htmlFor="g-recipients">
-											<Select id="g-recipients" value={form.digest_recipients} onChange={(e) => set("digest_recipients", e.target.value)}>
+											<Select
+												id="g-recipients"
+												value={form.digest_recipients}
+												onChange={(e) => set("digest_recipients", e.target.value)}
+											>
 												<option value="Administrators">{t("Administrators")}</option>
-												<option value="Administrators and limited administrators">{t("Administrators and limited administrators")}</option>
+												<option value="Administrators and limited administrators">
+													{t("Administrators and limited administrators")}
+												</option>
 											</Select>
 										</Field>
-										<Field label={t("Warn about warranties expiring within (days)")} htmlFor="g-days">
-											<Input id="g-days" type="number" min={1} max={730} value={form.warranty_alert_days} onChange={(e) => set("warranty_alert_days", Number(e.target.value))} />
+										<Field
+											label={t("Warn about warranties expiring within (days)")}
+											htmlFor="g-days"
+										>
+											<Input
+												id="g-days"
+												type="number"
+												min={1}
+												max={730}
+												value={form.warranty_alert_days}
+												onChange={(e) => set("warranty_alert_days", Number(e.target.value))}
+											/>
 										</Field>
 									</div>
 								</>

@@ -6,6 +6,7 @@
  "engine": "InnoDB",
  "field_order": [
   "department_name",
+  "name_ar",
   "description"
  ],
  "fields": [
@@ -15,6 +16,12 @@
    "label": "Department name",
    "reqd": 1,
    "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "name_ar",
+   "fieldtype": "Data",
+   "label": "Arabic name",
    "in_list_view": 1
   },
   {

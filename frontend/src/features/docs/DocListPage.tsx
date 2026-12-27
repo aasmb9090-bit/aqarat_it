@@ -27,7 +27,7 @@ export function DocRowView({ kind, row, extraLabel }: { kind: string; row: DocRo
 			<div className="min-w-0 flex-1 space-y-1">
 				<div className="flex flex-wrap items-center gap-2">
 					<Link to={`/${kind}/${encodeURIComponent(row.name)}`} className="font-bold leading-snug hover:text-primary" dir="auto">
-						{row.title}
+						{tv(row.title)}
 					</Link>
 					<StatusBadge status={row.status} />
 				</div>
@@ -36,7 +36,7 @@ export function DocRowView({ kind, row, extraLabel }: { kind: string; row: DocRo
 					{row.date ? <DateText value={row.date} /> : null}
 					{row.meta.map((m, i) => (
 						<span key={i} dir="auto">
-							{m}
+							{tv(m)}
 						</span>
 					))}
 				</div>

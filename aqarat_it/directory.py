@@ -20,7 +20,8 @@ def employee_info(user):
 
 
 def employee_department(user):
-	return employee_info(user).get("department")
+	"""The employee's department, added to the list of departments when it is not there yet."""
+	return ensure_department(employee_info(user).get("department")) or None
 
 
 def ensure_department(name):
@@ -66,3 +67,46 @@ def sync_technicians(user=None):
 	for name in frappe.get_all("Help Desk Technician", filters={"availability": ["!=", "Inactive"]}, pluck="name", limit_page_length=0):
 		if (not user or name == user) and name not in holders:
 			frappe.db.set_value("Help Desk Technician", name, "availability", "Inactive")
+
+
+def _url(value):
+	value = (value or "").strip()
+	if not value:
+		return None
+	return value if value.startswith(("http://", "https://", "/")) else "/" + value
+
+
+def user_photo(user):
+	"""The profile picture: the user's own, else the photo of the linked ERPNext employee."""
+	image = frappe.db.get_value("User", user, "user_image")
+	if not image and _has_employee():
+		image = frappe.db.get_value("Employee", {"user_id": user}, "image")
+	return _url(image)
+
+
+def user_photos(users):
+	"""{user: picture url} for many users at once."""
+	users = list(users)
+	if not users:
+		return {}
+	out = {r.name: _url(r.user_image) for r in frappe.get_all("User", filters={"name": ["in", users]}, fields=["name", "user_image"], limit_page_length=0)}
+	missing = [u for u in users if not out.get(u)]
+	if missing and _has_employee():
+		for r in frappe.get_all("Employee", filters={"user_id": ["in", missing]}, fields=["user_id", "image"], limit_page_length=0):
+			if r.image:
+				out[r.user_id] = _url(r.image)
+	return out
+
+
+NAME_DOCTYPES = ("Ticket Category", "Device Category", "Help Desk Department")
+
+
+def arabic_names():
+	"""{record name: Arabic name} of the master data, so the app can show categories and departments in Arabic."""
+	out = {}
+	for dt in NAME_DOCTYPES:
+		if not frappe.db.exists("DocType", dt) or not frappe.db.has_column(dt, "name_ar"):
+			continue
+		for r in frappe.get_all(dt, filters={"name_ar": ["is", "set"]}, fields=["name", "name_ar"], limit_page_length=0):
+			out[r.name] = r.name_ar
+	return out

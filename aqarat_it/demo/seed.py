@@ -96,6 +96,9 @@ def run_load():
 		for tag, name, cat, brand, model, serial, cost, os_, cpu, ram, storage, dept, warranty_years in ASSETS:
 			if frappe.db.exists("Device Asset", {"asset_tag": tag}):
 				continue
+			from aqarat_it.directory import ensure_department
+
+			ensure_department(dept)
 			assets.append(_make("Device Asset", {
 				"asset_tag": tag, "asset_name": name, "asset_category": cat, "brand": brand, "model": model, "serial_no": serial, "purchase_cost": cost,
 				"purchase_date": add_days(nowdate(), -365), "warranty_expiry": add_days(nowdate(), int(warranty_years * 365)), "vendor": "Jarir Business" if cat != "Network Equipment" else "Gulf Network Partners",

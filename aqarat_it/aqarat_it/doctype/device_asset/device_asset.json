@@ -176,8 +176,9 @@
   },
   {
    "fieldname": "department",
-   "fieldtype": "Data",
-   "label": "Department"
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Help Desk Department"
   },
   {
    "fieldname": "location",

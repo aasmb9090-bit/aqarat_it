@@ -74,7 +74,14 @@ export function DocFormPage() {
 		gcTime: 0,
 		staleTime: 0,
 	});
-	if (!known) return <EmptyState className="mt-16" title={t("Page not found")} hint={t("The page you are looking for does not exist or was moved.")} />;
+	if (!known)
+		return (
+			<EmptyState
+				className="mt-16"
+				title={t("Page not found")}
+				hint={t("The page you are looking for does not exist or was moved.")}
+			/>
+		);
 	return <QueryView query={query}>{(form) => <FormBody key={`${kind}/${name ?? "new"}`} form={form} />}</QueryView>;
 }
 
@@ -136,7 +143,8 @@ function FormBody({ form }: { form: FormDef }) {
 			const missing: Record<string, string> = {};
 			for (const f of fields) {
 				const v = values[f.fieldname];
-				if (f.reqd && !f.read_only && (v === null || v === undefined || v === "")) missing[f.fieldname] = t("{0} is required", tv(f.label));
+				if (f.reqd && !f.read_only && (v === null || v === undefined || v === ""))
+					missing[f.fieldname] = t("{0} is required", tv(f.label));
 			}
 			if (Object.keys(missing).length) {
 				setErrors(missing);
@@ -170,52 +178,76 @@ function FormBody({ form }: { form: FormDef }) {
 				}
 			/>
 			<div className="space-y-6" data-tour="form-body">
-				{form.sections.map((section) => (
-					<Card key={section.title}>
-						<CardHeader title={tv(section.title)} />
-						<CardBody>
-							<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
-								{section.fields.map((f) => {
-									const widget = form.widgets[f.fieldname];
-									const assetField = widget?.asset;
-									const wide = ["Small Text", "Text", "Long Text", "Text Editor"].includes(f.fieldtype);
-									return (
-										<Field
-											key={f.fieldname}
-											label={tv(f.label)}
-											htmlFor={`f-${f.fieldname}`}
-											required={Boolean(f.reqd) && !f.read_only}
-											error={errors[f.fieldname]}
-											hint={f.description ? tv(f.description) : undefined}
-											className={wide ? "sm:col-span-2 lg:col-span-3" : undefined}
-										>
-											<FieldInput
-												id={`f-${f.fieldname}`}
-												field={f}
-												value={values[f.fieldname]}
-												widget={widget}
-												assetValue={assetField && !assetField.includes(".") ? String(values[assetField] ?? "") : undefined}
-												filters={linkFilters(f.fieldname)}
-												invalid={Boolean(errors[f.fieldname])}
-												onChange={(v) => (f.fieldtype === "Link" ? void onLink(f, v) : set(f.fieldname, v))}
-												onUnitPick={(o) => onUnit(widget?.fill, o)}
-											/>
-										</Field>
-									);
-								})}
-							</div>
-						</CardBody>
-					</Card>
-				))}
-				{form.tables.map((table) => (
-					<ChildTable
-						key={table.fieldname}
-						form={form}
-						table={table}
-						rows={(values[table.fieldname] as Row[] | undefined) ?? []}
-						onRows={(rows) => set(table.fieldname, rows)}
-					/>
-				))}
+				{form.sections.map((section) => {
+					const placed = section.table ? form.tables.find((x) => x.fieldname === section.table) : undefined;
+					if (section.table) {
+						return placed ? (
+							<ChildTable
+								key={placed.fieldname}
+								form={form}
+								table={placed}
+								rows={(values[placed.fieldname] as Row[] | undefined) ?? []}
+								onRows={(rows) => set(placed.fieldname, rows)}
+							/>
+						) : null;
+					}
+					return (
+						<Card key={section.title}>
+							<CardHeader title={tv(section.title)} />
+							<CardBody>
+								<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
+									{section.fields.map((f) => {
+										const widget = form.widgets[f.fieldname];
+										const assetField = widget?.asset;
+										const wide = ["Small Text", "Text", "Long Text", "Text Editor"].includes(
+											f.fieldtype,
+										);
+										return (
+											<Field
+												key={f.fieldname}
+												label={tv(f.label)}
+												htmlFor={`f-${f.fieldname}`}
+												required={Boolean(f.reqd) && !f.read_only}
+												error={errors[f.fieldname]}
+												hint={f.description ? tv(f.description) : undefined}
+												className={wide ? "sm:col-span-2 lg:col-span-3" : undefined}
+											>
+												<FieldInput
+													id={`f-${f.fieldname}`}
+													field={f}
+													value={values[f.fieldname]}
+													widget={widget}
+													assetValue={
+														assetField && !assetField.includes(".")
+															? String(values[assetField] ?? "")
+															: undefined
+													}
+													filters={linkFilters(f.fieldname)}
+													invalid={Boolean(errors[f.fieldname])}
+													onChange={(v) =>
+														f.fieldtype === "Link" ? void onLink(f, v) : set(f.fieldname, v)
+													}
+													onUnitPick={(o) => onUnit(widget?.fill, o)}
+												/>
+											</Field>
+										);
+									})}
+								</div>
+							</CardBody>
+						</Card>
+					);
+				})}
+				{form.tables
+					.filter((table) => !form.sections.some((s) => s.table === table.fieldname))
+					.map((table) => (
+						<ChildTable
+							key={table.fieldname}
+							form={form}
+							table={table}
+							rows={(values[table.fieldname] as Row[] | undefined) ?? []}
+							onRows={(rows) => set(table.fieldname, rows)}
+						/>
+					))}
 			</div>
 			<div className="mt-6 flex justify-end gap-2" data-tour="form-save">
 				<Button type="button" variant="outline" onClick={() => navigate(back)}>
@@ -260,7 +292,9 @@ function ChildTable({
 						<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
 							{table.columns.map((c) => {
 								const widget = form.widgets[`${table.fieldname}.${c.fieldname}`];
-								const assetColumn = widget?.asset.startsWith(`${table.fieldname}.`) ? widget.asset.split(".")[1] : undefined;
+								const assetColumn = widget?.asset.startsWith(`${table.fieldname}.`)
+									? widget.asset.split(".")[1]
+									: undefined;
 								return (
 									<Field key={c.fieldname} label={tv(c.label)} htmlFor={`r${index}-${c.fieldname}`}>
 										<FieldInput
@@ -275,7 +309,8 @@ function ChildTable({
 												const change: Row = {};
 												for (const [to, from] of Object.entries(widget.fill)) {
 													const val = (o as unknown as Row)[from];
-													if (val !== undefined && val !== null && val !== 0) change[to] = val;
+													if (val !== undefined && val !== null && val !== 0)
+														change[to] = val;
 												}
 												patch(index, change);
 											}}
@@ -285,7 +320,12 @@ function ChildTable({
 							})}
 						</div>
 						<div className="mt-2 flex justify-end">
-							<Button type="button" variant="ghost" size="sm" onClick={() => onRows(rows.filter((_, i) => i !== index))}>
+							<Button
+								type="button"
+								variant="ghost"
+								size="sm"
+								onClick={() => onRows(rows.filter((_, i) => i !== index))}
+							>
 								<Trash2 />
 								{t("Remove")}
 							</Button>

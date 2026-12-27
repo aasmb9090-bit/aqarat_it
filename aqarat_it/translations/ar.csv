@@ -898,3 +898,33 @@ Work the queue,اعمل على قائمة التذاكر
 Work the ticket queue,معالجة قائمة التذاكر
 "Write a short subject, choose the category and priority, pick the device if it is yours, and explain what happens.",اكتب موضوعاً قصيراً واختر الفئة والأولوية والجهاز إن كان جهازك، ثم اشرح ما يحدث.
 {0} steps,{0} خطوات
+Arabic name,الاسم بالعربية
+Board,لوحة
+Cards,بطاقات
+List,قائمة
+Hardware,الأجهزة
+Software,البرامج
+Network,الشبكات
+Security,الأمن
+Draft,مسودة
+No,لا
+IT Manager,مدير تقنية المعلومات
+"Choose the custody officer, or set one in Help Desk Settings.",اختر موظف العهدة، أو حدده في إعدادات مكتب المساعدة.
+Custody officer,موظف العهدة
+Defaults to the custody officer set in Help Desk Settings.,يُؤخذ افتراضياً من موظف العهدة المحدد في إعدادات مكتب المساعدة.
+Device technical report,تقرير تقني للجهاز
+Loading,جارٍ التحميل
+Nobody,لا أحد
+Printed on,تاريخ الطباعة
+Receives the e-mail of a device handover when 'send to the custody officer' is ticked.,يستلم بريد عملية التسليم عند تحديد «إرسال إلى موظف العهدة».
+Send an e-mail to the employee in charge of recording devices as custody,إرسال بريد إلى الموظف المختص بتسجيل الأجهزة كعهدة
+Send an e-mail to the recipient,إرسال بريد إلى المستلم
+The employee who receives or returns the devices.,الموظف الذي يستلم الأجهزة أو يعيدها.
+Unsupported language.,اللغة غير مدعومة.
+{0} cannot be imported or exported here.,لا يمكن استيراد {0} أو تصديره هنا.
+"{0} is assigned to {1}, not to {2}.",{0} مسلَّم إلى {1} وليس إلى {2}.
+"{0} is not assigned to anyone, so there is nothing to receive back.",{0} غير مسلَّم لأحد، فلا يوجد ما يُستلم.
+{0} is used by {1} records and cannot be deleted. Retire it instead.,{0} مستخدم في {1} سجلات ولا يمكن حذفه. أخرجه من الخدمة بدلاً من ذلك.
+{0} is {1}; only devices In Stock can be issued.,{0} حالته {1}؛ لا يُسلَّم إلا ما هو في المخزون.
+{0} {1} not found,{0} {1} غير موجود
+Custody,العهدة

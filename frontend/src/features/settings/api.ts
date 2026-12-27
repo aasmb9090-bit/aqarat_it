@@ -31,6 +31,7 @@ export interface GeneralSettings {
 	location: string;
 	notice_en: string;
 	notice_ar: string;
+	custody_officer: string;
 	notify_new_tickets: number;
 	notify_requester: number;
 	notify_assignee: number;

@@ -131,7 +131,7 @@ export interface FormDef {
 	doctype: string;
 	singular: string;
 	name?: string | null;
-	sections: { title: string; fields: FormField[] }[];
+	sections: { title: string; fields: FormField[]; table?: string }[];
 	tables: { fieldname: string; title: string; columns: FormField[] }[];
 	values: Record<string, unknown>;
 	widgets: Record<string, FormWidget>;

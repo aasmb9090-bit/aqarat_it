@@ -10,23 +10,23 @@
   "contract_type",
   "vendor",
   "status",
-  "cb_47",
+  "cb_48",
   "contract_no",
   "contract_owner",
   "renewed_from",
-  "sb_48",
+  "sb_49",
   "start_date",
   "end_date",
-  "cb_49",
+  "cb_50",
   "signed_date",
   "auto_renew",
   "renewal_notice_days",
-  "sb_50",
+  "sb_51",
   "contract_value",
   "billing_cycle",
-  "cb_51",
+  "cb_52",
   "payment_terms",
-  "sb_52",
+  "sb_53",
   "scope",
   "terms",
   "assets",
@@ -80,7 +80,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_47",
+   "fieldname": "cb_48",
    "fieldtype": "Column Break"
   },
   {
@@ -104,7 +104,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "sb_48",
+   "fieldname": "sb_49",
    "fieldtype": "Section Break",
    "label": "Period"
   },
@@ -124,7 +124,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_49",
+   "fieldname": "cb_50",
    "fieldtype": "Column Break"
   },
   {
@@ -144,7 +144,7 @@
    "default": "60"
   },
   {
-   "fieldname": "sb_50",
+   "fieldname": "sb_51",
    "fieldtype": "Section Break",
    "label": "Value"
   },
@@ -161,7 +161,7 @@
    "options": "\nOne-time\nMonthly\nQuarterly\nSemi-annual\nAnnual"
   },
   {
-   "fieldname": "cb_51",
+   "fieldname": "cb_52",
    "fieldtype": "Column Break"
   },
   {
@@ -170,7 +170,7 @@
    "label": "Payment terms"
   },
   {
-   "fieldname": "sb_52",
+   "fieldname": "sb_53",
    "fieldtype": "Section Break",
    "label": "Scope"
   },

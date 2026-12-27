@@ -9,14 +9,14 @@
   "system_name",
   "access_type",
   "permission_level",
-  "cb_26",
+  "cb_27",
   "requester",
   "requester_name",
   "department",
   "needed_until",
-  "sb_27",
-  "justification",
   "sb_28",
+  "justification",
+  "sb_29",
   "status",
   "approver",
   "decision_notes"
@@ -56,7 +56,7 @@
    "label": "Role / permission level"
   },
   {
-   "fieldname": "cb_26",
+   "fieldname": "cb_27",
    "fieldtype": "Column Break"
   },
   {
@@ -76,8 +76,9 @@
   },
   {
    "fieldname": "department",
-   "fieldtype": "Data",
-   "label": "Department"
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Help Desk Department"
   },
   {
    "fieldname": "needed_until",
@@ -85,7 +86,7 @@
    "label": "Needed until"
   },
   {
-   "fieldname": "sb_27",
+   "fieldname": "sb_28",
    "fieldtype": "Section Break",
    "label": "Justification"
   },
@@ -96,7 +97,7 @@
    "reqd": 1
   },
   {
-   "fieldname": "sb_28",
+   "fieldname": "sb_29",
    "fieldtype": "Section Break",
    "label": "Decision"
   },

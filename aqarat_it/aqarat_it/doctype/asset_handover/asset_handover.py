@@ -19,6 +19,10 @@ class AssetHandover(Document):
 			self.employee = first.assigned_to
 		if not self.employee:
 			frappe.throw(_("Choose the employee."))
+		if self.send_to_custodian and not self.custodian:
+			self.custodian = frappe.db.get_single_value("Help Desk Settings", "custody_officer")
+			if not self.custodian:
+				frappe.throw(_("Choose the custody officer, or set one in Help Desk Settings."))
 		for row in rows:
 			asset = first if row.asset == first.name else frappe.get_doc("Device Asset", row.asset)
 			if self.handover_type == "Issue":

@@ -118,7 +118,7 @@ export function RelatedPanel({ kind, name }: { kind: string; name: string }) {
 							{rel.rows.slice(0, 4).map((r) => (
 								<li key={r.name} className="flex items-center justify-between gap-3 rounded-md px-2 py-1 hover:bg-muted">
 									<Link to={`/${rel.kind}/${encodeURIComponent(r.name)}`} className="min-w-0 truncate hover:text-primary" dir="auto">
-										{r.title}
+										{tv(r.title)}
 									</Link>
 									<span className="flex shrink-0 items-center gap-2">
 										{r.amount != null && <span className="tabular text-xs">{formatAmount(r.amount, r.currency)}</span>}
@@ -150,7 +150,7 @@ function CardItem({ kind, row, extraLabel }: { kind: string; row: DocRow; extraL
 			<div className="flex items-start justify-between gap-2">
 				<RowImage src={row.image} />
 				<Link to={`/${kind}/${encodeURIComponent(row.name)}`} className="min-w-0 flex-1 font-bold leading-snug hover:text-primary" dir="auto">
-					{row.title}
+					{tv(row.title)}
 				</Link>
 				<StatusBadge status={row.status} />
 			</div>
@@ -162,7 +162,7 @@ function CardItem({ kind, row, extraLabel }: { kind: string; row: DocRow; extraL
 				<ul className="mt-2 space-y-0.5 text-xs text-muted-foreground">
 					{row.meta.slice(0, 4).map((m, i) => (
 						<li key={i} className="truncate" dir="auto">
-							{m}
+							{tv(m)}
 						</li>
 					))}
 				</ul>
@@ -211,7 +211,7 @@ export function DocTableView({ kind, rows, extraLabel }: { kind: string; rows: D
 				<span className="inline-flex items-center gap-2">
 					<RowImage src={r.image} />
 					<Link to={`/${kind}/${encodeURIComponent(r.name)}`} className="font-semibold hover:text-primary" dir="auto">
-						{r.title}
+						{tv(r.title)}
 					</Link>
 				</span>
 			),
@@ -225,7 +225,7 @@ export function DocTableView({ kind, rows, extraLabel }: { kind: string; rows: D
 			className: "max-w-[22rem] truncate",
 			render: (r) => (
 				<span className="text-muted-foreground" dir="auto">
-					{r.meta.join(" · ") || "—"}
+					{r.meta.map((m) => tv(m)).join(" · ") || "—"}
 				</span>
 			),
 		},

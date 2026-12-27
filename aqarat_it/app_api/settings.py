@@ -28,9 +28,9 @@ from aqarat_it.api.security import (
 	level_of,
 	require_manage,
 )
-from aqarat_it.directory import employee_info
+from aqarat_it.directory import employee_info, user_photos
 
-GENERAL = ["support_email", "support_phone", "whatsapp", "working_hours", "location", "notice_en", "notice_ar"]
+GENERAL = ["support_email", "support_phone", "whatsapp", "working_hours", "location", "notice_en", "notice_ar", "custody_officer"]
 NOTIFY_CHECKS = [
 	"notify_new_tickets", "notify_requester", "notify_assignee", "notify_new_requests", "notify_handover",
 	"digest_overdue_tickets", "digest_warranty", "digest_contracts",
@@ -136,14 +136,14 @@ def _user_rows(names):
 	return roles
 
 
-def _shape(u, roles):
+def _shape(u, roles, photos=None):
 	rs = roles.get(u.name, set())
 	level = _level_from_roles(rs)
 	return {
 		"name": u.name,
 		"full_name": u.full_name or u.name,
 		"enabled": bool(u.enabled),
-		"image": u.user_image,
+		"image": (photos or {}).get(u.name) or u.user_image,
 		"level": level,
 		"capabilities": [k for k, r in CAPABILITIES.items() if r in rs] if level == "limited" else [],
 		"system_manager": "System Manager" in rs,
@@ -162,7 +162,8 @@ def list_users(search=None, level=None, limit=200):
 		or_filters = [["name", "like", like], ["full_name", "like", like]]
 	users = frappe.get_all("User", filters=filters, or_filters=or_filters, fields=["name", "full_name", "enabled", "user_image"], order_by="full_name asc", limit_page_length=cint(limit) or 200)
 	roles = _user_rows([u.name for u in users])
-	rows = [_shape(u, roles) for u in users]
+	photos = user_photos([u.name for u in users])
+	rows = [_shape(u, roles, photos) for u in users]
 	counts = {k: 0 for k in ("administrator", "limited", "technician", "user", "none")}
 	for r in rows:
 		counts[r["level"]] += 1

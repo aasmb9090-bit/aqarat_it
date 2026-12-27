@@ -4,7 +4,7 @@ import { Check, ChevronsUpDown, X } from "lucide-react";
 import * as React from "react";
 import { Label } from "@/components/ui/input";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/menu";
-import { t } from "@/i18n";
+import { t, tv } from "@/i18n";
 import { metaApi, metaKeys } from "@/lib/api/meta";
 import type { LookupDoctype, Option } from "@/lib/api/types";
 import { useDebounced } from "@/lib/hooks";
@@ -102,7 +102,7 @@ export function Combobox({
 		} else if (e.key === "Escape") setOpen(false);
 	};
 
-	const display = open ? text : selectedLabel || value || "";
+	const display = open ? text : tv(selectedLabel || value || "");
 
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
@@ -176,7 +176,7 @@ export function Combobox({
 							onClick={() => choose(option)}
 						>
 							<span className="truncate" dir="auto">
-								{option.label}
+								{tv(option.label)}
 							</span>
 							{option.value === value && <Check className="size-4 text-primary" />}
 						</li>

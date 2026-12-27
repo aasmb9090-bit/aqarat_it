@@ -21,6 +21,10 @@
   "cb_18",
   "notes",
   "sb_19",
+  "send_to_recipient",
+  "send_to_custodian",
+  "custodian",
+  "sb_20",
   "acknowledged",
   "signature",
   "amended_from"
@@ -133,6 +137,30 @@
   },
   {
    "fieldname": "sb_19",
+   "fieldtype": "Section Break",
+   "label": "E-mail"
+  },
+  {
+   "fieldname": "send_to_recipient",
+   "fieldtype": "Check",
+   "label": "Send an e-mail to the recipient",
+   "default": "1",
+   "description": "The employee who receives or returns the devices."
+  },
+  {
+   "fieldname": "send_to_custodian",
+   "fieldtype": "Check",
+   "label": "Send an e-mail to the employee in charge of recording devices as custody"
+  },
+  {
+   "fieldname": "custodian",
+   "fieldtype": "Link",
+   "label": "Custody officer",
+   "options": "User",
+   "description": "Defaults to the custody officer set in Help Desk Settings."
+  },
+  {
+   "fieldname": "sb_20",
    "fieldtype": "Section Break",
    "label": "Acknowledgement"
   },
