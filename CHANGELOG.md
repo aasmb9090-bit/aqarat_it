@@ -42,3 +42,7 @@
 - **Arabic everywhere**: ticket and device categories and departments have an Arabic name (Departments / categories tabs) and show in Arabic when the app is in Arabic, in lists, pickers and detail pages. Status, type and other values are translated on every screen. The language switch now also sets the user's language, so messages, e-mails and printouts follow it.
 - Department is a list (Help Desk Department) in tickets, hardware and access requests and assets too.
 - Profile picture: falls back to the ERPNext employee photo, fixes relative paths and shows the initials if the image cannot load; user pictures in Settings.
+
+## 1.6.1
+- Fix: a new asset could not be saved with the status *Assigned* because the form had no way to say who it is assigned to. The form now has **Assigned to**, and the message explains what to do.
+- Removed the last texts inherited from the Legal app (search hint, data exchange and sample data descriptions); logo shows "عقارات / الدعم الفني" without repeating the name.

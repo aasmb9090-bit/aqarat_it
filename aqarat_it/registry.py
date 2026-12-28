@@ -282,7 +282,7 @@ KINDS = {
 			"sections": [
 				{"title": "General", "fields": ["asset_tag", "asset_name", "asset_category", "status", "health"]},
 				{"title": "Identification", "fields": ["brand", "model", "serial_no", "hostname"]},
-				{"title": "Location and user", "fields": ["department", "location", "device_username"]},
+				{"title": "Location and user", "fields": ["assigned_to", "department", "location", "device_username"]},
 				{"title": "Purchase and warranty", "fields": ["purchase_date", "purchase_cost", "vendor", "warranty_expiry"]},
 				{"title": "Technical specifications", "fields": ["operating_system", "cpu", "ram_gb", "storage_gb", "ip_address", "mac_address", "next_inspection_date"]},
 				{"title": "Notes", "fields": ["notes"]},

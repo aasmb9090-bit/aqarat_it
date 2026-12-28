@@ -20,7 +20,7 @@ interface DemoStatus {
 
 const KEY = ["demo", "status"] as const;
 
-/** Managers: load sample data (cases, hearings, lands, disputes, documents ...) or remove everything the sample added. */
+/** Managers: load sample data (devices, tickets, handovers, contracts ...) or remove everything the sample added. */
 export function DemoDataCard() {
 	const query = useQuery({
 		queryKey: KEY,
@@ -61,7 +61,7 @@ export function DemoDataCard() {
 								: t("Removing the demo data... {0}", data.message ?? "")
 							: data.loaded
 								? t("Sample data is loaded ({0} records). Remove it before entering real data.", formatNumber(data.total))
-								: t("Load sample cases, hearings, lands, land disputes with map locations and documents to explore every feature.")}
+								: t("Load sample devices, tickets, handovers, technical reports, contracts and vendors to explore every feature.")}
 					</p>
 					{data.loaded && !busy && counts.length > 0 && (
 						<p className="mt-1 flex flex-wrap gap-x-3 text-meta text-muted-foreground">

@@ -10,8 +10,8 @@ export function Logo({ variant = "full", className }: { variant?: "full" | "ligh
 		<span className={cn("inline-flex items-center gap-2.5", className)}>
 			{icon}
 			<span className="flex flex-col leading-tight">
-				<span className={cn("text-base font-extrabold tracking-tight", variant === "light" ? "text-white" : "text-foreground")}>{t("Aqarat IT Help Desk")}</span>
-				<span className={cn("text-meta font-medium", variant === "light" ? "text-white/60" : "text-muted-foreground")}>{t("Technical support")}</span>
+				<span className={cn("text-base font-extrabold tracking-tight", variant === "light" ? "text-white" : "text-foreground")}>{t("Aqarat")}</span>
+				<span className={cn("text-meta font-medium", variant === "light" ? "text-white/60" : "text-muted-foreground")}>{t("IT Support")}</span>
 			</span>
 		</span>
 	);

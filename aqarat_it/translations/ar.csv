@@ -86,7 +86,6 @@ Cost,التكلفة
 Cost vs purchase (%),التكلفة إلى سعر الشراء (%)
 Could not load data.,تعذّر تحميل البيانات.
 Could not load the details.,تعذّر تحميل التفاصيل.
-"Court types, the main courts of the Kingdom, issuing authorities and petition types. Loading adds only what is missing; nothing is changed or deleted. Export these types afterwards to get a ready-made import file to extend.",أنواع المحاكم وأهم محاكم المملكة وجهات الإصدار وأنواع الدعاوى. التحميل يضيف الناقص فقط ولا يغيّر ولا يحذف شيئًا. بعد التحميل يمكنك تصدير هذه الأنواع للحصول على ملف استيراد جاهز تضيف إليه.
 Critical,حرجة
 Damaged,تالف
 Data exchange,تبادل البيانات
@@ -152,7 +151,6 @@ Expiring within (days),ينتهي خلال (أيام)
 Export,تصدير
 Export CSV,تصدير CSV
 Export data,تصدير البيانات
-Export the courts (import file),تصدير المحاكم (ملف استيراد)
 "Exports every record in the import layout, with the ID column. Edit the file and import it back with “Update existing records”, or use it to move data to another site.",يصدّر كل السجلات بنفس شكل ملف الاستيراد مع عمود المعرّف. عدّل الملف ثم استورده بخيار «تحديث السجلات الموجودة»، أو استخدمه لنقل البيانات إلى موقع آخر.
 FAQ,الأسئلة الشائعة
 FAQ article,سؤال شائع
@@ -210,7 +208,6 @@ Identification,التعريف
 Import,استيراد
 "Import and export the data of every document type, and migrate data in batches",استيراد وتصدير بيانات كل أنواع المستندات وترحيل البيانات على دفعات
 Import data,استيراد البيانات
-"Import one file per document type, or a ZIP with several files (a migration pack) named like 01_Court Type.xlsx. Download the exact layout from Templates first.",استورد ملفًا لكل نوع مستند، أو ملف ZIP يضم عدة ملفات (حزمة ترحيل) بأسماء مثل 01_Court Type.xlsx. حمّل الشكل المطلوب من «القوالب» أولًا.
 Import template,قالب الاستيراد
 Importing {0} is not enabled.,الاستيراد غير مفعّل لـ {0}.
 In Progress,قيد المعالجة
@@ -240,7 +237,6 @@ Latest technical reports,آخر التقارير التقنية
 Link,ربط
 Linked documents must be cancelled first.,يجب إلغاء المستندات المرتبطة أولاً.
 Load demo data,تحميل بيانات تجريبية
-"Load sample cases, hearings, lands, land disputes with map locations and documents to explore every feature.",حمّل قضايا وجلسات وأراضي ونزاعات بمواقع على الخريطة ومستندات تجريبية لاستكشاف كل الميزات.
 Load the base data,تحميل البيانات الأساسية
 Loading the demo data... this takes a few minutes. {0},جارٍ تحميل البيانات التجريبية... يستغرق بضع دقائق. {0}
 Loading...,جارٍ التحميل...
@@ -928,3 +924,11 @@ Unsupported language.,اللغة غير مدعومة.
 {0} is {1}; only devices In Stock can be issued.,{0} حالته {1}؛ لا يُسلَّم إلا ما هو في المخزون.
 {0} {1} not found,{0} {1} غير موجود
 Custody,العهدة
+Aqarat,عقارات
+IT Support,الدعم الفني
+"Search tickets, devices, vendors, contracts...",ابحث في التذاكر والأجهزة والموردين والعقود...
+Device categories and ticket categories. Loading adds only what is missing; nothing is changed or deleted. Export them afterwards to get a ready-made import file to extend.,فئات الأجهزة وفئات التذاكر. التحميل يضيف الناقص فقط ولا يغيّر أو يحذف شيئاً. صدّرها بعد ذلك للحصول على ملف استيراد جاهز تتوسّع فيه.
+Export the device categories (import file),تصدير فئات الأجهزة (ملف استيراد)
+"Load sample devices, tickets, handovers, technical reports, contracts and vendors to explore every feature.",حمّل أجهزة وتذاكر وعمليات تسليم وتقارير تقنية وعقوداً وموردين تجريبية لتجربة كل الميزات.
+"Choose who the device is assigned to, or change its status.",اختر من سُلّم إليه الجهاز، أو غيّر حالته.
+"Import one file per document type, or a ZIP with several files (a migration pack) named like 01_Device Category.xlsx. Download the exact layout from Templates first.",استورد ملفاً لكل نوع مستند، أو ملف ZIP يضم عدة ملفات (حزمة ترحيل) بأسماء مثل 01_Device Category.xlsx. نزّل الشكل الدقيق من القوالب أولاً.

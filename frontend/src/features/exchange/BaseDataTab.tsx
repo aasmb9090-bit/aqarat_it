@@ -21,7 +21,7 @@ export function BaseDataTab() {
 			<CardHeader title={t("Base data")} />
 			<CardBody className="space-y-4">
 				<p className="text-sm text-muted-foreground">
-					{t("Court types, the main courts of the Kingdom, issuing authorities and petition types. Loading adds only what is missing; nothing is changed or deleted. Export these types afterwards to get a ready-made import file to extend.")}
+					{t("Device categories and ticket categories. Loading adds only what is missing; nothing is changed or deleted. Export them afterwards to get a ready-made import file to extend.")}
 				</p>
 				<ul className="divide-y divide-border/70 rounded-lg border border-border">
 					{rows.map((r) => (
@@ -40,7 +40,7 @@ export function BaseDataTab() {
 						{t("Load the base data")}
 					</Button>
 					<Button asChild variant="outline">
-						<a href={exchangeUrls.data("Court Master")}>{t("Export the courts (import file)")}</a>
+						<a href={exchangeUrls.data("Device Category")}>{t("Export the device categories (import file)")}</a>
 					</Button>
 				</div>
 			</CardBody>

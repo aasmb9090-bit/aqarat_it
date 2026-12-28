@@ -11,7 +11,7 @@ class DeviceAsset(Document):
 
 			ensure_department(self.department)
 		if self.status == "Assigned" and not self.assigned_to:
-			frappe.throw(_("An assigned asset needs the person it is assigned to."))
+			frappe.throw(_("Choose who the device is assigned to, or change its status."))
 		if self.status != "Assigned":
 			self.assigned_to = None
 			self.device_username = None

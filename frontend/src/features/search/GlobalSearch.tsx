@@ -20,7 +20,7 @@ interface Hit {
 	icon: string;
 }
 
-const HINT = "Search cases, lands, disputes, contracts...";
+const HINT = "Search tickets, devices, vendors, contracts...";
 
 export function GlobalSearch() {
 	const [open, setOpen] = React.useState(false);

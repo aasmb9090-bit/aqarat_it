@@ -297,7 +297,7 @@ export function ImportTab({ catalog }: { catalog: CatalogItem[] }) {
 		try {
 			for (const file of files) {
 				const isZip = file.name.toLowerCase().endsWith(".zip");
-				// a file without a chosen type is matched by its name (03_Court Master.xlsx)
+				// a file without a chosen type is matched by its name (03_Device Asset.xlsx)
 				made.push(await exchangeApi.upload(file, { doctype: isZip ? undefined : doctype || undefined, mode, submit }));
 			}
 			setResults((r) => [...made, ...r]);
@@ -316,7 +316,7 @@ export function ImportTab({ catalog }: { catalog: CatalogItem[] }) {
 				<CardHeader title={t("Import data")} />
 				<CardBody className="space-y-4">
 					<p className="text-sm text-muted-foreground">
-						{t("Import one file per document type, or a ZIP with several files (a migration pack) named like 01_Court Type.xlsx. Download the exact layout from Templates first.")}
+						{t("Import one file per document type, or a ZIP with several files (a migration pack) named like 01_Device Category.xlsx. Download the exact layout from Templates first.")}
 					</p>
 					<div className="grid gap-3 sm:grid-cols-3">
 						<div className="space-y-1.5">
