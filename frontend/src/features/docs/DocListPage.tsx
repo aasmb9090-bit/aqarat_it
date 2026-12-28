@@ -32,7 +32,7 @@ export function DocRowView({ kind, row, extraLabel }: { kind: string; row: DocRo
 					<StatusBadge status={row.status} />
 				</div>
 				<div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
-					<span className="tabular font-medium text-foreground/70">{row.name}</span>
+					{row.name !== row.title && <span className="tabular font-medium text-foreground/70">{row.name}</span>}
 					{row.date ? <DateText value={row.date} /> : null}
 					{row.meta.map((m, i) => (
 						<span key={i} dir="auto">

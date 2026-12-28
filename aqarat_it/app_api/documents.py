@@ -97,6 +97,8 @@ def status_of(spec, row):
 	mapping = spec.get("status_map")
 	if mapping:
 		return mapping["values"].get(cint(row.get(mapping["field"])), "")
+	if not frappe.get_meta(spec["doctype"]).is_submittable:
+		return ""  # only submittable documents have a Draft / Submitted / Cancelled state
 	return DOCSTATUS.get(cint(row.get("docstatus")), "")
 
 

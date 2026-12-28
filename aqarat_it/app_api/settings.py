@@ -33,7 +33,7 @@ from aqarat_it.directory import employee_info, user_photos
 GENERAL = ["support_email", "support_phone", "whatsapp", "working_hours", "location", "notice_en", "notice_ar", "custody_officer"]
 NOTIFY_CHECKS = [
 	"notify_new_tickets", "notify_requester", "notify_assignee", "notify_new_requests", "notify_handover",
-	"digest_overdue_tickets", "digest_warranty", "digest_contracts",
+	"digest_overdue_tickets", "digest_warranty", "digest_contracts", "sync_erpnext_departments",
 ]
 DIGEST_OPTIONS = ("Administrators", "Administrators and limited administrators")
 REPORT_ROLES = {"limited": "IT Reports Viewer", "technician": ROLE_TECH, "user": ROLE_USER}

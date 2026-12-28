@@ -20,6 +20,7 @@
   "notify_assignee",
   "notify_new_requests",
   "notify_handover",
+  "sync_erpnext_departments",
   "custody_officer",
   "sb_34",
   "digest_overdue_tickets",
@@ -117,6 +118,12 @@
    "label": "E-mail the employee a confirmation when a device handover is submitted",
    "default": "1",
    "hidden": 1
+  },
+  {
+   "fieldname": "sync_erpnext_departments",
+   "fieldtype": "Check",
+   "label": "Also copy the ERPNext departments into the list of departments",
+   "default": "0"
   },
   {
    "fieldname": "custody_officer",

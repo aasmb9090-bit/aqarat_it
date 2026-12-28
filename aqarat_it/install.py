@@ -89,7 +89,8 @@ def _sync_departments():
 	from aqarat_it.directory import sync_departments
 
 	try:
-		sync_departments()
+		if frappe.db.get_single_value("Help Desk Settings", "sync_erpnext_departments"):
+			sync_departments()
 	except Exception as e:  # noqa: BLE001 - optional: ERPNext departments
 		frappe.log_error(frappe.get_traceback(), "Aqarat IT department sync")
 		print("Aqarat IT: departments not synced:", e)

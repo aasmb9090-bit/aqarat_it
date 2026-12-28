@@ -32,6 +32,7 @@ export interface GeneralSettings {
 	notice_en: string;
 	notice_ar: string;
 	custody_officer: string;
+	sync_erpnext_departments: number;
 	notify_new_tickets: number;
 	notify_requester: number;
 	notify_assignee: number;

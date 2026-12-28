@@ -155,8 +155,8 @@ function CardItem({ kind, row, extraLabel }: { kind: string; row: DocRow; extraL
 				<StatusBadge status={row.status} />
 			</div>
 			<div className="tabular mt-1 text-meta text-muted-foreground">
-				{row.name}
-				{row.date ? <> · <DateText value={row.date} /></> : null}
+				{row.name !== row.title && row.name}
+				{row.date ? <>{row.name !== row.title && " · "}<DateText value={row.date} /></> : null}
 			</div>
 			{row.meta.length > 0 && (
 				<ul className="mt-2 space-y-0.5 text-xs text-muted-foreground">

@@ -8,6 +8,12 @@ DEVICE_CATEGORIES = [
 	("Mobile Phone", "MOB", 3, 365), ("Tablet", "TAB", 3, 365), ("Server", "SRV", 6, 90), ("Network Equipment", "NET", 7, 180),
 	("Projector", "PRJ", 6, 365), ("Accessory", "ACC", 3, 365),
 ]
+# The departments of the company, in the order of the organisation chart.
+DEPARTMENTS = [
+	"الإدارة التنفيذية", "الإدارة العامة", "الإدارية", "إدارة التسويق و المبيعات", "إدارة العلاقات الحكومية", "الإدارة القانونية", "الإدارة المالية",
+	"إدارة المحافظ الاستثمارية", "إدارة المشاريع", "إدارة المهندسين", "إدارة الافراغات", "إدارة تقنية المعلومات", "فرع المدينة المنورة", "فرع مكة المكرمة", "فرع الرياض",
+]
+
 # (name, resolution target in hours, default priority)
 TICKET_CATEGORIES = [
 	("Hardware", 24, "Medium"), ("Software", 24, "Medium"), ("Network and Internet", 8, "High"), ("E-mail and Accounts", 8, "High"),
@@ -22,7 +28,7 @@ ARABIC = {
 	"Phones and Telephony": "الهواتف والاتصالات", "Security": "الأمن", "Other": "أخرى",
 }
 
-DOCTYPES = {"Device Category": DEVICE_CATEGORIES, "Ticket Category": TICKET_CATEGORIES}
+DOCTYPES = {"Device Category": DEVICE_CATEGORIES, "Ticket Category": TICKET_CATEGORIES, "Help Desk Department": [(d,) for d in DEPARTMENTS]}
 
 
 def counts():
@@ -36,7 +42,7 @@ def counts():
 
 def load():
 	"""Create the missing categories. Returns {doctype: number created}."""
-	made = {"Device Category": 0, "Ticket Category": 0}
+	made = {"Device Category": 0, "Ticket Category": 0, "Help Desk Department": 0}
 	for name, prefix, life, interval in DEVICE_CATEGORIES:
 		if not frappe.db.exists("Device Category", name):
 			frappe.get_doc({"doctype": "Device Category", "category_name": name, "tag_prefix": prefix, "useful_life_years": life, "inspection_interval_days": interval}).insert(ignore_permissions=True)
@@ -45,6 +51,10 @@ def load():
 		if not frappe.db.exists("Ticket Category", name):
 			frappe.get_doc({"doctype": "Ticket Category", "category_name": name, "sla_hours": sla, "default_priority": priority}).insert(ignore_permissions=True)
 			made["Ticket Category"] += 1
+	for name in DEPARTMENTS:
+		if not frappe.db.exists("Help Desk Department", name):
+			frappe.get_doc({"doctype": "Help Desk Department", "department_name": name}).insert(ignore_permissions=True)
+			made["Help Desk Department"] += 1
 	for dt in ("Device Category", "Ticket Category"):
 		for name in frappe.get_all(dt, filters={"name_ar": ["is", "not set"]}, pluck="name", limit_page_length=0):
 			if name in ARABIC:

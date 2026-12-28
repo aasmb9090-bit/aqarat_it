@@ -46,3 +46,7 @@
 ## 1.6.1
 - Fix: a new asset could not be saved with the status *Assigned* because the form had no way to say who it is assigned to. The form now has **Assigned to**, and the message explains what to do.
 - Removed the last texts inherited from the Legal app (search hint, data exchange and sample data descriptions); logo shows "عقارات / الدعم الفني" without repeating the name.
+
+## 1.6.2
+- **Departments** are the company's list: executive, general, administrative, marketing and sales, government relations, legal, finance, investment portfolios, projects, engineers, conveyances, IT, and the Madinah, Makkah and Riyadh branches. A patch loads them, merges "IT" and "قانوني" into their official names and deletes unused departments. Copying the ERPNext departments is now an option in Settings (off).
+- Lists no longer show a "Draft" badge on documents that are not submittable, and the document number is hidden when it equals the title.

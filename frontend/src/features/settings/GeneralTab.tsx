@@ -88,6 +88,16 @@ export function GeneralTab({ part }: { part: "general" | "notifications" }) {
 											)}
 										</Field>
 									))}
+									<div className="md:col-span-2">
+										<CheckRow
+											label={t("Also copy the ERPNext departments into the list of departments")}
+											hint={t(
+												"Off by default: the list of departments is the company's own list, kept in Departments.",
+											)}
+											checked={Boolean(form.sync_erpnext_departments)}
+											onChange={(v) => set("sync_erpnext_departments", (v ? 1 : 0) as never)}
+										/>
+									</div>
 									<Field
 										label={t("Custody officer")}
 										htmlFor="g-custody"
