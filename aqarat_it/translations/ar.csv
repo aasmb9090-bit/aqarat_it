@@ -934,3 +934,4 @@ Export the device categories (import file),تصدير فئات الأجهزة (�
 "Import one file per document type, or a ZIP with several files (a migration pack) named like 01_Device Category.xlsx. Download the exact layout from Templates first.",استورد ملفاً لكل نوع مستند، أو ملف ZIP يضم عدة ملفات (حزمة ترحيل) بأسماء مثل 01_Device Category.xlsx. نزّل الشكل الدقيق من القوالب أولاً.
 Also copy the ERPNext departments into the list of departments,نسخ إدارات ERPNext أيضاً إلى قائمة الإدارات
 "Off by default: the list of departments is the company's own list, kept in Departments.",متوقف افتراضياً: قائمة الإدارات هي قائمة الشركة وتُدار من تبويب الإدارات.
+English name,الاسم بالإنجليزية

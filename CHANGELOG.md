@@ -50,3 +50,7 @@
 ## 1.6.2
 - **Departments** are the company's list: executive, general, administrative, marketing and sales, government relations, legal, finance, investment portfolios, projects, engineers, conveyances, IT, and the Madinah, Makkah and Riyadh branches. A patch loads them, merges "IT" and "قانوني" into their official names and deletes unused departments. Copying the ERPNext departments is now an option in Settings (off).
 - Lists no longer show a "Draft" badge on documents that are not submittable, and the document number is hidden when it equals the title.
+
+## 1.6.3
+- Fix: saving a new device handover failed with "'fields'" (a form section holding only the devices table was read as a section of fields).
+- Departments have an **English name** (filled for the company's departments); in English the app shows it in lists, pickers and pages, in Arabic the department name as it is.

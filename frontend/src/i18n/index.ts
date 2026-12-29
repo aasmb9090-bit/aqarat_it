@@ -77,13 +77,15 @@ export function t(source: string, ...args: Array<string | number | null | undefi
 
 // Arabic names of the master data (categories, departments), keyed by the record name; filled from the boot data.
 let arabicNames: Record<string, string> = {};
+let englishNames: Record<string, string> = {};
 
-export function setArabicNames(names: Record<string, string> | undefined) {
+export function setArabicNames(names: Record<string, string> | undefined, english?: Record<string, string>) {
 	arabicNames = names ?? {};
+	englishNames = english ?? {};
 }
 
 /** Translate a value that comes from data (status, type, category, department …). Same as t(), named for the scanner. */
 export function tv(value: string | null | undefined): string {
 	if (!value) return "";
-	return dictionary[value] ?? (current === "ar" ? arabicNames[value] : undefined) ?? value;
+	return dictionary[value] ?? (current === "ar" ? arabicNames[value] : englishNames[value]) ?? value;
 }

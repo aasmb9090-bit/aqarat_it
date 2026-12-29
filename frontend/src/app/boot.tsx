@@ -17,7 +17,7 @@ export function BootGate({ children }: { children: React.ReactNode }) {
 
 	React.useEffect(() => {
 		if (!query.data || lang) return;
-		setArabicNames(query.data.names_ar);
+		setArabicNames(query.data.names_ar, query.data.names_en);
 		const initial = storedLang() ?? normalizeLang(query.data.lang);
 		// The server side (messages, e-mails, printouts) follows the language chosen in the app.
 		if (initial !== normalizeLang(query.data.lang)) void metaApi.setLanguage(initial).catch(() => undefined);

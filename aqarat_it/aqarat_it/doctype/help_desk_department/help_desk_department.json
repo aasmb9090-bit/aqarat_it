@@ -7,6 +7,7 @@
  "field_order": [
   "department_name",
   "name_ar",
+  "name_en",
   "description"
  ],
  "fields": [
@@ -21,7 +22,12 @@
   {
    "fieldname": "name_ar",
    "fieldtype": "Data",
-   "label": "Arabic name",
+   "label": "Arabic name"
+  },
+  {
+   "fieldname": "name_en",
+   "fieldtype": "Data",
+   "label": "English name",
    "in_list_view": 1
   },
   {

@@ -14,6 +14,14 @@ DEPARTMENTS = [
 	"إدارة المحافظ الاستثمارية", "إدارة المشاريع", "إدارة المهندسين", "إدارة الافراغات", "إدارة تقنية المعلومات", "فرع المدينة المنورة", "فرع مكة المكرمة", "فرع الرياض",
 ]
 
+DEPARTMENTS_EN = {
+	"الإدارة التنفيذية": "Executive Management", "الإدارة العامة": "General Management", "الإدارية": "Administration", "إدارة التسويق و المبيعات": "Marketing and Sales",
+	"إدارة العلاقات الحكومية": "Government Relations", "الإدارة القانونية": "Legal Department", "الإدارة المالية": "Finance Department",
+	"إدارة المحافظ الاستثمارية": "Investment Portfolios", "إدارة المشاريع": "Projects Department", "إدارة المهندسين": "Engineers Department",
+	"إدارة الافراغات": "Conveyancing Department", "إدارة تقنية المعلومات": "IT Department", "فرع المدينة المنورة": "Madinah Branch",
+	"فرع مكة المكرمة": "Makkah Branch", "فرع الرياض": "Riyadh Branch",
+}
+
 # (name, resolution target in hours, default priority)
 TICKET_CATEGORIES = [
 	("Hardware", 24, "Medium"), ("Software", 24, "Medium"), ("Network and Internet", 8, "High"), ("E-mail and Accounts", 8, "High"),
@@ -53,8 +61,11 @@ def load():
 			made["Ticket Category"] += 1
 	for name in DEPARTMENTS:
 		if not frappe.db.exists("Help Desk Department", name):
-			frappe.get_doc({"doctype": "Help Desk Department", "department_name": name}).insert(ignore_permissions=True)
+			frappe.get_doc({"doctype": "Help Desk Department", "department_name": name, "name_en": DEPARTMENTS_EN.get(name)}).insert(ignore_permissions=True)
 			made["Help Desk Department"] += 1
+	for name, english in DEPARTMENTS_EN.items():
+		if frappe.db.exists("Help Desk Department", name) and not frappe.db.get_value("Help Desk Department", name, "name_en"):
+			frappe.db.set_value("Help Desk Department", name, "name_en", english)
 	for dt in ("Device Category", "Ticket Category"):
 		for name in frappe.get_all(dt, filters={"name_ar": ["is", "not set"]}, pluck="name", limit_page_length=0):
 			if name in ARABIC:

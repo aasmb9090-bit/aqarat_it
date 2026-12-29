@@ -101,6 +101,13 @@ def user_photos(users):
 NAME_DOCTYPES = ("Ticket Category", "Device Category", "Help Desk Department")
 
 
+def english_names():
+	"""{record name: English name} of the departments, whose record names are Arabic."""
+	if not frappe.db.exists("DocType", "Help Desk Department") or not frappe.db.has_column("Help Desk Department", "name_en"):
+		return {}
+	return {r.name: r.name_en for r in frappe.get_all("Help Desk Department", filters={"name_en": ["is", "set"]}, fields=["name", "name_en"], limit_page_length=0)}
+
+
 def arabic_names():
 	"""{record name: Arabic name} of the master data, so the app can show categories and departments in Arabic."""
 	out = {}

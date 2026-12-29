@@ -647,7 +647,7 @@ def _allowed_fields(spec, editing=False):
 	readonly = set(form.get("readonly", [])) if editing else set()
 	fields = set()
 	for section in form["sections"]:
-		for f in section["fields"]:
+		for f in section.get("fields", []):
 			df = meta.get_field(f)
 			if df and not cint(df.read_only) and f not in readonly and _writable(meta, df, spec):
 				fields.add(f)
