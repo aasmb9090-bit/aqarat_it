@@ -54,3 +54,6 @@
 ## 1.6.3
 - Fix: saving a new device handover failed with "'fields'" (a form section holding only the devices table was read as a section of fields).
 - Departments have an **English name** (filled for the company's departments); in English the app shows it in lists, pickers and pages, in Arabic the department name as it is.
+
+## 1.6.4
+- Fix: printing a handover or a technical report failed (error 417); the receipt called a function that Frappe's print templates do not provide. The names of the technician and of the IT officer are now read from the user record.
