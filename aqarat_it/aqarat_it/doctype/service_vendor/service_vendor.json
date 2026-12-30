@@ -8,33 +8,33 @@
   "vendor_name",
   "vendor_type",
   "status",
-  "cb_38",
+  "cb_40",
   "logo",
   "contact_person",
   "phone",
   "email",
   "website",
-  "sb_39",
+  "sb_41",
   "city",
   "address",
-  "cb_40",
+  "cb_42",
   "tax_number",
   "commercial_registration",
   "payment_terms",
-  "sb_41",
+  "sb_43",
   "bank_name",
   "account_holder",
   "iban",
-  "cb_42",
+  "cb_44",
   "account_number",
   "swift_code",
   "bank_document",
-  "sb_43",
+  "sb_45",
   "invoices",
   "total_invoiced",
-  "cb_44",
+  "cb_46",
   "total_unpaid",
-  "sb_45",
+  "sb_47",
   "notes"
  ],
  "fields": [
@@ -66,7 +66,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_38",
+   "fieldname": "cb_40",
    "fieldtype": "Column Break"
   },
   {
@@ -96,7 +96,7 @@
    "label": "Website"
   },
   {
-   "fieldname": "sb_39",
+   "fieldname": "sb_41",
    "fieldtype": "Section Break",
    "label": "Company details"
   },
@@ -111,7 +111,7 @@
    "label": "Address"
   },
   {
-   "fieldname": "cb_40",
+   "fieldname": "cb_42",
    "fieldtype": "Column Break"
   },
   {
@@ -130,7 +130,7 @@
    "label": "Payment terms"
   },
   {
-   "fieldname": "sb_41",
+   "fieldname": "sb_43",
    "fieldtype": "Section Break",
    "label": "Bank account"
   },
@@ -150,7 +150,7 @@
    "label": "IBAN"
   },
   {
-   "fieldname": "cb_42",
+   "fieldname": "cb_44",
    "fieldtype": "Column Break"
   },
   {
@@ -169,7 +169,7 @@
    "label": "Bank account document"
   },
   {
-   "fieldname": "sb_43",
+   "fieldname": "sb_45",
    "fieldtype": "Section Break",
    "label": "Invoices"
   },
@@ -186,7 +186,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "cb_44",
+   "fieldname": "cb_46",
    "fieldtype": "Column Break"
   },
   {
@@ -196,7 +196,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "sb_45",
+   "fieldname": "sb_47",
    "fieldtype": "Section Break",
    "label": "Notes"
   },

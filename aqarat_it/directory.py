@@ -103,9 +103,12 @@ NAME_DOCTYPES = ("Ticket Category", "Device Category", "Help Desk Department")
 
 def english_names():
 	"""{record name: English name} of the departments, whose record names are Arabic."""
-	if not frappe.db.exists("DocType", "Help Desk Department") or not frappe.db.has_column("Help Desk Department", "name_en"):
-		return {}
-	return {r.name: r.name_en for r in frappe.get_all("Help Desk Department", filters={"name_en": ["is", "set"]}, fields=["name", "name_en"], limit_page_length=0)}
+	out = {}
+	for dt in ("Help Desk Department", "Help Desk Company"):
+		if frappe.db.exists("DocType", dt) and frappe.db.has_column(dt, "name_en"):
+			for r in frappe.get_all(dt, filters={"name_en": ["is", "set"]}, fields=["name", "name_en"], limit_page_length=0):
+				out[r.name] = r.name_en
+	return out
 
 
 def arabic_names():

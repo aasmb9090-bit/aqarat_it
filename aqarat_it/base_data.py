@@ -14,6 +14,14 @@ DEPARTMENTS = [
 	"إدارة المحافظ الاستثمارية", "إدارة المشاريع", "إدارة المهندسين", "إدارة الافراغات", "إدارة تقنية المعلومات", "فرع المدينة المنورة", "فرع مكة المكرمة", "فرع الرياض",
 ]
 
+# (Arabic name, English name, asset number prefix, logo file of public/images/companies)
+COMPANIES = [
+	("شركة عقارات للتطوير و التنمية", "Aqarat Development Company", "AQ", "aqarat.png"),
+	("شركة أدار للخدمات العقارية", "Adaar Real Estate Services Company", "AD", "adaar.png"),
+	("شركة السعودية للتطوير العقاري", "Saudi Real Estate Development Company", "SA", "saudi.png"),
+	("شركة العيسائي للضيافة", "Alesayi Hospitality Company", "AH", "alesayi.png"),
+]
+
 DEPARTMENTS_EN = {
 	"الإدارة التنفيذية": "Executive Management", "الإدارة العامة": "General Management", "الإدارية": "Administration", "إدارة التسويق و المبيعات": "Marketing and Sales",
 	"إدارة العلاقات الحكومية": "Government Relations", "الإدارة القانونية": "Legal Department", "الإدارة المالية": "Finance Department",
@@ -36,7 +44,7 @@ ARABIC = {
 	"Phones and Telephony": "الهواتف والاتصالات", "Security": "الأمن", "Other": "أخرى",
 }
 
-DOCTYPES = {"Device Category": DEVICE_CATEGORIES, "Ticket Category": TICKET_CATEGORIES, "Help Desk Department": [(d,) for d in DEPARTMENTS]}
+DOCTYPES = {"Device Category": DEVICE_CATEGORIES, "Ticket Category": TICKET_CATEGORIES, "Help Desk Department": [(d,) for d in DEPARTMENTS], "Help Desk Company": [(c[0],) for c in COMPANIES]}
 
 
 def counts():
@@ -50,7 +58,7 @@ def counts():
 
 def load():
 	"""Create the missing categories. Returns {doctype: number created}."""
-	made = {"Device Category": 0, "Ticket Category": 0, "Help Desk Department": 0}
+	made = {"Device Category": 0, "Ticket Category": 0, "Help Desk Department": 0, "Help Desk Company": 0}
 	for name, prefix, life, interval in DEVICE_CATEGORIES:
 		if not frappe.db.exists("Device Category", name):
 			frappe.get_doc({"doctype": "Device Category", "category_name": name, "tag_prefix": prefix, "useful_life_years": life, "inspection_interval_days": interval}).insert(ignore_permissions=True)
@@ -59,6 +67,13 @@ def load():
 		if not frappe.db.exists("Ticket Category", name):
 			frappe.get_doc({"doctype": "Ticket Category", "category_name": name, "sla_hours": sla, "default_priority": priority}).insert(ignore_permissions=True)
 			made["Ticket Category"] += 1
+	for name, english, code, logo in COMPANIES:
+		url = "/assets/aqarat_it/images/companies/" + logo
+		if not frappe.db.exists("Help Desk Company", name):
+			frappe.get_doc({"doctype": "Help Desk Company", "company_name": name, "name_en": english, "short_code": code, "logo": url}).insert(ignore_permissions=True)
+			made["Help Desk Company"] += 1
+		elif not frappe.db.get_value("Help Desk Company", name, "logo"):
+			frappe.db.set_value("Help Desk Company", name, "logo", url)
 	for name in DEPARTMENTS:
 		if not frappe.db.exists("Help Desk Department", name):
 			frappe.get_doc({"doctype": "Help Desk Department", "department_name": name, "name_en": DEPARTMENTS_EN.get(name)}).insert(ignore_permissions=True)

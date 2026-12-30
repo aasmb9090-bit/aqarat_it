@@ -5,56 +5,65 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "company",
   "asset_tag",
   "asset_name",
   "asset_category",
   "status",
-  "cb_1",
+  "cb_3",
   "health",
   "warranty_status",
   "last_report_date",
   "next_inspection_date",
-  "sb_2",
+  "sb_4",
   "brand",
   "model",
-  "cb_3",
+  "cb_5",
   "serial_no",
   "hostname",
-  "sb_4",
+  "sb_6",
   "assigned_to",
   "assigned_to_name",
   "device_username",
-  "cb_5",
+  "cb_7",
   "department",
   "location",
-  "sb_6",
+  "sb_8",
   "purchase_date",
   "purchase_cost",
-  "cb_7",
+  "cb_9",
   "vendor",
   "warranty_expiry",
   "supplier",
-  "sb_8",
+  "sb_10",
   "operating_system",
   "cpu",
   "ram_gb",
-  "cb_9",
+  "cb_11",
   "storage_gb",
   "ip_address",
   "mac_address",
-  "sb_10",
+  "sb_12",
   "notes",
   "image"
  ],
  "fields": [
   {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Help Desk Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
    "fieldname": "asset_tag",
    "fieldtype": "Data",
    "label": "Asset tag",
-   "reqd": 1,
-   "unique": 1,
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "description": "Leave empty to number it automatically; each company has its own numbering."
   },
   {
    "fieldname": "asset_name",
@@ -84,7 +93,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_1",
+   "fieldname": "cb_3",
    "fieldtype": "Column Break"
   },
   {
@@ -114,7 +123,7 @@
    "label": "Next inspection"
   },
   {
-   "fieldname": "sb_2",
+   "fieldname": "sb_4",
    "fieldtype": "Section Break",
    "label": "Identification"
   },
@@ -129,7 +138,7 @@
    "label": "Model"
   },
   {
-   "fieldname": "cb_3",
+   "fieldname": "cb_5",
    "fieldtype": "Column Break"
   },
   {
@@ -145,7 +154,7 @@
    "label": "Hostname"
   },
   {
-   "fieldname": "sb_4",
+   "fieldname": "sb_6",
    "fieldtype": "Section Break",
    "label": "Assignment"
   },
@@ -171,7 +180,7 @@
    "description": "Login name of the person using the device."
   },
   {
-   "fieldname": "cb_5",
+   "fieldname": "cb_7",
    "fieldtype": "Column Break"
   },
   {
@@ -186,7 +195,7 @@
    "label": "Location"
   },
   {
-   "fieldname": "sb_6",
+   "fieldname": "sb_8",
    "fieldtype": "Section Break",
    "label": "Purchase and warranty"
   },
@@ -201,7 +210,7 @@
    "label": "Purchase cost"
   },
   {
-   "fieldname": "cb_7",
+   "fieldname": "cb_9",
    "fieldtype": "Column Break"
   },
   {
@@ -224,7 +233,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "sb_8",
+   "fieldname": "sb_10",
    "fieldtype": "Section Break",
    "label": "Technical specifications"
   },
@@ -244,7 +253,7 @@
    "label": "Memory (GB)"
   },
   {
-   "fieldname": "cb_9",
+   "fieldname": "cb_11",
    "fieldtype": "Column Break"
   },
   {
@@ -263,7 +272,7 @@
    "label": "MAC address"
   },
   {
-   "fieldname": "sb_10",
+   "fieldname": "sb_12",
    "fieldtype": "Section Break",
    "label": "Notes"
   },
@@ -502,6 +511,6 @@
  "autoname": "format:AST-{#####}",
  "title_field": "asset_name",
  "show_title_field_in_link": 1,
- "search_fields": "asset_tag,asset_name,serial_no,assigned_to_name,device_username,brand,model",
+ "search_fields": "asset_tag,asset_name,serial_no,company,assigned_to_name,device_username,brand,model",
  "image_field": "image"
 }

@@ -33,6 +33,9 @@ def get_data(filters):
 	if filters.get("asset_category"):
 		conditions.append("a.asset_category = %(asset_category)s")
 		values["asset_category"] = filters["asset_category"]
+	if filters.get("company"):
+		conditions.append("a.company = %(company)s")
+		values["company"] = filters["company"]
 	rows = frappe.db.sql(
 		f"""select r.asset, a.asset_name, a.asset_category, count(r.name) as reports, sum(r.parts_cost) as parts_cost,
 		sum(r.labor_cost) as labor_cost, sum(r.total_cost) as total_cost, sum(r.downtime_hours) as downtime_hours, a.purchase_cost

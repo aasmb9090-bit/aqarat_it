@@ -10,15 +10,15 @@
   "category",
   "priority",
   "status",
-  "cb_21",
+  "cb_23",
   "requester",
   "requester_name",
   "department",
   "contact_phone",
-  "sb_22",
+  "sb_24",
   "asset",
   "description",
-  "sb_23",
+  "sb_25",
   "assigned_to",
   "opened_on",
   "due_by",
@@ -72,7 +72,7 @@
    "permlevel": 1
   },
   {
-   "fieldname": "cb_21",
+   "fieldname": "cb_23",
    "fieldtype": "Column Break"
   },
   {
@@ -103,7 +103,7 @@
    "label": "Phone / extension"
   },
   {
-   "fieldname": "sb_22",
+   "fieldname": "sb_24",
    "fieldtype": "Section Break",
    "label": "Details"
   },
@@ -120,7 +120,7 @@
    "reqd": 1
   },
   {
-   "fieldname": "sb_23",
+   "fieldname": "sb_25",
    "fieldtype": "Section Break",
    "label": "Handling"
   },

@@ -11,7 +11,7 @@
   "category",
   "is_published",
   "sort_order",
-  "sb_30",
+  "sb_32",
   "answer_en",
   "answer_ar"
  ],
@@ -60,7 +60,7 @@
    "default": "0"
   },
   {
-   "fieldname": "sb_30",
+   "fieldname": "sb_32",
    "fieldtype": "Section Break",
    "label": "Answer"
   },

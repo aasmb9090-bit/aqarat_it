@@ -10,16 +10,16 @@
   "item_description",
   "asset_category",
   "quantity",
-  "cb_24",
+  "cb_26",
   "requester",
   "requester_name",
   "department",
   "needed_by",
   "priority",
-  "sb_25",
+  "sb_27",
   "justification",
   "replaces_asset",
-  "sb_26",
+  "sb_28",
   "status",
   "approver",
   "decision_notes",
@@ -69,7 +69,7 @@
    "reqd": 1
   },
   {
-   "fieldname": "cb_24",
+   "fieldname": "cb_26",
    "fieldtype": "Column Break"
   },
   {
@@ -106,7 +106,7 @@
    "default": "Medium"
   },
   {
-   "fieldname": "sb_25",
+   "fieldname": "sb_27",
    "fieldtype": "Section Break",
    "label": "Justification"
   },
@@ -123,7 +123,7 @@
    "options": "Device Asset"
   },
   {
-   "fieldname": "sb_26",
+   "fieldname": "sb_28",
    "fieldtype": "Section Break",
    "label": "Decision"
   },

@@ -63,3 +63,9 @@
 
 ## 1.6.6
 - A patch replaces the stored copy of the two Print Formats with the short one, so Desk's Print no longer runs the old template that failed ("'NoneType' object is not callable": some Frappe helpers are not available inside print templates).
+
+## 1.7.0
+- **Companies**: new list *Help Desk Company* with the four companies (Aqarat, Adaar, Saudi Real Estate Development, Alesayi Hospitality), each with its logo and an asset number prefix (Reference data → Companies).
+- **Company field** on assets, device handovers and technical reports (the report takes it from the device; a handover takes it from its devices and must not mix companies). Lists, search and the reports have a Company column and filter.
+- **Separate asset numbers per company**: leave *Asset tag* empty and it is numbered per company and category (AQ-LTP-0001, AD-LTP-0001, ...); the same number may exist in two companies. Existing records go to the first company (patch).
+- The receipt and the technical report print the logo and the names of the company of the document.

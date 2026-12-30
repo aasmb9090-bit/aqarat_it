@@ -15,6 +15,11 @@ class AssetHandover(Document):
 			seen.add(row.asset)
 			row.condition = row.condition or "Good"
 		first = frappe.get_doc("Device Asset", rows[0].asset)
+		self.company = self.company or first.company
+		for row in rows:
+			company = first.company if row.asset == first.name else frappe.db.get_value("Device Asset", row.asset, "company")
+			if company != self.company:
+				frappe.throw(_("{0} belongs to {1}, not to {2}. A handover covers the devices of one company.").format(row.asset, company, self.company))
 		if self.handover_type == "Return" and not self.employee:
 			self.employee = first.assigned_to
 		if not self.employee:

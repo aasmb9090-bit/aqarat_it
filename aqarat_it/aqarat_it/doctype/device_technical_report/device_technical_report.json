@@ -8,29 +8,30 @@
   "naming_series",
   "asset",
   "asset_name",
+  "company",
   "report_type",
   "result",
-  "cb_11",
+  "cb_13",
   "report_date",
   "technician",
   "ticket",
   "next_inspection_date",
-  "sb_12",
+  "sb_14",
   "operating_system",
   "cpu",
   "ram_gb",
   "storage_gb",
-  "cb_13",
+  "cb_15",
   "disk_health_pct",
   "battery_health_pct",
   "antivirus_status",
   "last_patch_date",
   "disk_encrypted",
-  "sb_14",
+  "sb_16",
   "findings",
   "actions_taken",
   "recommendations",
-  "sb_15",
+  "sb_17",
   "parts",
   "parts_cost",
   "labor_cost",
@@ -66,6 +67,15 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Help Desk Company",
+   "fetch_from": "asset.company",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
    "fieldname": "report_type",
    "fieldtype": "Select",
    "label": "Report type",
@@ -86,7 +96,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_11",
+   "fieldname": "cb_13",
    "fieldtype": "Column Break"
   },
   {
@@ -115,7 +125,7 @@
    "label": "Next inspection"
   },
   {
-   "fieldname": "sb_12",
+   "fieldname": "sb_14",
    "fieldtype": "Section Break",
    "label": "Condition snapshot"
   },
@@ -140,7 +150,7 @@
    "label": "Storage (GB)"
   },
   {
-   "fieldname": "cb_13",
+   "fieldname": "cb_15",
    "fieldtype": "Column Break"
   },
   {
@@ -170,7 +180,7 @@
    "label": "Disk encrypted"
   },
   {
-   "fieldname": "sb_14",
+   "fieldname": "sb_16",
    "fieldtype": "Section Break",
    "label": "Findings"
   },
@@ -190,7 +200,7 @@
    "label": "Recommendations"
   },
   {
-   "fieldname": "sb_15",
+   "fieldname": "sb_17",
    "fieldtype": "Section Break",
    "label": "Parts and cost"
   },

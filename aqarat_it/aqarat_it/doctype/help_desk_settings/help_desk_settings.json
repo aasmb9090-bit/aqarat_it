@@ -8,13 +8,13 @@
   "support_email",
   "support_phone",
   "whatsapp",
-  "cb_31",
+  "cb_33",
   "working_hours",
   "location",
-  "sb_32",
+  "sb_34",
   "notice_en",
   "notice_ar",
-  "sb_33",
+  "sb_35",
   "notify_new_tickets",
   "notify_requester",
   "notify_assignee",
@@ -22,17 +22,17 @@
   "notify_handover",
   "sync_erpnext_departments",
   "custody_officer",
-  "sb_34",
+  "sb_36",
   "digest_overdue_tickets",
   "digest_warranty",
   "digest_contracts",
-  "cb_35",
+  "cb_37",
   "digest_recipients",
   "warranty_alert_days",
-  "sb_36",
+  "sb_38",
   "workflow_rules",
   "workflow_initialised",
-  "sb_37",
+  "sb_39",
   "report_access"
  ],
  "fields": [
@@ -53,7 +53,7 @@
    "label": "WhatsApp number"
   },
   {
-   "fieldname": "cb_31",
+   "fieldname": "cb_33",
    "fieldtype": "Column Break"
   },
   {
@@ -67,7 +67,7 @@
    "label": "Support desk location"
   },
   {
-   "fieldname": "sb_32",
+   "fieldname": "sb_34",
    "fieldtype": "Section Break",
    "label": "Notices"
   },
@@ -84,7 +84,7 @@
    "default": "صف المشكلة وأرفق لقطة شاشة إن كانت مفيدة. لا تشارك كلمة المرور."
   },
   {
-   "fieldname": "sb_33",
+   "fieldname": "sb_35",
    "fieldtype": "Section Break",
    "label": "Notifications"
   },
@@ -133,7 +133,7 @@
    "description": "Receives the e-mail of a device handover when 'send to the custody officer' is ticked."
   },
   {
-   "fieldname": "sb_34",
+   "fieldname": "sb_36",
    "fieldtype": "Section Break",
    "label": "Scheduled e-mails"
   },
@@ -156,7 +156,7 @@
    "default": "1"
   },
   {
-   "fieldname": "cb_35",
+   "fieldname": "cb_37",
    "fieldtype": "Column Break"
   },
   {
@@ -173,7 +173,7 @@
    "default": "60"
   },
   {
-   "fieldname": "sb_36",
+   "fieldname": "sb_38",
    "fieldtype": "Section Break",
    "label": "Workflow"
   },
@@ -191,7 +191,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "sb_37",
+   "fieldname": "sb_39",
    "fieldtype": "Section Break",
    "label": "Report access"
   },

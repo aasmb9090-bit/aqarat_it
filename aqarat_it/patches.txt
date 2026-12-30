@@ -6,3 +6,4 @@ aqarat_it.patches.v1_2.handover_assets_table
 aqarat_it.patches.v1_6.ensure_departments
 aqarat_it.patches.v1_7.official_departments
 aqarat_it.patches.v1_8.refresh_print_formats
+aqarat_it.patches.v1_9.default_company

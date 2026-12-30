@@ -7,24 +7,25 @@
  "field_order": [
   "naming_series",
   "handover_type",
+  "company",
   "assets",
   "asset",
   "asset_name",
   "handover_date",
-  "cb_16",
+  "cb_18",
   "employee",
   "employee_name",
   "department",
   "delivered_by",
-  "sb_17",
-  "accessories",
-  "cb_18",
-  "notes",
   "sb_19",
+  "accessories",
+  "cb_20",
+  "notes",
+  "sb_21",
   "send_to_recipient",
   "send_to_custodian",
   "custodian",
-  "sb_20",
+  "sb_22",
   "acknowledged",
   "signature",
   "amended_from"
@@ -50,6 +51,14 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "description": "Issue = hand the devices to an employee. Return = receive them back."
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Help Desk Company",
+   "in_standard_filter": 1,
+   "description": "Taken from the devices when left empty; all devices must belong to it."
   },
   {
    "fieldname": "assets",
@@ -84,7 +93,7 @@
    "in_list_view": 1
   },
   {
-   "fieldname": "cb_16",
+   "fieldname": "cb_18",
    "fieldtype": "Column Break"
   },
   {
@@ -116,7 +125,7 @@
    "default": "__user"
   },
   {
-   "fieldname": "sb_17",
+   "fieldname": "sb_19",
    "fieldtype": "Section Break",
    "label": "Notes"
   },
@@ -127,7 +136,7 @@
    "description": "Charger, bag, mouse, docking station..."
   },
   {
-   "fieldname": "cb_18",
+   "fieldname": "cb_20",
    "fieldtype": "Column Break"
   },
   {
@@ -136,7 +145,7 @@
    "label": "Notes"
   },
   {
-   "fieldname": "sb_19",
+   "fieldname": "sb_21",
    "fieldtype": "Section Break",
    "label": "E-mail"
   },
@@ -160,7 +169,7 @@
    "description": "Defaults to the custody officer set in Help Desk Settings."
   },
   {
-   "fieldname": "sb_20",
+   "fieldname": "sb_22",
    "fieldtype": "Section Break",
    "label": "Acknowledgement"
   },

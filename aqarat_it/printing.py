@@ -4,6 +4,10 @@ The HTML is built here, in Python, and every value is escaped; the Print Format 
 show it. That keeps printing independent of what Frappe's print templates allow.
 """
 
+import base64
+import mimetypes
+import os
+
 import frappe
 from frappe.utils import escape_html as esc
 
@@ -12,7 +16,7 @@ from aqarat_it.hijri import both_dates
 CSS = """<style>
 .aq{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#1c2733;font-size:12px;line-height:1.5}
 .aq .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #6b3fa0;padding-bottom:8px;margin-bottom:14px}
-.aq .hd h1{margin:0;font-size:20px;color:#6b3fa0}.aq .sub{color:#5c6b7a;font-size:11px}
+.aq .hd h1{margin:0;font-size:20px;color:#6b3fa0}.aq .co{display:flex;align-items:center;gap:10px}.aq .co img{max-height:64px;max-width:150px;object-fit:contain}.aq .sub{color:#5c6b7a;font-size:11px}
 .aq table{width:100%;border-collapse:collapse;margin-bottom:12px}
 .aq td,.aq th{border:1px solid #ccd3dc;padding:6px 8px;vertical-align:top;text-align:start}
 .aq th{background:#f1ecf7;font-weight:600}
@@ -51,10 +55,47 @@ def _row(en, ar, value):
 	return '<tr><td class="k">%s<span class="bi">%s</span></td><td>%s</td></tr>' % (esc(en), esc(ar), value if value not in (None, "") else "-")
 
 
+def logo_src(url):
+	"""The logo as a data URI, so it prints (and goes into the PDF) without a second request; the URL itself if the file cannot be read."""
+	if not url:
+		return None
+	try:
+		if url.startswith("/assets/aqarat_it/"):
+			path = frappe.get_app_path("aqarat_it", "public", url[len("/assets/aqarat_it/"):])
+		elif url.startswith("/private/files/"):
+			path = frappe.get_site_path("private", "files", os.path.basename(url))
+		elif url.startswith("/files/"):
+			path = frappe.get_site_path("public", "files", os.path.basename(url))
+		else:
+			return url
+		if os.path.getsize(path) > 1_500_000:
+			return url
+		with open(path, "rb") as fh:
+			return "data:%s;base64,%s" % (mimetypes.guess_type(path)[0] or "image/png", base64.b64encode(fh.read()).decode())
+	except Exception:  # noqa: BLE001
+		return url
+
+
+def company_of(doc):
+	"""The company record of a document: its own, else the company of its device."""
+	name = doc.get("company")
+	if not name:
+		asset = doc.get("asset") or ((doc.get("assets") or [None])[0] or {}).get("asset")
+		name = frappe.db.get_value("Device Asset", asset, "company") if asset else None
+	return frappe.db.get_value("Help Desk Company", name, ["company_name", "name_en", "logo"], as_dict=True) if name else None
+
+
 def _header(title_en, title_ar, doc, date):
+	company = company_of(doc)
+	if company:
+		src = logo_src(company.logo)
+		brand = '<div class="co">%s<div><b>%s</b><div class="sub">%s</div></div></div>' % (
+			('<img src="%s" alt="">' % esc(src)) if src else "", esc(company.company_name), esc(company.name_en or ""))
+	else:
+		brand = '<div class="co"><div><b>Aqarat IT Help Desk</b><div class="sub">عقارات - الدعم الفني</div></div></div>'
 	return (
-		'<div class="hd"><div><h1>%s / %s</h1><div class="sub">Aqarat IT Help Desk — عقارات - الدعم الفني</div></div>'
-		'<div style="text-align:end"><b>%s</b><div class="sub">%s</div></div></div>' % (esc(title_en), esc(title_ar), esc(doc.name), esc(both_dates(date)))
+		'<div class="hd">%s<div style="text-align:center"><h1>%s</h1><div class="sub">%s</div></div>'
+		'<div style="text-align:end"><b>%s</b><div class="sub">%s</div></div></div>' % (brand, esc(title_en), esc(title_ar), esc(doc.name), esc(both_dates(date)))
 	)
 
 

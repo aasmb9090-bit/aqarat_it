@@ -229,8 +229,8 @@ KINDS = {
 		"party": "asset_name",
 		"date": "warranty_expiry",
 		"status": "status",
-		"meta": ["asset_tag", "asset_category", "assigned_to_name", "device_username", "serial_no"],
-		"search": ["name", "asset_tag", "asset_name", "serial_no", "assigned_to_name", "device_username", "brand", "model", "hostname", "ip_address", "mac_address"],
+		"meta": ["company", "asset_tag", "asset_category", "assigned_to_name", "device_username", "serial_no"],
+		"search": ["name", "asset_tag", "asset_name", "company", "serial_no", "assigned_to_name", "device_username", "brand", "model", "hostname", "ip_address", "mac_address"],
 		"search_hint": "Search by tag, name, serial number, user, username, IP",
 		"scopes": _scopes(
 			("stock", "In stock", [["status", "=", "In Stock"]]),
@@ -242,6 +242,7 @@ KINDS = {
 			("retired", "Retired", [["status", "in", ["Retired", "Lost"]]]),
 		),
 		"fields": [
+			("company", "Company", "Data", "companies"),
 			("asset_tag", "Asset tag", "Data"),
 			("asset_category", "Category", "Data", "device-categories"),
 			("health", "Health", "Data"),
@@ -280,7 +281,7 @@ KINDS = {
 		],
 		"form": {
 			"sections": [
-				{"title": "General", "fields": ["asset_tag", "asset_name", "asset_category", "status", "health"]},
+				{"title": "General", "fields": ["company", "asset_tag", "asset_name", "asset_category", "status", "health"]},
 				{"title": "Identification", "fields": ["brand", "model", "serial_no", "hostname"]},
 				{"title": "Location and user", "fields": ["assigned_to", "department", "location", "device_username"]},
 				{"title": "Purchase and warranty", "fields": ["purchase_date", "purchase_cost", "vendor", "warranty_expiry"]},
@@ -299,8 +300,8 @@ KINDS = {
 		"group": "assets",
 		"party": "asset_name",
 		"date": "handover_date",
-		"meta": ["handover_type", "employee_name", "department"],
-		"search": ["name", "asset_name", "employee", "employee_name", "department"],
+		"meta": ["company", "handover_type", "employee_name", "department"],
+		"search": ["name", "asset_name", "company", "employee", "employee_name", "department"],
 		"search_hint": "Search handovers by device, employee or department",
 		"child_filters": {"asset": ["Handover Asset", "asset"]},
 		"print_format": "Aqarat IT - Handover Receipt",
@@ -311,6 +312,7 @@ KINDS = {
 			("month", "This month", [["handover_date", ">=", "{month_start}"], ["docstatus", "=", 1]]),
 		),
 		"fields": [
+			("company", "Company", "Data", "companies"),
 			("handover_type", "Handover type", "Data"),
 			("employee_name", "Employee", "Data"),
 			("department", "Department", "Data"),
@@ -326,7 +328,7 @@ KINDS = {
 		],
 		"form": {
 			"sections": [
-				{"title": "Handover", "fields": ["handover_type", "handover_date", "delivered_by"]},
+				{"title": "Handover", "fields": ["company", "handover_type", "handover_date", "delivered_by"]},
 				{"title": "Employee", "fields": ["employee", "department"]},
 				{"table": "assets"},
 				{"title": "Notes", "fields": ["accessories", "notes"]},
@@ -349,8 +351,8 @@ KINDS = {
 		"date": "report_date",
 		"status": "result",
 		"amount": "total_cost",
-		"meta": ["asset", "report_type", "technician"],
-		"search": ["name", "asset", "asset_name", "technician", "report_type", "findings"],
+		"meta": ["company", "asset", "report_type", "technician"],
+		"search": ["name", "asset", "asset_name", "company", "technician", "report_type", "findings"],
 		"search_hint": "Search technical reports by device or technician",
 		"print_format": "Aqarat IT - Technical Report",
 		"scopes": _scopes(
@@ -360,6 +362,7 @@ KINDS = {
 			("month", "This month", [["report_date", ">=", "{month_start}"]]),
 		),
 		"fields": [
+			("company", "Company", "Data", "companies"),
 			("asset", "Asset", "Data", "assets"),
 			("report_type", "Report type", "Data"),
 			("result", "Result", "Data"),
@@ -570,6 +573,30 @@ KINDS = {
 			"staff_only": [],
 		},
 	},
+	"companies": {
+		"doctype": "Help Desk Company",
+		"title": "Companies",
+		"singular": "Company",
+		"icon": "building-2",
+		"group": "master",
+		"staff_only": True,
+		"party": "company_name",
+		"image": "logo",
+		"meta": ["short_code", "name_en"],
+		"search": ["name", "company_name", "name_en", "short_code"],
+		"search_hint": "Search companies",
+		"scopes": _scopes(),
+		"fields": [("name_en", "English name", "Data"), ("short_code", "Asset number prefix", "Data"), ("logo", "Logo", "Attach Image"), ("address", "Address", "Small Text"), ("notes", "Notes", "Small Text")],
+		"related": [{"title": "Assets", "kind": "assets", "link_field": "company"}],
+		"form": {
+			"sections": [
+				{"title": "General", "fields": ["company_name", "name_en", "short_code", "logo"]},
+				{"title": "Details", "fields": ["address", "notes"]},
+			],
+			"readonly": ["company_name"],
+			"staff_only": [],
+		},
+	},
 	"departments": {
 		"doctype": "Help Desk Department",
 		"title": "Departments",
@@ -650,6 +677,7 @@ USER_DASHBOARD = {
 # Filters offered when a report is opened (Script Reports keep theirs in a .js file, not in the database).
 REPORT_FILTERS = {
 	"Asset Inventory": [
+		{"fieldname": "company", "label": "Company", "fieldtype": "Link", "options": "Help Desk Company"},
 		{"fieldname": "asset_category", "label": "Category", "fieldtype": "Link", "options": "Device Category"},
 		{"fieldname": "status", "label": "Status", "fieldtype": "Select", "options": "\nIn Stock\nAssigned\nIn Repair\nRetired\nLost"},
 		{"fieldname": "department", "label": "Department", "fieldtype": "Data"},
@@ -666,15 +694,18 @@ REPORT_FILTERS = {
 	],
 	"Warranty Expiry": [
 		{"fieldname": "within_days", "label": "Expiring within (days)", "fieldtype": "Int", "default": 90},
+		{"fieldname": "company", "label": "Company", "fieldtype": "Link", "options": "Help Desk Company"},
 		{"fieldname": "asset_category", "label": "Category", "fieldtype": "Link", "options": "Device Category"},
 	],
 	"Asset Handover Log": [
+		{"fieldname": "company", "label": "Company", "fieldtype": "Link", "options": "Help Desk Company"},
 		{"fieldname": "from_date", "label": "From date", "fieldtype": "Date", "default": "{month_start}"},
 		{"fieldname": "to_date", "label": "To date", "fieldtype": "Date", "default": "{today}"},
 		{"fieldname": "handover_type", "label": "Handover type", "fieldtype": "Select", "options": "\nIssue\nReturn"},
 		{"fieldname": "employee", "label": "Employee", "fieldtype": "Link", "options": "User"},
 	],
 	"Device Technical Reports": [
+		{"fieldname": "company", "label": "Company", "fieldtype": "Link", "options": "Help Desk Company"},
 		{"fieldname": "from_date", "label": "From date", "fieldtype": "Date", "default": "{year_start}"},
 		{"fieldname": "to_date", "label": "To date", "fieldtype": "Date", "default": "{today}"},
 		{"fieldname": "report_type", "label": "Report type", "fieldtype": "Select", "options": "\nInspection\nMaintenance\nRepair\nDiagnostic\nUpgrade\nDecommission"},
@@ -682,6 +713,7 @@ REPORT_FILTERS = {
 		{"fieldname": "asset", "label": "Asset", "fieldtype": "Link", "options": "Device Asset"},
 	],
 	"Maintenance Cost by Asset": [
+		{"fieldname": "company", "label": "Company", "fieldtype": "Link", "options": "Help Desk Company"},
 		{"fieldname": "from_date", "label": "From date", "fieldtype": "Date", "default": "{year_start}"},
 		{"fieldname": "to_date", "label": "To date", "fieldtype": "Date", "default": "{today}"},
 		{"fieldname": "asset_category", "label": "Category", "fieldtype": "Link", "options": "Device Category"},

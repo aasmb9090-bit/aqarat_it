@@ -107,7 +107,7 @@ Department,الإدارة
 Describe the issue,صف المشكلة
 Describe the issue and attach a screenshot if it helps. Never include your password.,صف المشكلة وأرفق لقطة شاشة إن كانت مفيدة. لا تشارك كلمة المرور.
 Description,الوصف
-Details,ربط بالقضية
+Details,التفاصيل
 Device Asset,أصل جهاز
 Device Category,فئة الأجهزة
 Device Technical Report,تقرير تقني للجهاز
@@ -935,3 +935,16 @@ Export the device categories (import file),تصدير فئات الأجهزة (�
 Also copy the ERPNext departments into the list of departments,نسخ إدارات ERPNext أيضاً إلى قائمة الإدارات
 "Off by default: the list of departments is the company's own list, kept in Departments.",متوقف افتراضياً: قائمة الإدارات هي قائمة الشركة وتُدار من تبويب الإدارات.
 English name,الاسم بالإنجليزية
+Company,الشركة
+Companies,الشركات
+Company name,اسم الشركة
+Help Desk Company,شركة
+Asset number prefix,بادئة رقم الأصل
+"Starts every asset number of the company, e.g. AQ gives AQ-LTP-0001.",تبدأ بها أرقام أصول الشركة، مثل AQ فتعطي AQ-LTP-0001.
+Printed on the receipts and reports of the company.,يُطبع على سندات وتقارير الشركة.
+Search companies,ابحث في الشركات
+Leave empty to number it automatically; each company has its own numbering.,اتركه فارغاً للترقيم التلقائي؛ لكل شركة ترقيمها المستقل.
+Taken from the devices when left empty; all devices must belong to it.,يؤخذ من الأجهزة إن تُرك فارغاً؛ ويجب أن تتبعه كل الأجهزة.
+The asset number {0} is already used in {1}.,رقم الأصل {0} مستخدم في {1}.
+Could not find a free asset number.,تعذّر إيجاد رقم أصل متاح.
+"{0} belongs to {1}, not to {2}. A handover covers the devices of one company.",{0} يتبع {1} وليس {2}. العملية الواحدة تشمل أجهزة شركة واحدة.

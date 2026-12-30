@@ -13,6 +13,7 @@ def get_columns():
 		{"label": _("Report date"), "fieldname": "report_date", "fieldtype": "Date", "width": 110},
 		{"label": _("Asset"), "fieldname": "asset", "fieldtype": "Link", "options": "Device Asset", "width": 110},
 		{"label": _("Asset name"), "fieldname": "asset_name", "fieldtype": "Data", "width": 190},
+		{"label": _("Company"), "fieldname": "company", "fieldtype": "Link", "options": "Help Desk Company", "width": 170},
 		{"label": _("Report type"), "fieldname": "report_type", "fieldtype": "Data", "width": 110},
 		{"label": _("Result"), "fieldname": "result", "fieldtype": "Data", "width": 120},
 		{"label": _("Technician"), "fieldname": "technician", "fieldtype": "Link", "options": "User", "width": 160},
@@ -32,11 +33,11 @@ def get_data(filters):
 	if filters.get("to_date"):
 		conditions.append("report_date <= %(to_date)s")
 		values["to_date"] = filters["to_date"]
-	for key in ("report_type", "result", "asset"):
+	for key in ("company", "report_type", "result", "asset"):
 		if filters.get(key):
 			conditions.append(f"{key} = %({key})s")
 			values[key] = filters[key]
 	return frappe.db.sql(
-		f"""select name, report_date, asset, asset_name, report_type, result, technician, disk_health_pct, battery_health_pct,
+		f"""select name, report_date, asset, asset_name, company, report_type, result, technician, disk_health_pct, battery_health_pct,
 		antivirus_status, downtime_hours, total_cost from `tabDevice Technical Report` where {" and ".join(conditions)}
 		order by report_date desc, creation desc""", values, as_dict=True)

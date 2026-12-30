@@ -71,6 +71,12 @@ def _make(doctype, values, rec, submit=False):
 	return doc
 
 
+def base_data_company():
+	from aqarat_it.base_data import COMPANIES
+
+	return COMPANIES[0][0]
+
+
 def run_load():
 	frappe.flags.in_demo = True
 	rec = _records()
@@ -100,7 +106,7 @@ def run_load():
 
 			ensure_department(dept)
 			assets.append(_make("Device Asset", {
-				"asset_tag": tag, "asset_name": name, "asset_category": cat, "brand": brand, "model": model, "serial_no": serial, "purchase_cost": cost,
+				"company": base_data_company(), "asset_tag": tag, "asset_name": name, "asset_category": cat, "brand": brand, "model": model, "serial_no": serial, "purchase_cost": cost,
 				"purchase_date": add_days(nowdate(), -365), "warranty_expiry": add_days(nowdate(), int(warranty_years * 365)), "vendor": "Jarir Business" if cat != "Network Equipment" else "Gulf Network Partners",
 				"operating_system": os_, "cpu": cpu, "ram_gb": ram, "storage_gb": storage, "department": dept, "location": "Jeddah HQ", "status": "In Stock",
 				"next_inspection_date": add_days(nowdate(), 10 if tag == "LTP-0001" else 120),

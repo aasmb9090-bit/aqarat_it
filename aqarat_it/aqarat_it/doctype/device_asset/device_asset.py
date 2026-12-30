@@ -5,6 +5,7 @@ from frappe.model.document import Document
 
 class DeviceAsset(Document):
 	def validate(self):
+		self.set_asset_tag()
 		self.set_warranty_status()
 		if self.department:
 			from aqarat_it.directory import ensure_department
@@ -19,6 +20,25 @@ class DeviceAsset(Document):
 			self.device_username = frappe.db.get_value("User", self.assigned_to, "username") or self.assigned_to.split("@")[0]
 		if self.purchase_date and self.warranty_expiry and self.warranty_expiry < self.purchase_date:
 			frappe.throw(_("Warranty expiry cannot be before the purchase date."))
+
+	def set_asset_tag(self):
+		"""Asset numbers are separate for every company: AQ-LTP-0001 of one company is not AD-LTP-0001 of another."""
+		if self.asset_tag:
+			self.asset_tag = self.asset_tag.strip()
+			if frappe.db.exists("Device Asset", {"company": self.company, "asset_tag": self.asset_tag, "name": ["!=", self.name]}):
+				frappe.throw(_("The asset number {0} is already used in {1}.").format(self.asset_tag, self.company))
+			return
+		from frappe.model.naming import getseries
+
+		company = frappe.db.get_value("Help Desk Company", self.company, "short_code") or "AST"
+		category = frappe.db.get_value("Device Category", self.asset_category, "tag_prefix") or "AST"
+		key = "{0}-{1}-".format(company, category)
+		for _i in range(100):
+			tag = key + getseries(key, 4)
+			if not frappe.db.exists("Device Asset", {"company": self.company, "asset_tag": tag}):
+				self.asset_tag = tag
+				return
+		frappe.throw(_("Could not find a free asset number."))
 
 	def set_warranty_status(self):
 		from frappe.utils import add_days, getdate, nowdate

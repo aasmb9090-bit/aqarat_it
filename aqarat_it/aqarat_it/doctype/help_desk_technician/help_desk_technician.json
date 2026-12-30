@@ -9,11 +9,11 @@
   "technician_name",
   "availability",
   "specialization",
-  "cb_46",
+  "cb_48",
   "photo",
   "phone",
   "email",
-  "sb_47",
+  "sb_49",
   "notes"
  ],
  "fields": [
@@ -53,7 +53,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_46",
+   "fieldname": "cb_48",
    "fieldtype": "Column Break"
   },
   {
@@ -74,7 +74,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "sb_47",
+   "fieldname": "sb_49",
    "fieldtype": "Section Break",
    "label": "Notes"
   },

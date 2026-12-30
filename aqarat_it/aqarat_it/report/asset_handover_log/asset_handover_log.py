@@ -11,6 +11,7 @@ def get_columns():
 	return [
 		{"label": _("Handover"), "fieldname": "name", "fieldtype": "Link", "options": "Asset Handover", "width": 150},
 		{"label": _("Handover date"), "fieldname": "handover_date", "fieldtype": "Date", "width": 110},
+		{"label": _("Company"), "fieldname": "company", "fieldtype": "Link", "options": "Help Desk Company", "width": 170},
 		{"label": _("Handover type"), "fieldname": "handover_type", "fieldtype": "Data", "width": 100},
 		{"label": _("Asset"), "fieldname": "asset", "fieldtype": "Link", "options": "Device Asset", "width": 110},
 		{"label": _("Asset name"), "fieldname": "asset_name", "fieldtype": "Data", "width": 200},
@@ -30,11 +31,11 @@ def get_data(filters):
 	if filters.get("to_date"):
 		conditions.append("h.handover_date <= %(to_date)s")
 		values["to_date"] = filters["to_date"]
-	for key in ("handover_type", "employee"):
+	for key in ("company", "handover_type", "employee"):
 		if filters.get(key):
 			conditions.append(f"h.{key} = %({key})s")
 			values[key] = filters[key]
 	return frappe.db.sql(
-		f"""select h.name, h.handover_date, h.handover_type, c.asset, c.asset_name, h.employee_name, h.department, c.`condition`, h.accessories, h.delivered_by
+		f"""select h.name, h.handover_date, h.handover_type, h.company, c.asset, c.asset_name, h.employee_name, h.department, c.`condition`, h.accessories, h.delivered_by
 		from `tabAsset Handover` h join `tabHandover Asset` c on c.parent = h.name where {" and ".join(conditions)}
 		order by h.handover_date desc, h.creation desc, c.idx""", values, as_dict=True)
