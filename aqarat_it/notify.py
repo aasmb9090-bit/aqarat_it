@@ -124,7 +124,6 @@ def handover_submitted(doc):
 		("<p>" + frappe.utils.escape_html(doc.accessories) + "</p>") if doc.accessories else "", _link("handovers/" + doc.name), _("Open the handover"),
 	)
 	subject = "[{0}] {1}".format(doc.name, _("Device handover receipt"))
-	attachments = None
-	if frappe.db.exists("Print Format", "Aqarat IT - Handover Receipt"):
-		attachments = [{"print_format_attachment": 1, "doctype": doc.doctype, "name": doc.name, "print_format": "Aqarat IT - Handover Receipt", "lang": frappe.local.lang}]
-	_send(to, subject, body, (doc.doctype, doc.name), attachments)
+	from aqarat_it.printing import pdf_attachment
+
+	_send(to, subject, body, (doc.doctype, doc.name), pdf_attachment(doc))

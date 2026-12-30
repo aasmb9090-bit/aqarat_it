@@ -57,3 +57,9 @@
 
 ## 1.6.4
 - Fix: printing a handover or a technical report failed (error 417); the receipt called a function that Frappe's print templates do not provide. The names of the technician and of the IT officer are now read from the user record.
+
+## 1.6.5
+- Printing no longer depends on Frappe's print templates. The *Print* button of a handover or a technical report opens `/it-helpdesk-print`, a page built by the app (Arabic and English, device table, signature lines) that opens the browser's print dialog; the Print Formats of Desk use the same builder, and the e-mail attachment is a PDF made by it.
+
+## 1.6.6
+- A patch replaces the stored copy of the two Print Formats with the short one, so Desk's Print no longer runs the old template that failed ("'NoneType' object is not callable": some Frappe helpers are not available inside print templates).

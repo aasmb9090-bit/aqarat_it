@@ -428,6 +428,8 @@ def print_url(spec, doc):
 	"""Standard Frappe print view, with the kind's own print format when it has one."""
 	from urllib.parse import quote
 
+	if spec["doctype"] in ("Asset Handover", "Device Technical Report"):  # our own page: bilingual, no print template involved
+		return "/it-helpdesk-print?doctype={0}&name={1}".format(quote(spec["doctype"]), quote(doc.name))
 	url = "/printview?doctype={0}&name={1}&no_letterhead=0".format(quote(spec["doctype"]), quote(doc.name))
 	fmt = spec.get("print_format")
 	if fmt and frappe.db.exists("Print Format", fmt):
