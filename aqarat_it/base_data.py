@@ -16,7 +16,7 @@ DEPARTMENTS = [
 
 # (Arabic name, English name, asset number prefix, logo file of public/images/companies)
 COMPANIES = [
-	("شركة عقارات للتطوير و التنمية", "Aqarat Development Company", "AQ", "aqarat.png"),
+	("شركة عقارات للتطوير و التنمية", "Aqarat Development Company", "AQA", "aqarat.png"),
 	("شركة أدار للخدمات العقارية", "Adaar Real Estate Services Company", "AD", "adaar.png"),
 	("شركة السعودية للتطوير العقاري", "Saudi Real Estate Development Company", "SA", "saudi.png"),
 	("شركة العيسائي للضيافة", "Alesayi Hospitality Company", "AH", "alesayi.png"),

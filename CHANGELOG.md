@@ -73,3 +73,8 @@
 ## 1.7.1
 - **Asset card**: a printable page for every asset, same design as the handover receipt and the technical report, with the logo and names of its company, identification, assignment, purchase and warranty, specifications and the latest handovers and technical reports (Print button of the asset; Print Format *Aqarat IT - Asset Card* in Desk).
 - The company logo is shown beside every asset, handover and technical report in the lists.
+
+## 1.7.2
+- A device can be *Assigned* to a username alone (shared or room devices such as "Vip Room"), without an ERPNext user.
+- Importing assets that carry their own numbers (AQA-DSK-0051) moves the company's counter, so the next automatic number does not collide.
+- The prefix of Aqarat is AQA, as in the existing asset numbers (patch).
