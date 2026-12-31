@@ -8,6 +8,7 @@ import frappe
 FORMATS = {
 	"Aqarat IT - Handover Receipt": "{{ handover_receipt(doc) | safe }}",
 	"Aqarat IT - Technical Report": "{{ technical_report(doc) | safe }}",
+	"Aqarat IT - Asset Card": "{{ asset_card(doc) | safe }}",
 }
 
 

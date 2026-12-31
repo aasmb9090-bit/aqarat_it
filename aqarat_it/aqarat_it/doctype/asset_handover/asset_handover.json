@@ -9,6 +9,7 @@
   "handover_type",
   "company",
   "assets",
+  "company_logo",
   "asset",
   "asset_name",
   "handover_date",
@@ -66,6 +67,14 @@
    "label": "Devices",
    "options": "Handover Asset",
    "reqd": 1
+  },
+  {
+   "fieldname": "company_logo",
+   "fieldtype": "Attach Image",
+   "label": "Company logo",
+   "fetch_from": "company.logo",
+   "read_only": 1,
+   "hidden": 1
   },
   {
    "fieldname": "asset",

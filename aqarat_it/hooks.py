@@ -50,7 +50,7 @@ scheduler_events = {
 }
 
 # Hijri dates in print formats and e-mails.
-jinja = {"methods": ["aqarat_it.hijri.hijri_date", "aqarat_it.hijri.both_dates", "aqarat_it.printing.handover_receipt", "aqarat_it.printing.technical_report"]}
+jinja = {"methods": ["aqarat_it.hijri.hijri_date", "aqarat_it.hijri.both_dates", "aqarat_it.printing.handover_receipt", "aqarat_it.printing.technical_report", "aqarat_it.printing.asset_card"]}
 # Desk buttons on the main forms.
 doctype_js = {
 	"Device Asset": "public/js/aqarat_it.js",

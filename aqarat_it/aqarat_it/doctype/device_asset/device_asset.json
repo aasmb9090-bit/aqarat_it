@@ -6,6 +6,7 @@
  "engine": "InnoDB",
  "field_order": [
   "company",
+  "company_logo",
   "asset_tag",
   "asset_name",
   "asset_category",
@@ -56,6 +57,14 @@
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company_logo",
+   "fieldtype": "Attach Image",
+   "label": "Company logo",
+   "fetch_from": "company.logo",
+   "read_only": 1,
+   "hidden": 1
   },
   {
    "fieldname": "asset_tag",

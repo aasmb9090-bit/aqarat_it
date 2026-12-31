@@ -69,3 +69,7 @@
 - **Company field** on assets, device handovers and technical reports (the report takes it from the device; a handover takes it from its devices and must not mix companies). Lists, search and the reports have a Company column and filter.
 - **Separate asset numbers per company**: leave *Asset tag* empty and it is numbered per company and category (AQ-LTP-0001, AD-LTP-0001, ...); the same number may exist in two companies. Existing records go to the first company (patch).
 - The receipt and the technical report print the logo and the names of the company of the document.
+
+## 1.7.1
+- **Asset card**: a printable page for every asset, same design as the handover receipt and the technical report, with the logo and names of its company, identification, assignment, purchase and warranty, specifications and the latest handovers and technical reports (Print button of the asset; Print Format *Aqarat IT - Asset Card* in Desk).
+- The company logo is shown beside every asset, handover and technical report in the lists.

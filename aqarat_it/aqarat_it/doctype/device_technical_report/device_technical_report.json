@@ -9,6 +9,7 @@
   "asset",
   "asset_name",
   "company",
+  "company_logo",
   "report_type",
   "result",
   "cb_13",
@@ -74,6 +75,14 @@
    "fetch_from": "asset.company",
    "read_only": 1,
    "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company_logo",
+   "fieldtype": "Attach Image",
+   "label": "Company logo",
+   "fetch_from": "company.logo",
+   "read_only": 1,
+   "hidden": 1
   },
   {
    "fieldname": "report_type",

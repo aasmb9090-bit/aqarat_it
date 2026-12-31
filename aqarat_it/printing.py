@@ -168,7 +168,57 @@ def report_html(doc):
 	)
 
 
-BUILDERS = {"Asset Handover": handover_html, "Device Technical Report": report_html}
+STATUSES = {"In Stock": "في المخزون", "Assigned": "مسلَّم", "In Repair": "قيد الصيانة", "Retired": "خارج الخدمة", "Lost": "مفقود"}
+HEALTH = {"Good": "جيد", "Needs Attention": "يحتاج إلى متابعة", "Faulty": "معطّل"}
+
+
+def _both(table, key):
+	return "%s / %s" % (esc(key), esc(table[key])) if key in table else esc(key)
+
+
+def asset_html(doc):
+	"""The card of a device: identification, assignment, purchase and warranty, specifications, and its recent history."""
+	info = "".join([
+		_row("Asset tag", "رقم الأصل", "<b>%s</b>" % esc(doc.asset_tag)),
+		_row("Device", "الجهاز", esc(doc.asset_name)),
+		_row("Category", "الفئة", esc(doc.asset_category)),
+		_row("Status / Health", "الحالة / الصحة الفنية", _both(STATUSES, doc.status or "") + (" — " + _both(HEALTH, doc.health) if doc.health else "")),
+		_row("Brand / Model", "العلامة / الطراز", esc("%s / %s" % (doc.brand or "-", doc.model or "-"))),
+		_row("Serial number / Hostname", "الرقم التسلسلي / اسم الجهاز", esc("%s / %s" % (doc.serial_no or "-", doc.hostname or "-"))),
+		_row("Assigned to / Username", "المسلَّم إليه / اسم المستخدم", esc("%s / %s" % (doc.assigned_to_name or "-", doc.device_username or "-"))),
+		_row("Department / Location", "الإدارة / الموقع", _department(doc.department) + " / " + esc(doc.location or "-")),
+		_row("Purchase date / cost", "تاريخ الشراء / التكلفة", esc("%s / %s" % (doc.purchase_date or "-", doc.purchase_cost or "-"))),
+		_row("Supplier", "المورّد", esc(doc.vendor or doc.supplier)),
+		_row("Warranty expiry", "انتهاء الضمان", esc(both_dates(doc.warranty_expiry)) if doc.warranty_expiry else "-"),
+		_row("Operating system", "نظام التشغيل", esc(doc.operating_system)),
+		_row("Processor / Memory / Storage", "المعالج / الذاكرة / التخزين", esc("%s / %s GB / %s GB" % (doc.cpu or "-", doc.ram_gb or "-", doc.storage_gb or "-"))),
+		_row("IP / MAC address", "عنوان IP / MAC", esc("%s / %s" % (doc.ip_address or "-", doc.mac_address or "-"))),
+		_row("Last report / Next inspection", "آخر تقرير / الفحص القادم", esc("%s / %s" % (doc.last_report_date or "-", doc.next_inspection_date or "-"))),
+		_row("Notes", "ملاحظات", esc(doc.notes)),
+	])
+	moves = frappe.db.sql(
+		"""select h.name, h.handover_date, h.handover_type, h.employee_name from `tabAsset Handover` h join `tabHandover Asset` c on c.parent = h.name
+		where c.asset = %s and h.docstatus = 1 order by h.handover_date desc, h.creation desc limit 8""", (doc.name,), as_dict=True)
+	history = ""
+	if moves:
+		body = "".join("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (esc(m.name), esc(m.handover_date), _pair(TYPES, m.handover_type), esc(m.employee_name)) for m in moves)
+		history = ('<table><tr><th>Handover<span class="bi">العملية</span></th><th>Date<span class="bi">التاريخ</span></th><th>Type<span class="bi">النوع</span></th>'
+			'<th>Employee<span class="bi">الموظف</span></th></tr>%s</table>' % body)
+	reports = frappe.get_all("Device Technical Report", filters={"asset": doc.name}, fields=["name", "report_date", "report_type", "result"], order_by="report_date desc", limit_page_length=5)
+	report_rows = ""
+	if reports:
+		body = "".join("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (esc(r.name), esc(r.report_date), esc(r.report_type), esc(RESULTS.get(r.result, r.result))) for r in reports)
+		report_rows = ('<table><tr><th>Report<span class="bi">التقرير</span></th><th>Date<span class="bi">التاريخ</span></th><th>Type<span class="bi">النوع</span></th>'
+			'<th>Result<span class="bi">النتيجة</span></th></tr>%s</table>' % body)
+	return (
+		CSS + '<div class="aq">' + _header("Asset card", "بطاقة أصل", doc, doc.purchase_date or frappe.utils.nowdate())
+		+ "<table>" + info + "</table>" + history + report_rows
+		+ '<div class="sig"><div><span class="t">Prepared by (IT) / إعداد الدعم الفني</span></div><div><span class="t">Approved by / اعتماد</span></div></div>'
+		+ _footer() + "</div>"
+	)
+
+
+BUILDERS = {"Asset Handover": handover_html, "Device Technical Report": report_html, "Device Asset": asset_html}
 
 
 def html_of(doc):
@@ -194,3 +244,7 @@ def handover_receipt(doc):
 
 def technical_report(doc):
 	return report_html(doc)
+
+
+def asset_card(doc):
+	return asset_html(doc)

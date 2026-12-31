@@ -222,6 +222,8 @@ KINDS = {
 	# ───────────────────────── Asset management ─────────────────────────
 	"assets": {
 		"doctype": "Device Asset",
+		"image": "company_logo",
+		"print_format": "Aqarat IT - Asset Card",
 		"title": "Assets",
 		"singular": "Asset",
 		"icon": "laptop",
@@ -294,6 +296,7 @@ KINDS = {
 	},
 	"handovers": {
 		"doctype": "Asset Handover",
+		"image": "company_logo",
 		"title": "Device handovers",
 		"singular": "Handover",
 		"icon": "package-check",
@@ -343,6 +346,7 @@ KINDS = {
 	},
 	"tech-reports": {
 		"doctype": "Device Technical Report",
+		"image": "company_logo",
 		"title": "Technical reports",
 		"singular": "Technical report",
 		"icon": "clipboard-check",
